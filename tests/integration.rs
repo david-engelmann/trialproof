@@ -354,3 +354,46 @@ fn build_site_produces_four_zero_cdn_svgs() {
         }
     }
 }
+
+#[test]
+fn doctor_cli_passes_and_detects_stale_docs() {
+    let bin = env!("CARGO_BIN_EXE_trialproof");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let ok = std::process::Command::new(bin)
+        .args([
+            "doctor",
+            "--runs",
+            root.join("runs/suite-v1").to_str().expect("utf8"),
+            "--out",
+            root.join("docs").to_str().expect("utf8"),
+            "--suite",
+            root.join("suites/suite-v1-launch.json")
+                .to_str()
+                .expect("utf8"),
+        ])
+        .output()
+        .expect("run trialproof doctor");
+    assert!(
+        ok.status.success(),
+        "doctor failed: {}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    assert!(String::from_utf8_lossy(&ok.stdout).contains("DOCTOR_OK"));
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let stale = std::process::Command::new(bin)
+        .args([
+            "doctor",
+            "--runs",
+            root.join("runs/suite-v1").to_str().expect("utf8"),
+            "--out",
+            tmp.path().to_str().expect("utf8"),
+            "--suite",
+            root.join("suites/suite-v1-launch.json")
+                .to_str()
+                .expect("utf8"),
+        ])
+        .output()
+        .expect("run trialproof doctor stale");
+    assert!(!stale.status.success());
+}

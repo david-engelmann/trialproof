@@ -1,10 +1,26 @@
 # trialproof
 
+[![Build Leaderboard Site](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml/badge.svg)](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml)
+[![Live Leaderboard](https://img.shields.io/badge/leaderboard-live%20on%20GitHub%20Pages-f59e0b)](https://david-engelmann.github.io/trialproof/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
+
 **Open-Weight Model Malleability & Refinability Benchmark** — a standalone, vendor-neutral, pure-Rust validator, deterministic `TPL-1` zero-contamination DSL engine, two-tier CN/US/EU launch matrix tracker, and zero-CDN interactive leaderboard.
 
 > Static leaderboards measure only zero-shot accuracy. **`trialproof`** treats open-weight models as *trainable materials* — pairing every **Pre-RL Base** run against its **Post-RL Refined** twin on frozen evaluation splits, tracking yield, drift, retention elasticity, Crystallization Gap, LR bandwidth, compounding fatigue, and serving throughput.
 
 Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
+
+<p align="center">
+  <a href="https://david-engelmann.github.io/trialproof/">
+    <img src="docs/assets/malleability-frontier.svg" alt="trialproof Malleability Frontier plotting Paired Gain vs 512-anchor TV Drift" width="100%"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://david-engelmann.github.io/trialproof/">
+    <img src="docs/assets/region-matrix.svg" alt="trialproof Two-Tier CN US EU Launch Matrix across 16 Apache-2.0 and MIT checkpoints" width="100%"/>
+  </a>
+</p>
 
 ## Six Orthogonal Axes (`suite-v1`)
 
@@ -19,7 +35,7 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 
 ## Opening Two-Tier Launch Matrix (`suites/suite-v1-launch.json`)
 
-16 Apache-2.0 / MIT checkpoints across **China, United States, and Europe** (Tier 1: `0.6B–4B`, single L4 24GB; Tier 2: `7B–9B`, single A100 40GB):
+16 Apache-2.0 / MIT checkpoints across **China, United States, and Europe** (Tier 1: `0.6B-4B`, single L4 24GB; Tier 2: `7B-9B`, single A100 40GB):
 
 - **China (`CN`):** `Qwen3-0.6B`, `Qwen3-1.7B`, `Qwen3.5-4B` (+ `-Base`), `Qwen3-8B`, `Qwen3.5-9B` (+ `-Base`)
 - **United States (`US`):** `gemma-4-E4B` (+ `-it`), `Phi-4-mini-instruct`, `SmolLM3-3B` (+ `-Base`), `Olmo-3-1025-7B`, `granite-4.2-8b`
@@ -28,8 +44,8 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 ## Quickstart
 
 ```bash
-# Validate all records under runs/suite-v1/
-cargo run -- validate runs/suite-v1
+# Validate all records, verify docs/ matches a fresh build byte-for-byte, and scan zero-CDN
+cargo run -- doctor
 
 # View live coverage across the 16-model CN/US/EU launch matrix
 cargo run -- matrix --suite suites/suite-v1-launch.json --runs runs/suite-v1
@@ -44,9 +60,11 @@ cargo run -- dsl generate --seed 42 --count 200 --out /tmp/tpl1.jsonl --manifest
 cargo run -- build-site --runs runs/suite-v1 --out docs --suite suites/suite-v1-launch.json
 ```
 
+See [`scripts/trialproof_standard_v1.ipynb`](scripts/trialproof_standard_v1.ipynb) for a 3-cell contributor quickstart notebook.
+
 ## Interop (`trialproof-run-v1`)
 
-Wire-compatible with `durer trialproof-export` (including `durer`'s `tpl1_novel_dsl` task mirror and `durer/train/headroom.py`) as well as `verl`, `SkyRL`, `TRL`, `OpenRLHF`, and `Tinker`. See [`SPEC.md`](SPEC.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Wire-compatible with [`durer`](https://github.com/david-engelmann/durer) (`durer trialproof-export`, `durer/tasks/tpl1_dsl.py`, `durer/train/headroom.py`, `durer trialproof-sweep`) as well as `verl`, `SkyRL`, `TRL`, `OpenRLHF`, and `Tinker`. See [`SPEC.md`](SPEC.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 

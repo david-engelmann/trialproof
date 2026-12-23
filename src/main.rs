@@ -85,6 +85,15 @@ enum Commands {
     },
     /// Print the canonical `trialproof-run-v1` contract metadata as JSON.
     Schema,
+    /// Check all records, verify `docs/` matches a fresh build byte-for-byte, and scan zero-CDN.
+    Doctor {
+        #[arg(long, default_value = "runs/suite-v1")]
+        runs: PathBuf,
+        #[arg(long, default_value = "docs")]
+        out: PathBuf,
+        #[arg(long, default_value = "suites/suite-v1-launch.json")]
+        suite: PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -551,6 +560,74 @@ fn run() -> Result<(), String> {
                 "zero_contamination_dsl": "TPL-1"
             });
             println!("{}", serde_json::to_string_pretty(&doc).expect("serialize"));
+            Ok(())
+        }
+        Commands::Doctor { runs, out, suite } => {
+            let files = collect_json_files(&runs)?;
+            if files.is_empty() {
+                return Err(format!("no .json files found under {}", runs.display()));
+            }
+            for file in &files {
+                let rec = load_record(file)?;
+                let report = validate_record(&rec, false);
+                if !report.valid {
+                    return Err(format!(
+                        "invalid record {}: {}",
+                        file.display(),
+                        report.errors.join("; ")
+                    ));
+                }
+            }
+            let tmp_dir =
+                std::env::temp_dir().join(format!("trialproof-doctor-{}", std::process::id()));
+            let _ = fs::remove_dir_all(&tmp_dir);
+            let suite_opt = suite.is_file().then_some(suite.as_path());
+            let summary = build_site(&runs, &tmp_dir, suite_opt)?;
+            let expected_rels = [
+                "index.html",
+                "data.json",
+                "assets/malleability-frontier.svg",
+                "assets/gain-ladder.svg",
+                "assets/region-matrix.svg",
+                "assets/crystallization-headroom.svg",
+            ];
+            let forbidden_cdns = [
+                "https://cdn",
+                "http://cdn",
+                "fonts.googleapis.com",
+                "fonts.gstatic.com",
+                "unpkg.com",
+                "jsdelivr.net",
+                "<script src=\"http",
+            ];
+            let mut errs = Vec::new();
+            for rel in expected_rels {
+                let built = fs::read_to_string(tmp_dir.join(rel))
+                    .map_err(|e| format!("read fresh {rel}: {e}"))?;
+                for bad in forbidden_cdns {
+                    if built.contains(bad) {
+                        errs.push(format!("external CDN '{bad}' detected in {rel}"));
+                    }
+                }
+                let on_disk_path = out.join(rel);
+                match fs::read_to_string(&on_disk_path) {
+                    Ok(disk) if disk == built => {}
+                    Ok(_) => errs.push(format!(
+                        "{} is out of sync with fresh build (run build-site)",
+                        on_disk_path.display()
+                    )),
+                    Err(e) => errs.push(format!("missing {}: {e}", on_disk_path.display())),
+                }
+            }
+            let _ = fs::remove_dir_all(&tmp_dir);
+            if !errs.is_empty() {
+                return Err(errs.join("; "));
+            }
+            println!(
+                "DOCTOR_OK: {} record(s) valid, {} site files byte-exact, 0 external CDNs",
+                summary.record_count,
+                expected_rels.len()
+            );
             Ok(())
         }
     }
