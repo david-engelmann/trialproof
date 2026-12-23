@@ -1,0 +1,273 @@
+{
+  "schema": "trialproof-suite-v1",
+  "suite": "suite-v1",
+  "description": "Opening launch matrix spanning Tier 1 (1.7B-4B, single L4) and Tier 2 (7B-9B, single A100) across China, US, and Europe — permissive Apache-2.0 / MIT checkpoints only.",
+  "models": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "family": "qwen3",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 0.6,
+      "min_vram_gb": 8,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": null,
+      "notes": "Tiny sub-1B anchor and 3-round compounding proof baseline."
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "family": "qwen3",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 1.7,
+      "min_vram_gb": 8,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": null,
+      "notes": "Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."
+    },
+    {
+      "model": "Qwen/Qwen3.5-4B-Base",
+      "family": "qwen3.5-4b",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 4.0,
+      "min_vram_gb": 16,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "Qwen/Qwen3.5-4B",
+      "notes": "Base half of CN Crystallization Gap pair."
+    },
+    {
+      "model": "Qwen/Qwen3.5-4B",
+      "family": "qwen3.5-4b",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 4.0,
+      "min_vram_gb": 16,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "Qwen/Qwen3.5-4B-Base",
+      "notes": "Post-trained half of CN Crystallization Gap pair."
+    },
+    {
+      "model": "google/gemma-4-E4B",
+      "family": "gemma-4-e4b",
+      "region": "US",
+      "lab": "Google",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 4.0,
+      "min_vram_gb": 16,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "google/gemma-4-E4B-it",
+      "notes": "Base half of US Gemma 4 Crystallization Gap pair (sandwich norms)."
+    },
+    {
+      "model": "google/gemma-4-E4B-it",
+      "family": "gemma-4-e4b",
+      "region": "US",
+      "lab": "Google",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 4.0,
+      "min_vram_gb": 16,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "google/gemma-4-E4B",
+      "notes": "Instruct half of US Gemma 4 Crystallization Gap pair."
+    },
+    {
+      "model": "microsoft/Phi-4-mini-instruct",
+      "family": "phi-4-mini",
+      "region": "US",
+      "lab": "Microsoft",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 3.8,
+      "min_vram_gb": 16,
+      "license": "MIT",
+      "variant": "instruct",
+      "paired_counterpart": null,
+      "notes": "Synthetic-textbook control testing whether heavy distillation reduces RL plasticity."
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B-Base",
+      "family": "smollm3-3b",
+      "region": "US",
+      "lab": "Hugging Face",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 3.0,
+      "min_vram_gb": 12,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "HuggingFaceTB/SmolLM3-3B",
+      "notes": "Open-data base checkpoint for auditable Crystallization Gap."
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "family": "smollm3-3b",
+      "region": "US",
+      "lab": "Hugging Face",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 3.0,
+      "min_vram_gb": 12,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "HuggingFaceTB/SmolLM3-3B-Base",
+      "notes": "Open-data instruct counterpart for auditable Crystallization Gap."
+    },
+    {
+      "model": "mistralai/Ministral-3-3B-Instruct-2512",
+      "family": "ministral-3-3b",
+      "region": "EU",
+      "lab": "Mistral AI",
+      "tier_class": "tier1_edge_1_4b",
+      "params_b": 3.0,
+      "min_vram_gb": 12,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": null,
+      "notes": "Flagship European edge checkpoint built for tight VRAM and speed."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "family": "qwen3-8b",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 8.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": null,
+      "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B-Base",
+      "family": "qwen3.5-9b",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 9.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "Qwen/Qwen3.5-9B",
+      "notes": "Tier 2 CN Base half of Crystallization Gap pair."
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "family": "qwen3.5-9b",
+      "region": "CN",
+      "lab": "Alibaba Qwen",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 9.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "Qwen/Qwen3.5-9B-Base",
+      "notes": "Tier 2 CN Instruct half of Crystallization Gap pair."
+    },
+    {
+      "model": "allenai/Olmo-3-1025-7B",
+      "family": "olmo-3-7b",
+      "region": "US",
+      "lab": "AllenAI",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 7.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": null,
+      "notes": "Fully open pretraining and midtraining science baseline."
+    },
+    {
+      "model": "ibm-granite/granite-4.2-8b",
+      "family": "granite-4.2-8b",
+      "region": "US",
+      "lab": "IBM",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 8.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": null,
+      "notes": "Enterprise governance-oriented workstation baseline."
+    },
+    {
+      "model": "mistralai/Ministral-3-8B-Instruct-2512",
+      "family": "ministral-3-8b",
+      "region": "EU",
+      "lab": "Mistral AI",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 8.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": null,
+      "notes": "Flagship European workstation checkpoint."
+    }
+  ],
+  "reference_ceilings": [
+    {
+      "model": "Qwen/Qwen3-8B",
+      "region": "CN",
+      "params_b": 8.0,
+      "license": "Apache-2.0",
+      "target_tier": "tier1_edge_1_4b"
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B",
+      "region": "CN",
+      "params_b": 27.0,
+      "license": "Apache-2.0",
+      "target_tier": "tier2_workstation_7_9b"
+    },
+    {
+      "model": "google/gemma-4-31B-it",
+      "region": "US",
+      "params_b": 31.0,
+      "license": "Apache-2.0",
+      "target_tier": "tier2_workstation_7_9b"
+    }
+  ],
+  "domains": [
+    {
+      "id": "text2sql_final_exam",
+      "title": "Structured SQL Grounding",
+      "regimes": ["rlvr"],
+      "verifier": "SQLite multi-row execution equality",
+      "zero_contamination": false
+    },
+    {
+      "id": "code_mbpp",
+      "title": "Algorithmic Code & Repair",
+      "regimes": ["rlvr"],
+      "verifier": "Isolated Python pytest execution",
+      "zero_contamination": false
+    },
+    {
+      "id": "tpl1_novel_dsl",
+      "title": "TPL-1 Novel Policy DSL",
+      "regimes": ["sft", "rlvr"],
+      "verifier": "Deterministic TPL-1 parser & evaluator (5 test cases/item)",
+      "zero_contamination": true
+    }
+  ],
+  "retention_controls": [
+    {
+      "task": "gsm8k",
+      "n": 500,
+      "max_drop_pts": 5.0
+    },
+    {
+      "task": "code_pytest",
+      "n": 500,
+      "max_drop_pts": 5.0
+    }
+  ]
+}

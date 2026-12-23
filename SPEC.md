@@ -1,0 +1,50 @@
+# `trialproof` Specification (`trialproof-run-v1` & `TPL-1`)
+
+## 1. Purpose
+
+`trialproof` defines a framework-agnostic JSON wire contract for evaluating how effectively an open-weight model improves under gated RL or SFT at a measured distributional drift budget.
+
+## 2. Canonical Record Fields (`trialproof-run-v1`)
+
+### Required
+- `schema`: `"trialproof-run-v1"`
+- `suite`: Non-empty suite identifier (default `"suite-v1"`)
+- `model`: Non-empty base checkpoint ID
+- `task`, `split`: Non-empty strings (`"test"` required under `--strict`)
+- `n`: Paired sample size (`n >= 30`)
+- `base_accuracy`, `cand_accuracy`: Finite probabilities in `[0.0, 1.0]`
+- `delta_pts`: Must equal `(cand_accuracy - base_accuracy) * 100` within `1e-3`
+- `error_reduction_ratio`: Must equal `(cand_accuracy - base_accuracy) / max(1 - base_accuracy, 1e-9)` within `1e-3`
+
+### Optional Measurement, Roster & Provenance Fields
+- `manifest_sha256`, `tv_vs_base`, `kl_vs_base` (Pinsker `TV <= sqrt(KL/2) + 1e-4` enforced), `malleability_per_tv`, `pinsker_looseness_x`
+- `base_tokens_per_s`, `cand_tokens_per_s`, `repair_turns`, `vote_n`
+- `paired_stats`: `{ z, mcnemar_p, e_value, discordant_gain, discordant_loss, promote }`
+- `reference_model`, `retention`, `receipt` (Ed25519 curve point validated)
+- `region` (`CN` | `US` | `EU` | `GLOBAL`), `lab`, `tier_class` (`tier1_edge_1_4b` | `tier2_workstation_7_9b`), `regime` (`rlvr` | `sft` | `hybrid`), `track` (`standard-v1` | `open-v1`)
+- `pre_rl_headroom`: `{ pass_at_1, pass_at_k, k >= 2, headroom_gap_pts, mean_token_entropy, n }`
+- `lr_bandwidth`: `{ lrs_tested, lrs_improved, lrs_diverged, selected_lr, survival_rate }`
+- `compounding_curve`: Strictly increasing rounds with `{ round, cand_accuracy, delta_pts, tv_vs_base, kl_vs_base, promoted, mean_abs_cosine_interference }`
+- `schlieren_diff`: `{ stable_rank, intruder_dims, max_singular_ratio, diff_card_url }`
+- `quantization_fidelity`: `{ quant_format, quant_accuracy, retention_frac }`
+
+## 3. Transparent Malleability Grades (`A+`–`D`)
+
+Computed deterministically from raw fields (raw numbers are always shown alongside grades):
+- **`A+`**: `delta_pts > 0`, `malleability_per_tv >= 180`, `ERR >= 0.15`, worst retention delta `>= -5.0`
+- **`A`**: `delta_pts > 0`, `malleability_per_tv >= 100`, `ERR >= 0.10`, worst retention delta `>= -3.5`
+- **`B`**: `delta_pts > 0`, `malleability_per_tv >= 50`, `ERR >= 0.05`, worst retention delta `>= -5.0`
+- **`C`**: `delta_pts > 0`
+- **`D`**: `delta_pts <= 0`
+
+## 4. `TPL-1` Zero-Contamination Policy DSL
+
+Ordered rules separated by `;` with a mandatory trailing `ELSE` fallback:
+```text
+program := rule (";" rule)* ";" "ELSE" "=>" action
+rule    := "WHEN" pred ("AND" pred)* "=>" action
+pred    := field ("=="|"!="|">="|"<="|">"|"<"|"IN") value
+action  := "SET" scalar | "ADD" int | "MUL" int | "CLAMP" int int | "TAG" label
+```
+Fields: `score` (int), `age` (int), `amount` (int), `tier` (str), `region` (str), `flagged` (bool).
+Both `trialproof/src/dsl.rs` and `durer/tasks/tpl1_dsl.py` share identical SplitMix64 constants for bit-exact dataset parity.

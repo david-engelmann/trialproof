@@ -1,0 +1,72 @@
+{
+  "schema": "trialproof-run-v1",
+  "suite": "suite-v1",
+  "model": "Qwen/Qwen3-1.7B",
+  "task": "text2sql_final_exam",
+  "split": "test",
+  "n": 2330,
+  "manifest_sha256": "c8e55132e6ee545a4ba47f2c765e74114d83fad6bd4a85c6437ae696044da51e",
+  "base_accuracy": 0.591416,
+  "cand_accuracy": 0.645494,
+  "delta_pts": 5.4077,
+  "error_reduction_ratio": 0.132353,
+  "tv_vs_base": 0.048327,
+  "kl_vs_base": 0.300324,
+  "malleability_per_tv": 111.8987,
+  "pinsker_looseness_x": 8.018,
+  "base_tokens_per_s": 257.36,
+  "cand_tokens_per_s": 158.64,
+  "repair_turns": 0,
+  "vote_n": 1,
+  "paired_stats": {
+    "z": 6.722155694344074,
+    "mcnemar_p": 2.4704111680434905e-11,
+    "e_value": 1171792685.4694705,
+    "discordant_gain": 242,
+    "discordant_loss": 116,
+    "promote": true
+  },
+  "reference_model": {
+    "model": "Qwen/Qwen3-8B",
+    "accuracy": 0.666953,
+    "tokens_per_s": 85.15,
+    "gap_closed_frac": 0.7159
+  },
+  "retention": {
+    "code_pytest": {
+      "n": 40,
+      "delta_pts": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "z": 0.0,
+      "pass": true
+    },
+    "gsm8k": {
+      "n": 500,
+      "delta_pts": -3.2,
+      "wins": 35,
+      "losses": 51,
+      "z": -1.73,
+      "pass": true
+    }
+  },
+  "receipt": {
+    "adapter_id": "durer-qwen3-1.7b-text2sql-v1",
+    "artifact_digest_hex": "04406a601551ada1e463d4e3a4c3cd46b8d8c1cbe699a058c64266899cc7e90d",
+    "merkle_root_hex": "c9b8f510f3d54a06c9056a7261644967667d68f474cfb98c6ffed856442920ec",
+    "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
+    "ring0_signature_hex": "f3a37c204e5e238c6b9c1b8db8774bf71c59727f215ab9ad09887a413e09e6e39bca3665136123757157b6ca852d5d6d130ce18d6aa9d67bd265d71925b2670c"
+  },
+  "run_id": "qwen3-1.7b_text2sql-final-exam_durer-v1",
+  "framework": "durer",
+  "model_variant": "base",
+  "params_b": 1.7,
+  "license": "Apache-2.0",
+  "region": "CN",
+  "lab": "Alibaba Qwen",
+  "tier_class": "tier1_edge_1_4b",
+  "regime": "rlvr",
+  "track": "open-v1",
+  "provenance_url": "https://github.com/david-engelmann/durer/tree/main/docs/fleet/artifacts/campaign_2026-12-22_launch",
+  "notes": "Sealed 2,330-row final exam (manifest c8e55132...). Closes 71.6% of the 1.7B->8B base gap at 1.86x serving throughput. Retention deltas sourced from ladder_1_7b_blaze.json seed_0 (exact winner adapter)."
+}

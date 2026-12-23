@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="Malleability Frontier: TV Drift vs Paired Gain">
+<defs>
+  <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#bgGrad)" stroke="#243041" stroke-width="1"/>
+<text x="74" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. 512-Anchor TV Drift</text>
+<text x="74" y="46" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Upper-left is best: large verified accuracy gains per unit of distributional drift (iso-malleability rays in pts/TV)</text>
+<line x1="74.0" y1="58.0" x2="74.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="74.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.000</text>
+<line x1="266.5" y1="58.0" x2="266.5" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="266.5" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.025</text>
+<line x1="459.0" y1="58.0" x2="459.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="459.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.050</text>
+<line x1="651.5" y1="58.0" x2="651.5" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="651.5" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.075</text>
+<line x1="844.0" y1="58.0" x2="844.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="844.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.100</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="371.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+0</text>
+<line x1="74.0" y1="290.5" x2="844.0" y2="290.5" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="294.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+4</text>
+<line x1="74.0" y1="213.0" x2="844.0" y2="213.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="216.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+9</text>
+<line x1="74.0" y1="135.5" x2="844.0" y2="135.5" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="139.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+14</text>
+<line x1="74.0" y1="58.0" x2="844.0" y2="58.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="61.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+18</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="281.9" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="840.0" y="292.9" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">50 pts/TV</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="195.8" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="840.0" y="206.8" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">100 pts/TV</text>
+<line x1="74.0" y1="368.0" x2="767.0" y2="58.0" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="763.0" y="69.0" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">200 pts/TV</text>
+<polyline fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" points="420.2,187.9 646.2,114.0"/>
+<text x="459.0" y="412.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV, 512 anchors)</text>
+<text x="22" y="213.0" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 213.0)" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Paired Gain (percentage points)</text>
+<g><title>[CN] Qwen3-1.7B (test, +5.41 pts): TV=0.0483, gain=+5.41 pts, grade=A, n=2330</title><circle cx="446.1" cy="274.9" r="8.8" fill="#f59e0b" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<text x="461.9" y="278.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +5.41 pts)</text>
+<g><title>[CN] Qwen3-0.6B (test, +10.46 pts): TV=0.0450, gain=+10.46 pts, grade=C, n=1750</title><circle cx="420.2" cy="187.9" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
+<text x="434.8" y="191.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (test, +10.46 pts)</text>
+<g><title>[CN] Qwen3-0.6B (dev, +14.75 pts): TV=0.0743, gain=+14.75 pts, grade=A+, n=2000</title><circle cx="646.2" cy="114.0" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
+<text x="631.1" y="118.0" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (dev, +14.75 pts)</text>
+<g><title>[CN] Qwen3-1.7B (dev, +4.40 pts): TV=0.0456, gain=+4.40 pts, grade=B, n=2000</title><circle cx="424.9" cy="292.2" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<text x="440.1" y="296.2" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (dev, +4.40 pts)</text>
+<circle cx="536.0" cy="23.0" r="4.5" fill="#f59e0b"/><text x="545.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Verified Receipt</text>
+<circle cx="644.0" cy="23.0" r="4.5" fill="#2dd4bf"/><text x="653.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Sealed Paired</text>
+<circle cx="752.0" cy="23.0" r="4.5" fill="#60a5fa"/><text x="761.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Dev Screening</text>
+</svg>

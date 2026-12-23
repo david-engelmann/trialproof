@@ -1,0 +1,356 @@
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::PathBuf;
+
+use trialproof::TRIALPROOF_SCHEMA;
+use trialproof::compare::{compare_twins, compute_crystallization_gaps, compute_pareto_frontier};
+use trialproof::dsl::{TplValue, eval_tpl1_program, generate_tpl1_dataset};
+use trialproof::render::build_site;
+use trialproof::schema::{
+    CompoundingRound, LrBandwidth, PairedStats, PreRlHeadroom, ReceiptRef, TrialproofRecord,
+};
+use trialproof::stats::{
+    compute_axes, enrich_record, mcnemar_exact_p, paired_e_value, paired_z, wilson_ci,
+};
+use trialproof::suite::{compute_matrix_status, load_launch_matrix};
+use trialproof::validate::validate_record;
+
+fn sample_valid_record() -> TrialproofRecord {
+    let base_acc = 0.591416_f64;
+    let cand_acc = 0.645494_f64;
+    let tv = Some(0.048327_f64);
+    let kl = Some(0.300324_f64);
+    let (delta_pts, err, mal, pinsker) = compute_axes(base_acc, cand_acc, tv, kl);
+    TrialproofRecord {
+        schema: TRIALPROOF_SCHEMA.to_string(),
+        suite: "suite-v1".to_string(),
+        model: "Qwen/Qwen3-1.7B".to_string(),
+        task: "text2sql_final_exam".to_string(),
+        split: "test".to_string(),
+        n: 2330,
+        manifest_sha256: Some(
+            "c8e55132e6ee545a4ba47f2c765e74114d83fad6bd4a85c6437ae696044da51e".to_string(),
+        ),
+        base_accuracy: base_acc,
+        cand_accuracy: cand_acc,
+        delta_pts,
+        error_reduction_ratio: err,
+        tv_vs_base: tv,
+        kl_vs_base: kl,
+        malleability_per_tv: mal,
+        pinsker_looseness_x: pinsker,
+        base_tokens_per_s: Some(257.36),
+        cand_tokens_per_s: Some(158.64),
+        repair_turns: 0,
+        vote_n: 1,
+        paired_stats: Some(PairedStats {
+            z: paired_z(242, 116, 2330),
+            mcnemar_p: Some(mcnemar_exact_p(242, 116)),
+            e_value: Some(paired_e_value(242, 116)),
+            discordant_gain: Some(242),
+            discordant_loss: Some(116),
+            promote: true,
+        }),
+        reference_model: None,
+        retention: None,
+        receipt: None,
+        run_id: Some("sample-run".to_string()),
+        framework: Some("durer".to_string()),
+        model_variant: Some("base".to_string()),
+        params_b: Some(1.7),
+        license: Some("Apache-2.0".to_string()),
+        provenance_url: None,
+        attestation_digest_blake3: None,
+        notes: None,
+        region: Some("CN".to_string()),
+        lab: Some("Alibaba Qwen".to_string()),
+        tier_class: Some("tier1_edge_1_4b".to_string()),
+        regime: Some("rlvr".to_string()),
+        track: Some("open-v1".to_string()),
+        pre_rl_headroom: Some(PreRlHeadroom {
+            pass_at_1: 0.55,
+            pass_at_k: 0.72,
+            k: 8,
+            headroom_gap_pts: 17.0,
+            mean_token_entropy: Some(0.42),
+            n: Some(500),
+        }),
+        lr_bandwidth: Some(LrBandwidth {
+            lrs_tested: vec![1e-5, 3e-5, 8e-5],
+            lrs_improved: 2,
+            lrs_diverged: 0,
+            selected_lr: Some(3e-5),
+            survival_rate: 0.6667,
+        }),
+        compounding_curve: Some(vec![
+            CompoundingRound {
+                round: 1,
+                cand_accuracy: 0.62,
+                delta_pts: 2.86,
+                tv_vs_base: Some(0.03),
+                kl_vs_base: Some(0.1),
+                promoted: true,
+                mean_abs_cosine_interference: None,
+            },
+            CompoundingRound {
+                round: 2,
+                cand_accuracy: 0.6455,
+                delta_pts: 5.41,
+                tv_vs_base: Some(0.0483),
+                kl_vs_base: Some(0.3),
+                promoted: true,
+                mean_abs_cosine_interference: Some(0.12),
+            },
+        ]),
+        schlieren_diff: None,
+        quantization_fidelity: None,
+    }
+}
+
+#[test]
+fn exact_stats_match_final_exam_artifacts() {
+    let z = paired_z(242, 116, 2330).expect("paired_z");
+    assert!((z - 6.722156).abs() < 1e-3, "got z={z}");
+
+    let p = mcnemar_exact_p(242, 116);
+    assert!(
+        (p.log10() - 2.470411e-11_f64.log10()).abs() < 0.01,
+        "got p={p:e}"
+    );
+
+    let e = paired_e_value(242, 116);
+    assert!(
+        (e.log10() - 1_171_792_685.47_f64.log10()).abs() < 0.01,
+        "got e={e:e}"
+    );
+
+    let e_r1 = paired_e_value(241, 58);
+    assert!(
+        (e_r1.log10() - 4.2959658e24_f64.log10()).abs() < 0.01,
+        "got e_r1={e_r1:e}"
+    );
+
+    let [lo, hi] = wilson_ci(0.5 * 100.0, 100, 1.959_963_984_540_054);
+    assert!((lo - 0.4038).abs() < 1e-3 && (hi - 0.5962).abs() < 1e-3);
+}
+
+#[test]
+fn all_seeded_suite_v1_runs_validate_cleanly() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("runs/suite-v1");
+    let mut count = 0usize;
+    let mut strict_count = 0usize;
+    for entry in fs::read_dir(&dir).expect("read runs/suite-v1") {
+        let path = entry.expect("entry").path();
+        if path.extension().and_then(|s| s.to_str()) != Some("json") {
+            continue;
+        }
+        let raw = fs::read_to_string(&path).expect("read json");
+        let rec: TrialproofRecord = serde_json::from_str(&raw).expect("parse json");
+        let report = validate_record(&rec, false);
+        assert!(
+            report.valid,
+            "failed on {}: {:?}",
+            path.display(),
+            report.errors
+        );
+        if rec.split == "test" {
+            let strict_report = validate_record(&rec, true);
+            assert!(
+                strict_report.valid,
+                "strict failed on {}: {:?}",
+                path.display(),
+                strict_report.errors
+            );
+            strict_count += 1;
+        }
+        count += 1;
+    }
+    assert_eq!(count, 4);
+    assert_eq!(strict_count, 2);
+}
+
+#[test]
+fn adversarial_validation_rejects_tampering() {
+    let base = sample_valid_record();
+    assert!(validate_record(&base, true).valid);
+
+    let mut bad_delta = base.clone();
+    bad_delta.delta_pts += 0.5;
+    assert!(!validate_record(&bad_delta, false).valid);
+
+    let mut bad_region = base.clone();
+    bad_region.region = Some("MARS".to_string());
+    assert!(!validate_record(&bad_region, false).valid);
+
+    let mut bad_headroom = base.clone();
+    if let Some(ref mut h) = bad_headroom.pre_rl_headroom {
+        h.headroom_gap_pts = 99.0;
+    }
+    assert!(!validate_record(&bad_headroom, false).valid);
+
+    let mut bad_lr = base.clone();
+    if let Some(ref mut lr) = bad_lr.lr_bandwidth {
+        lr.survival_rate = 0.1;
+    }
+    assert!(!validate_record(&bad_lr, false).valid);
+
+    let mut bad_curve = base.clone();
+    if let Some(ref mut c) = bad_curve.compounding_curve {
+        c[1].round = 1;
+    }
+    assert!(!validate_record(&bad_curve, false).valid);
+
+    let mut bad_pinsker = base.clone();
+    bad_pinsker.kl_vs_base = Some(0.001);
+    bad_pinsker.tv_vs_base = Some(0.1);
+    assert!(
+        validate_record(&bad_pinsker, false)
+            .errors
+            .iter()
+            .any(|e| e.contains("Pinsker"))
+    );
+
+    let mut bad_counts = base.clone();
+    if let Some(ref mut ps) = bad_counts.paired_stats {
+        ps.discordant_gain = Some(2000);
+        ps.discordant_loss = Some(500);
+    }
+    assert!(!validate_record(&bad_counts, false).valid);
+
+    let mut bad_hex = base.clone();
+    bad_hex.receipt = Some(ReceiptRef {
+        adapter_id: Some("bad".to_string()),
+        artifact_digest_hex: Some("zzzz".to_string()),
+        merkle_root_hex: None,
+        ring0_pubkey_hex: Some("00".repeat(31)),
+        ring0_signature_hex: Some("ab".repeat(64)),
+    });
+    assert!(!validate_record(&bad_hex, false).valid);
+}
+
+#[test]
+fn tpl1_dsl_is_deterministic_and_self_verifying() {
+    let ds1 = generate_tpl1_dataset(42, 25);
+    let ds2 = generate_tpl1_dataset(42, 25);
+    assert_eq!(ds1.manifest_sha256, ds2.manifest_sha256);
+    assert_eq!(ds1.examples.len(), 25);
+
+    for ex in &ds1.examples {
+        assert_eq!(ex.test_cases.len(), 5);
+        for tc in &ex.test_cases {
+            let got = eval_tpl1_program(&ex.reference_program, &tc.input).expect("eval ok");
+            assert_eq!(got, tc.expected);
+        }
+    }
+
+    let mut rec = BTreeMap::new();
+    rec.insert("score".to_string(), TplValue::Int(85));
+    rec.insert("age".to_string(), TplValue::Int(30));
+    rec.insert("amount".to_string(), TplValue::Int(100));
+    rec.insert("tier".to_string(), TplValue::Str("gold".to_string()));
+    rec.insert("region".to_string(), TplValue::Str("eu".to_string()));
+    rec.insert("flagged".to_string(), TplValue::Bool(false));
+    let out = eval_tpl1_program(
+        "WHEN flagged == true => SET 0; WHEN score >= 80 AND tier == gold => MUL 3; ELSE => CLAMP 10 200",
+        &rec,
+    )
+    .expect("eval custom");
+    assert_eq!(out, TplValue::Int(300));
+    assert!(eval_tpl1_program("WHEN score >= 50 => SET 1", &rec).is_err());
+}
+
+#[test]
+fn launch_matrix_status_and_pareto_gap() {
+    let suite_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("suites/suite-v1-launch.json");
+    let matrix = load_launch_matrix(&suite_path).expect("load matrix");
+    assert_eq!(matrix.models.len(), 16);
+
+    let mut base_rec = sample_valid_record();
+    base_rec.run_id = Some("base-r".to_string());
+    base_rec.model_variant = Some("base".to_string());
+    base_rec.tv_vs_base = Some(0.05);
+    base_rec.delta_pts = 8.0;
+    base_rec.cand_accuracy = base_rec.base_accuracy + 0.08;
+    let (_, err, mal, pk) = compute_axes(
+        base_rec.base_accuracy,
+        base_rec.cand_accuracy,
+        base_rec.tv_vs_base,
+        base_rec.kl_vs_base,
+    );
+    base_rec.error_reduction_ratio = err;
+    base_rec.malleability_per_tv = mal;
+    base_rec.pinsker_looseness_x = pk;
+
+    let mut inst_rec = base_rec.clone();
+    inst_rec.model = "Qwen/Qwen3-1.7B-Instruct".to_string();
+    inst_rec.model_variant = Some("instruct".to_string());
+    inst_rec.run_id = Some("inst-r".to_string());
+    inst_rec.tv_vs_base = Some(0.07);
+    inst_rec.delta_pts = 3.0;
+    inst_rec.cand_accuracy = inst_rec.base_accuracy + 0.03;
+    let (_, err2, mal2, pk2) = compute_axes(
+        inst_rec.base_accuracy,
+        inst_rec.cand_accuracy,
+        inst_rec.tv_vs_base,
+        inst_rec.kl_vs_base,
+    );
+    inst_rec.error_reduction_ratio = err2;
+    inst_rec.malleability_per_tv = mal2;
+    inst_rec.pinsker_looseness_x = pk2;
+
+    let e_base = enrich_record(base_rec, None);
+    let e_inst = enrich_record(inst_rec, None);
+    let status = compute_matrix_status(&matrix, std::slice::from_ref(&e_base));
+    assert_eq!(status.covered_models, 1);
+    assert_eq!(status.queued_models, 15);
+    assert!(compare_twins(&e_base, &e_inst).crystallization_gap > 0.1);
+    assert_eq!(
+        compute_crystallization_gaps(&[e_base.clone(), e_inst.clone()]).len(),
+        1
+    );
+    assert_eq!(
+        compute_pareto_frontier(&[e_base, e_inst]),
+        vec!["base-r".to_string()]
+    );
+}
+
+#[test]
+fn build_site_produces_four_zero_cdn_svgs() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let summary = build_site(
+        &root.join("runs/suite-v1"),
+        tmp.path(),
+        Some(&root.join("suites/suite-v1-launch.json")),
+    )
+    .expect("build_site");
+    assert_eq!(summary.record_count, 4);
+    assert!(summary.pareto_count >= 1);
+
+    for rel in [
+        "index.html",
+        "data.json",
+        "assets/malleability-frontier.svg",
+        "assets/gain-ladder.svg",
+        "assets/region-matrix.svg",
+        "assets/crystallization-headroom.svg",
+    ] {
+        let p = tmp.path().join(rel);
+        assert!(p.is_file(), "missing {}", p.display());
+        let text = fs::read_to_string(&p).expect("read artifact");
+        for forbidden in [
+            "https://cdn",
+            "http://cdn",
+            "fonts.googleapis.com",
+            "fonts.gstatic.com",
+            "unpkg.com",
+            "jsdelivr.net",
+            "<script src=\"http",
+        ] {
+            assert!(
+                !text.contains(forbidden),
+                "found external CDN reference '{forbidden}' in {rel}"
+            );
+        }
+    }
+}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Two-Tier CN US EU Launch Matrix">
+<defs>
+  <linearGradient id="matBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#matBg)" stroke="#243041" stroke-width="1"/>
+<text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Two-Tier Global Launch Matrix (CN · US · EU — Apache-2.0 / MIT)</text>
+<text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Tier 1 (0.6B–4B, single L4 24GB) &amp; Tier 2 (7B–9B, single A100 40GB) · Gold = Verified · Teal = Sealed · Dashed = Queued</text>
+<rect x="28.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="28.0" y="68" width="256.0" height="3" rx="1.5" fill="#f59e0b"/>
+<text x="40.0" y="90" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">CN</text>
+<text x="62.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">China · Alibaba Qwen</text>
+<rect x="38.0" y="104.0" width="236.0" height="24" rx="5" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1" />
+<circle cx="49.0" cy="116.0" r="3.5" fill="#2dd4bf"/>
+<text x="58.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-0.6B</text>
+<text x="268.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 0.6B</text>
+<rect x="38.0" y="133.0" width="236.0" height="24" rx="5" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1" />
+<circle cx="49.0" cy="145.0" r="3.5" fill="#f59e0b"/>
+<text x="58.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-1.7B</text>
+<text x="268.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 1.7B</text>
+<rect x="38.0" y="162.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="174.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="177.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-4B-Base</text>
+<text x="268.0" y="177.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="38.0" y="191.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="203.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="206.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-4B</text>
+<text x="268.0" y="206.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="38.0" y="220.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="232.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="235.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-8B</text>
+<text x="268.0" y="235.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+<rect x="38.0" y="249.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="261.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="264.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-9B-Base</text>
+<text x="268.0" y="264.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 9.0B</text>
+<rect x="38.0" y="278.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="290.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="293.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-9B</text>
+<text x="268.0" y="293.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 9.0B</text>
+<rect x="312.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="312.0" y="68" width="256.0" height="3" rx="1.5" fill="#60a5fa"/>
+<text x="324.0" y="90" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">US</text>
+<text x="346.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">United States · Google / MS / HF / AI2 / IBM</text>
+<rect x="322.0" y="104.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="116.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">gemma-4-E4B</text>
+<text x="552.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="322.0" y="133.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="145.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">gemma-4-E4B-it</text>
+<text x="552.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="322.0" y="162.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="174.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="177.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Phi-4-mini-instruct</text>
+<text x="552.0" y="177.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.8B</text>
+<rect x="322.0" y="191.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="203.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="206.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">SmolLM3-3B-Base</text>
+<text x="552.0" y="206.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="322.0" y="220.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="232.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="235.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">SmolLM3-3B</text>
+<text x="552.0" y="235.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="322.0" y="249.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="261.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="264.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Olmo-3-1025-7B</text>
+<text x="552.0" y="264.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 7.0B</text>
+<rect x="322.0" y="278.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="290.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="293.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">granite-4.2-8b</text>
+<text x="552.0" y="293.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+<rect x="596.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="596.0" y="68" width="256.0" height="3" rx="1.5" fill="#a78bfa"/>
+<text x="608.0" y="90" fill="#a78bfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">EU</text>
+<text x="630.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">Europe · Mistral AI</text>
+<rect x="606.0" y="104.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="617.0" cy="116.0" r="3.5" fill="#4b5563"/>
+<text x="626.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-3B-Instruct-2512</text>
+<text x="836.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="606.0" y="133.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="617.0" cy="145.0" r="3.5" fill="#4b5563"/>
+<text x="626.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-8B-Instruct-2512</text>
+<text x="836.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+</svg>

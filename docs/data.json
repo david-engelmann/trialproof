@@ -1,0 +1,741 @@
+{
+  "schema": "trialproof-index-v1",
+  "suite": "suite-v1",
+  "record_count": 4,
+  "verified_receipt_count": 1,
+  "sealed_paired_count": 1,
+  "dev_screening_count": 2,
+  "pareto_frontier_ids": [
+    "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
+    "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1"
+  ],
+  "crystallization_gaps": [],
+  "launch_matrix": {
+    "suite": "suite-v1",
+    "total_models": 16,
+    "covered_models": 2,
+    "queued_models": 14,
+    "regions": {
+      "CN": 7,
+      "EU": 2,
+      "US": 7
+    },
+    "rows": [
+      {
+        "spec": {
+          "model": "Qwen/Qwen3-0.6B",
+          "family": "qwen3",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 0.6,
+          "min_vram_gb": 8,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "notes": "Tiny sub-1B anchor and 3-round compounding proof baseline."
+        },
+        "status": "sealed_paired",
+        "run_count": 2,
+        "domains_covered": [
+          "text2sql_heldout"
+        ],
+        "best_gain_pts": 14.75,
+        "best_malleability": 232.6029,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3-1.7B",
+          "family": "qwen3",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 1.7,
+          "min_vram_gb": 8,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "notes": "Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."
+        },
+        "status": "verified_receipt",
+        "run_count": 2,
+        "domains_covered": [
+          "text2sql_final_exam",
+          "text2sql_heldout"
+        ],
+        "best_gain_pts": 5.4077,
+        "best_malleability": 111.8987,
+        "best_grade": "A",
+        "best_tier": "verified_receipt"
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3.5-4B-Base",
+          "family": "qwen3.5-4b",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 4.0,
+          "min_vram_gb": 16,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "Qwen/Qwen3.5-4B",
+          "notes": "Base half of CN Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3.5-4B",
+          "family": "qwen3.5-4b",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 4.0,
+          "min_vram_gb": 16,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "Qwen/Qwen3.5-4B-Base",
+          "notes": "Post-trained half of CN Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "google/gemma-4-E4B",
+          "family": "gemma-4-e4b",
+          "region": "US",
+          "lab": "Google",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 4.0,
+          "min_vram_gb": 16,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "google/gemma-4-E4B-it",
+          "notes": "Base half of US Gemma 4 Crystallization Gap pair (sandwich norms)."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "google/gemma-4-E4B-it",
+          "family": "gemma-4-e4b",
+          "region": "US",
+          "lab": "Google",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 4.0,
+          "min_vram_gb": 16,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "google/gemma-4-E4B",
+          "notes": "Instruct half of US Gemma 4 Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "microsoft/Phi-4-mini-instruct",
+          "family": "phi-4-mini",
+          "region": "US",
+          "lab": "Microsoft",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 3.8,
+          "min_vram_gb": 16,
+          "license": "MIT",
+          "variant": "instruct",
+          "notes": "Synthetic-textbook control testing whether heavy distillation reduces RL plasticity."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "HuggingFaceTB/SmolLM3-3B-Base",
+          "family": "smollm3-3b",
+          "region": "US",
+          "lab": "Hugging Face",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 3.0,
+          "min_vram_gb": 12,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "HuggingFaceTB/SmolLM3-3B",
+          "notes": "Open-data base checkpoint for auditable Crystallization Gap."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "HuggingFaceTB/SmolLM3-3B",
+          "family": "smollm3-3b",
+          "region": "US",
+          "lab": "Hugging Face",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 3.0,
+          "min_vram_gb": 12,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "HuggingFaceTB/SmolLM3-3B-Base",
+          "notes": "Open-data instruct counterpart for auditable Crystallization Gap."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "mistralai/Ministral-3-3B-Instruct-2512",
+          "family": "ministral-3-3b",
+          "region": "EU",
+          "lab": "Mistral AI",
+          "tier_class": "tier1_edge_1_4b",
+          "params_b": 3.0,
+          "min_vram_gb": 12,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "notes": "Flagship European edge checkpoint built for tight VRAM and speed."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3-8B",
+          "family": "qwen3-8b",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 8.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3.5-9B-Base",
+          "family": "qwen3.5-9b",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 9.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "Qwen/Qwen3.5-9B",
+          "notes": "Tier 2 CN Base half of Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "Qwen/Qwen3.5-9B",
+          "family": "qwen3.5-9b",
+          "region": "CN",
+          "lab": "Alibaba Qwen",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 9.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "Qwen/Qwen3.5-9B-Base",
+          "notes": "Tier 2 CN Instruct half of Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "allenai/Olmo-3-1025-7B",
+          "family": "olmo-3-7b",
+          "region": "US",
+          "lab": "AllenAI",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 7.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "notes": "Fully open pretraining and midtraining science baseline."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "ibm-granite/granite-4.2-8b",
+          "family": "granite-4.2-8b",
+          "region": "US",
+          "lab": "IBM",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 8.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "notes": "Enterprise governance-oriented workstation baseline."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "mistralai/Ministral-3-8B-Instruct-2512",
+          "family": "ministral-3-8b",
+          "region": "EU",
+          "lab": "Mistral AI",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 8.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "notes": "Flagship European workstation checkpoint."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      }
+    ],
+    "reference_ceilings": [
+      {
+        "model": "Qwen/Qwen3-8B",
+        "region": "CN",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "target_tier": "tier1_edge_1_4b"
+      },
+      {
+        "model": "Qwen/Qwen3.8-27B",
+        "region": "CN",
+        "params_b": 27.0,
+        "license": "Apache-2.0",
+        "target_tier": "tier2_workstation_7_9b"
+      },
+      {
+        "model": "google/gemma-4-31B-it",
+        "region": "US",
+        "params_b": 31.0,
+        "license": "Apache-2.0",
+        "target_tier": "tier2_workstation_7_9b"
+      }
+    ],
+    "domains": [
+      {
+        "id": "text2sql_final_exam",
+        "title": "Structured SQL Grounding",
+        "regimes": [
+          "rlvr"
+        ],
+        "verifier": "SQLite multi-row execution equality",
+        "zero_contamination": false
+      },
+      {
+        "id": "code_mbpp",
+        "title": "Algorithmic Code & Repair",
+        "regimes": [
+          "rlvr"
+        ],
+        "verifier": "Isolated Python pytest execution",
+        "zero_contamination": false
+      },
+      {
+        "id": "tpl1_novel_dsl",
+        "title": "TPL-1 Novel Policy DSL",
+        "regimes": [
+          "sft",
+          "rlvr"
+        ],
+        "verifier": "Deterministic TPL-1 parser & evaluator (5 test cases/item)",
+        "zero_contamination": true
+      }
+    ],
+    "retention_controls": [
+      {
+        "task": "gsm8k",
+        "n": 500,
+        "max_drop_pts": 5.0
+      },
+      {
+        "task": "code_pytest",
+        "n": 500,
+        "max_drop_pts": 5.0
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "qwen3-1.7b_text2sql-final-exam_durer-v1",
+      "digest_blake3": "49a0a44266b7d3a01ad84f8a156655f9ffc967c2cb026faa61b31c064fe2d146",
+      "tier": "verified_receipt",
+      "base_ci95": [
+        0.571322,
+        0.61121
+      ],
+      "cand_ci95": [
+        0.625846,
+        0.664664
+      ],
+      "recomputed_z": 6.7222,
+      "recomputed_mcnemar_p": 2.4704111680434905e-11,
+      "recomputed_e_value": 1171792685.4694705,
+      "throughput_ratio": 1.863,
+      "min_retention_delta_pts": -3.2,
+      "retention_elasticity": -0.5917,
+      "malleability_grade": "A",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3-1.7b_text2sql-final-exam_durer-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "task": "text2sql_final_exam",
+        "split": "test",
+        "n": 2330,
+        "manifest_sha256": "c8e55132e6ee545a4ba47f2c765e74114d83fad6bd4a85c6437ae696044da51e",
+        "base_accuracy": 0.591416,
+        "cand_accuracy": 0.645494,
+        "delta_pts": 5.4077,
+        "error_reduction_ratio": 0.132353,
+        "tv_vs_base": 0.048327,
+        "kl_vs_base": 0.300324,
+        "malleability_per_tv": 111.8987,
+        "pinsker_looseness_x": 8.018,
+        "base_tokens_per_s": 257.36,
+        "cand_tokens_per_s": 158.64,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 6.722155694344074,
+          "mcnemar_p": 2.4704111680434905e-11,
+          "e_value": 1171792685.4694705,
+          "discordant_gain": 242,
+          "discordant_loss": 116,
+          "promote": true
+        },
+        "reference_model": {
+          "model": "Qwen/Qwen3-8B",
+          "accuracy": 0.666953,
+          "tokens_per_s": 85.15,
+          "gap_closed_frac": 0.7159
+        },
+        "retention": {
+          "code_pytest": {
+            "n": 40,
+            "delta_pts": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "z": 0.0,
+            "pass": true
+          },
+          "gsm8k": {
+            "n": 500,
+            "delta_pts": -3.2,
+            "wins": 35,
+            "losses": 51,
+            "z": -1.73,
+            "pass": true
+          }
+        },
+        "receipt": {
+          "adapter_id": "durer-qwen3-1.7b-text2sql-v1",
+          "artifact_digest_hex": "04406a601551ada1e463d4e3a4c3cd46b8d8c1cbe699a058c64266899cc7e90d",
+          "merkle_root_hex": "c9b8f510f3d54a06c9056a7261644967667d68f474cfb98c6ffed856442920ec",
+          "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
+          "ring0_signature_hex": "f3a37c204e5e238c6b9c1b8db8774bf71c59727f215ab9ad09887a413e09e6e39bca3665136123757157b6ca852d5d6d130ce18d6aa9d67bd265d71925b2670c"
+        },
+        "run_id": "qwen3-1.7b_text2sql-final-exam_durer-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 1.7,
+        "license": "Apache-2.0",
+        "provenance_url": "https://github.com/david-engelmann/durer/tree/main/docs/fleet/artifacts/campaign_2026-12-22_launch",
+        "notes": "Sealed 2,330-row final exam (manifest c8e55132...). Closes 71.6% of the 1.7B->8B base gap at 1.86x serving throughput. Retention deltas sourced from ladder_1_7b_blaze.json seed_0 (exact winner adapter).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
+      "id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
+      "digest_blake3": "61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.407266,
+        0.453611
+      ],
+      "cand_ci95": [
+        0.511437,
+        0.558124
+      ],
+      "recomputed_z": 10.9359,
+      "recomputed_mcnemar_p": 1.140994570419725e-27,
+      "recomputed_e_value": 4.2959658156765594e+24,
+      "min_retention_delta_pts": -7.4074,
+      "retention_elasticity": -0.7084,
+      "malleability_grade": "C",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-0.6b_text2sql-heldout-r1_durer-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-0.6B",
+        "task": "text2sql_heldout",
+        "split": "test",
+        "n": 1750,
+        "manifest_sha256": "72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea",
+        "base_accuracy": 0.430286,
+        "cand_accuracy": 0.534857,
+        "delta_pts": 10.4571,
+        "error_reduction_ratio": 0.183551,
+        "tv_vs_base": 0.044957,
+        "kl_vs_base": 0.176214,
+        "malleability_per_tv": 232.6029,
+        "pinsker_looseness_x": 6.603,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 10.935884001722796,
+          "mcnemar_p": 1.140994570419725e-27,
+          "e_value": 4.2959658156765594e+24,
+          "discordant_gain": 241,
+          "discordant_loss": 58,
+          "promote": true
+        },
+        "retention": {
+          "code_pytest": {
+            "n": 27,
+            "base_accuracy": 0.296296,
+            "cand_accuracy": 0.222222,
+            "delta_pts": -7.4074,
+            "wins": 0,
+            "losses": 2,
+            "z": -1.414213562373095,
+            "pass": true
+          },
+          "gsm8k": {
+            "n": 500,
+            "base_accuracy": 0.584,
+            "cand_accuracy": 0.604,
+            "delta_pts": 2.0,
+            "wins": 42,
+            "losses": 32,
+            "z": 1.162476387438193,
+            "pass": true
+          }
+        },
+        "run_id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 0.6,
+        "license": "Apache-2.0",
+        "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl",
+        "notes": "Round 1 of 3-round compounding run (pr077_compound_hot_qwen3_0_6b_text2sql_lora_r8, seed_0, eval_cone_blake3 f0f18115...).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
+      "id": "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1",
+      "digest_blake3": "3e6d55fe0ef4b10920437b964ab9ab40b1e466df26ede6ac4a0c267db0e524a4",
+      "tier": "dev_screening",
+      "base_ci95": [
+        0.410441,
+        0.453819
+      ],
+      "cand_ci95": [
+        0.557734,
+        0.600962
+      ],
+      "min_retention_delta_pts": 0.0,
+      "retention_elasticity": 0.0,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-0.6B",
+        "task": "text2sql_heldout",
+        "split": "dev",
+        "n": 2000,
+        "manifest_sha256": "72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea",
+        "base_accuracy": 0.432,
+        "cand_accuracy": 0.5795,
+        "delta_pts": 14.75,
+        "error_reduction_ratio": 0.259683,
+        "tv_vs_base": 0.074313,
+        "kl_vs_base": 0.471742,
+        "malleability_per_tv": 198.4836,
+        "pinsker_looseness_x": 6.535,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "retention": {
+          "code_pytest": {
+            "n": 27,
+            "base_accuracy": 0.296296,
+            "cand_accuracy": 0.296296,
+            "delta_pts": 0.0,
+            "wins": 3,
+            "losses": 3,
+            "z": 0.0,
+            "pass": true
+          },
+          "gsm8k": {
+            "n": 500,
+            "base_accuracy": 0.584,
+            "cand_accuracy": 0.584,
+            "delta_pts": 0.0,
+            "wins": 42,
+            "losses": 42,
+            "z": 0.0,
+            "pass": true
+          }
+        },
+        "receipt": {
+          "adapter_id": "durer-qwen3-0.6b-text2sql-v1",
+          "artifact_digest_hex": "f577e782b8af60b59165e77043e4f69f7065dfe3d5e219553457738f12bd4856",
+          "merkle_root_hex": "20c8be7940874af48a9c5c6ea406ba54f35d014b7d5202d38a7841b96675ec08",
+          "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
+          "ring0_signature_hex": "223cc86781c9d279e881578d24d040898a54bab6d78b64c62f5b5cbf85afe1681e4f4c94c0d886521345e92c6e32e3bcc01d1230fe7866a1c01fd43632dc3105"
+        },
+        "run_id": "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 0.6,
+        "license": "Apache-2.0",
+        "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl",
+        "notes": "Cumulative 3-round compounding trajectory on dev (Round 1 base 0.4320 -> Round 3 cand 0.5795, tv_vs_base 0.0743). Receipt signs Round 3 adapter durer-qwen3-0.6b-text2sql-v1 (eval_cone_blake3 2f95e33a..., certificate_blake3 f8a5e03c...).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1",
+        "compounding_curve": [
+          {
+            "round": 1,
+            "cand_accuracy": 0.536,
+            "delta_pts": 10.4,
+            "tv_vs_base": 0.044957,
+            "kl_vs_base": 0.176214,
+            "promoted": true
+          },
+          {
+            "round": 2,
+            "cand_accuracy": 0.5725,
+            "delta_pts": 14.05,
+            "tv_vs_base": 0.064889,
+            "kl_vs_base": 0.332104,
+            "promoted": true
+          },
+          {
+            "round": 3,
+            "cand_accuracy": 0.5795,
+            "delta_pts": 14.75,
+            "tv_vs_base": 0.074313,
+            "kl_vs_base": 0.471742,
+            "promoted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1",
+      "digest_blake3": "7b448c71985e60a2f50631da57e709cbe1d99604a630bbdb31a2f3dce751089a",
+      "tier": "dev_screening",
+      "base_ci95": [
+        0.585913,
+        0.628675
+      ],
+      "cand_ci95": [
+        0.630345,
+        0.672075
+      ],
+      "recomputed_z": 3.162,
+      "recomputed_mcnemar_p": 0.001796083845286083,
+      "recomputed_e_value": 29.162102832571293,
+      "min_retention_delta_pts": -3.0,
+      "retention_elasticity": -0.6818,
+      "malleability_grade": "B",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "task": "text2sql_heldout",
+        "split": "dev",
+        "n": 2000,
+        "base_accuracy": 0.6075,
+        "cand_accuracy": 0.6515,
+        "delta_pts": 4.4,
+        "error_reduction_ratio": 0.112102,
+        "tv_vs_base": 0.045577,
+        "kl_vs_base": 0.352832,
+        "malleability_per_tv": 96.5401,
+        "pinsker_looseness_x": 9.216,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 3.163,
+          "discordant_gain": 433,
+          "discordant_loss": 345,
+          "promote": false
+        },
+        "retention": {
+          "code_pytest": {
+            "n": 40,
+            "delta_pts": 15.0,
+            "wins": 6,
+            "losses": 0,
+            "z": 2.657,
+            "pass": true
+          },
+          "gsm8k": {
+            "n": 500,
+            "delta_pts": -3.0,
+            "wins": 38,
+            "losses": 53,
+            "z": -1.576,
+            "pass": true
+          }
+        },
+        "run_id": "qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 1.7,
+        "license": "Apache-2.0",
+        "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-21_scale/ladder_1_7b_blaze.json",
+        "notes": "Dev screening run (seed_1) from exp_ladder_1_7b_blaze. Positive transfer on code_pytest (+15.0 pts, z=2.657).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    }
+  ]
+}

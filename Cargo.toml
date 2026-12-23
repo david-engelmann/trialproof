@@ -1,0 +1,24 @@
+[package]
+name = "trialproof"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["David Engelmann"]
+repository = "https://github.com/david-engelmann/trialproof"
+homepage = "https://david-engelmann.github.io/trialproof/"
+readme = "README.md"
+keywords = ["llm", "rl", "benchmark", "evaluation", "leaderboard"]
+categories = ["science", "command-line-utilities"]
+description = "Open-weight model malleability and refinability benchmark validator, analyzer, and zero-CDN static leaderboard"
+
+[dependencies]
+blake3 = { version = "1.8", default-features = false, features = ["std", "pure"] }
+clap = { version = "4.6", features = ["derive"] }
+ed25519-dalek = "3.0"
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+
+[dev-dependencies]
+tempfile = "3.27"

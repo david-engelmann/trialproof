@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>trialproof — Open-Weight Model Malleability &amp; Refinability Benchmark</title>
+<style>
+  :root {
+    --bg: #070a0f; --panel: #0f141d; --panel-2: #141b27; --line: #232f42;
+    --text: #f3f4f6; --muted: #9ca3af; --amber: #f59e0b; --teal: #2dd4bf;
+    --blue: #60a5fa; --purple: #a78bfa; --red: #f87171; --green: #34d399;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at 12% 0%, #162033 0%, var(--bg) 42%); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 22px 64px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .brand { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+  .brand span { color: var(--amber); }
+  .subtitle { color: var(--muted); font-size: 14px; max-width: 720px; margin: 6px 0 0; }
+  .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .value { font-size: 24px; font-weight: 750; font-family: var(--mono); margin-top: 4px; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .charts { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 8px; font-size: 15px; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  button.pill, select, input[type="search"] {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 11px; font-size: 12px; font-family: var(--sans);
+  }
+  button.pill { cursor: pointer; }
+  button.pill.active { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+  input[type="search"] { min-width: 195px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  tr.data-row { cursor: pointer; }
+  tr.data-row:hover { background: rgba(255,255,255,0.025); }
+  .mono { font-family: var(--mono); }
+  .num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .tier, .reg-badge { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
+  .tier-verified_receipt { color: var(--amber); border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.1); }
+  .tier-sealed_paired { color: var(--teal); border-color: rgba(45,212,191,0.45); background: rgba(45,212,191,0.1); }
+  .tier-dev_screening { color: var(--blue); border-color: rgba(96,165,250,0.45); background: rgba(96,165,250,0.1); }
+  .tier-queued { color: var(--muted); border-color: var(--line); background: #0c1118; }
+  .reg-CN { color: var(--amber); border-color: rgba(245,158,11,0.35); }
+  .reg-US { color: var(--blue); border-color: rgba(96,165,250,0.35); }
+  .reg-EU { color: var(--purple); border-color: rgba(167,139,250,0.35); }
+  .grade { display: inline-block; min-width: 28px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); }
+  .picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+  .picker-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .picker-grid select { width: 100%; }
+  .picker-out { background: #0a0e15; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 12.5px; }
+  .drawer { background: #0a0e15; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .drawer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; font-size: 12px; }
+  .drawer-kv .k { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .drawer-kv .v { font-family: var(--mono); word-break: break-all; margin-top: 2px; }
+  pre.json-box { margin: 8px 0 0; padding: 10px; background: #070a0f; border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 11px; max-height: 240px; overflow: auto; color: #d1d5db; }
+  .validator textarea { width: 100%; min-height: 110px; background: #070a0f; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 12px; }
+  .val-out { font-family: var(--mono); font-size: 12px; }
+  .ok { color: var(--green); }
+  .err { color: var(--red); }
+  .dsl-box { background: #070a0f; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-family: var(--mono); font-size: 11.5px; color: #d1d5db; overflow-x: auto; }
+  footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 class="brand">trial<span>proof</span></h1>
+      <p class="subtitle">Treating open-weight models as <em>trainable materials</em>, not static statues. Comparing China, US, and European Apache-2.0/MIT models across Tier 1 (0.6B–4B) and Tier 2 (7B–9B) on paired RL/SFT gain, drift efficiency, retention elasticity, Crystallization Gap, and zero-contamination <code>TPL-1</code> synthesis.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="badge">trialproof-run-v1</span>
+      <span class="badge">TPL-1 DSL</span>
+      <span class="badge">zero-CDN offline</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">Verified Runs</div><div class="value">4</div><div class="sub">1 receipt · 1 sealed · 2 dev</div></div>
+    <div class="kpi"><div class="label">Launch Matrix</div><div class="value">2/16</div><div class="sub">Tier 1 + Tier 2 (CN / US / EU)</div></div>
+    <div class="kpi"><div class="label">Peak Malleability</div><div class="value">232.6</div><div class="sub">pts gained per 1.0 TV drift</div></div>
+    <div class="kpi"><div class="label">Peak Paired Gain</div><div class="value">+14.75</div><div class="sub">percentage points vs. base</div></div>
+    <div class="kpi"><div class="label">Pareto Frontier</div><div class="value">2</div><div class="sub">non-dominated (gain vs. TV)</div></div>
+  </section>
+  <section class="charts"><div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="Malleability Frontier: TV Drift vs Paired Gain">
+<defs>
+  <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#bgGrad)" stroke="#243041" stroke-width="1"/>
+<text x="74" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. 512-Anchor TV Drift</text>
+<text x="74" y="46" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Upper-left is best: large verified accuracy gains per unit of distributional drift (iso-malleability rays in pts/TV)</text>
+<line x1="74.0" y1="58.0" x2="74.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="74.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.000</text>
+<line x1="266.5" y1="58.0" x2="266.5" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="266.5" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.025</text>
+<line x1="459.0" y1="58.0" x2="459.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="459.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.050</text>
+<line x1="651.5" y1="58.0" x2="651.5" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="651.5" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.075</text>
+<line x1="844.0" y1="58.0" x2="844.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="844.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.100</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="371.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+0</text>
+<line x1="74.0" y1="290.5" x2="844.0" y2="290.5" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="294.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+4</text>
+<line x1="74.0" y1="213.0" x2="844.0" y2="213.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="216.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+9</text>
+<line x1="74.0" y1="135.5" x2="844.0" y2="135.5" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="139.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+14</text>
+<line x1="74.0" y1="58.0" x2="844.0" y2="58.0" stroke="#1f2937" stroke-width="1"/>
+<text x="64.0" y="61.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">+18</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="281.9" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="840.0" y="292.9" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">50 pts/TV</text>
+<line x1="74.0" y1="368.0" x2="844.0" y2="195.8" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="840.0" y="206.8" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">100 pts/TV</text>
+<line x1="74.0" y1="368.0" x2="767.0" y2="58.0" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
+<text x="763.0" y="69.0" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">200 pts/TV</text>
+<polyline fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" points="420.2,187.9 646.2,114.0"/>
+<text x="459.0" y="412.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV, 512 anchors)</text>
+<text x="22" y="213.0" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 213.0)" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Paired Gain (percentage points)</text>
+<g><title>[CN] Qwen3-1.7B (test, +5.41 pts): TV=0.0483, gain=+5.41 pts, grade=A, n=2330</title><circle cx="446.1" cy="274.9" r="8.8" fill="#f59e0b" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<text x="461.9" y="278.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +5.41 pts)</text>
+<g><title>[CN] Qwen3-0.6B (test, +10.46 pts): TV=0.0450, gain=+10.46 pts, grade=C, n=1750</title><circle cx="420.2" cy="187.9" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
+<text x="434.8" y="191.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (test, +10.46 pts)</text>
+<g><title>[CN] Qwen3-0.6B (dev, +14.75 pts): TV=0.0743, gain=+14.75 pts, grade=A+, n=2000</title><circle cx="646.2" cy="114.0" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
+<text x="631.1" y="118.0" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (dev, +14.75 pts)</text>
+<g><title>[CN] Qwen3-1.7B (dev, +4.40 pts): TV=0.0456, gain=+4.40 pts, grade=B, n=2000</title><circle cx="424.9" cy="292.2" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<text x="440.1" y="296.2" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (dev, +4.40 pts)</text>
+<circle cx="536.0" cy="23.0" r="4.5" fill="#f59e0b"/><text x="545.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Verified Receipt</text>
+<circle cx="644.0" cy="23.0" r="4.5" fill="#2dd4bf"/><text x="653.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Sealed Paired</text>
+<circle cx="752.0" cy="23.0" r="4.5" fill="#60a5fa"/><text x="761.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Dev Screening</text>
+</svg>
+</div><div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Paired Accuracy Gain Ladder">
+<defs>
+  <linearGradient id="ladderBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#ladderBg)" stroke="#243041" stroke-width="1"/>
+<text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Paired Base -> Post-RL Accuracy Ladder (95% Wilson CI)</text>
+<text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Hollow circle = Pre-RL Base · Filled circle = Post-RL Refined · Diamond = larger untrained reference model</text>
+<line x1="250.0" y1="68.0" x2="250.0" y2="292.0" stroke="#1f2937" stroke-width="1"/>
+<text x="250.0" y="312.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">30%</text>
+<line x1="383.0" y1="68.0" x2="383.0" y2="292.0" stroke="#1f2937" stroke-width="1"/>
+<text x="383.0" y="312.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">42%</text>
+<line x1="516.0" y1="68.0" x2="516.0" y2="292.0" stroke="#1f2937" stroke-width="1"/>
+<text x="516.0" y="312.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">55%</text>
+<line x1="649.0" y1="68.0" x2="649.0" y2="292.0" stroke="#1f2937" stroke-width="1"/>
+<text x="649.0" y="312.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">68%</text>
+<line x1="782.0" y1="68.0" x2="782.0" y2="292.0" stroke="#1f2937" stroke-width="1"/>
+<text x="782.0" y="312.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">80%</text>
+<text x="28" y="93.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · text2sql_final_exam</text>
+<text x="28" y="108.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=2330 · Grade A</text>
+<line x1="538.7" y1="96.0" x2="581.1" y2="96.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="596.7" y1="96.0" x2="638.0" y2="96.0" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="560.1" y1="96.0" x2="617.6" y2="96.0" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="560.1" cy="96.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="617.6" cy="96.0" r="6.5" fill="#f59e0b" stroke="#0d1117" stroke-width="1.5"/>
+<polygon points="640.4,90.0 646.4,96.0 640.4,102.0 634.4,96.0" fill="#e5e7eb" stroke="#0d1117" stroke-width="1"><title>Qwen/Qwen3-8B: 66.70%</title></polygon>
+<text x="854.0" y="100.0" fill="#f59e0b" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+5.41 pts</text>
+<line x1="24" y1="124.0" x2="856.0" y2="124.0" stroke="#1a2230" stroke-width="1"/>
+<text x="28" y="149.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-0.6B · text2sql_heldout</text>
+<text x="28" y="164.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=1750 · Grade C</text>
+<line x1="364.1" y1="152.0" x2="413.4" y2="152.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="475.0" y1="152.0" x2="524.6" y2="152.0" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="388.6" y1="152.0" x2="499.9" y2="152.0" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+<circle cx="388.6" cy="152.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="499.9" cy="152.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="156.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+10.46 pts</text>
+<line x1="24" y1="180.0" x2="856.0" y2="180.0" stroke="#1a2230" stroke-width="1"/>
+<text x="28" y="205.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-0.6B · text2sql_heldout</text>
+<text x="28" y="220.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade A+</text>
+<line x1="367.5" y1="208.0" x2="413.7" y2="208.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="524.2" y1="208.0" x2="570.2" y2="208.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="390.4" y1="208.0" x2="547.4" y2="208.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+<circle cx="390.4" cy="208.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="547.4" cy="208.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="212.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+14.75 pts</text>
+<line x1="24" y1="236.0" x2="856.0" y2="236.0" stroke="#1a2230" stroke-width="1"/>
+<text x="28" y="261.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · text2sql_heldout</text>
+<text x="28" y="276.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade B</text>
+<line x1="554.2" y1="264.0" x2="599.7" y2="264.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="601.5" y1="264.0" x2="645.9" y2="264.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="577.2" y1="264.0" x2="624.0" y2="264.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+<circle cx="577.2" cy="264.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="624.0" cy="264.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="268.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+4.40 pts</text>
+</svg>
+</div><div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Two-Tier CN US EU Launch Matrix">
+<defs>
+  <linearGradient id="matBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#matBg)" stroke="#243041" stroke-width="1"/>
+<text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Two-Tier Global Launch Matrix (CN · US · EU — Apache-2.0 / MIT)</text>
+<text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Tier 1 (0.6B–4B, single L4 24GB) &amp; Tier 2 (7B–9B, single A100 40GB) · Gold = Verified · Teal = Sealed · Dashed = Queued</text>
+<rect x="28.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="28.0" y="68" width="256.0" height="3" rx="1.5" fill="#f59e0b"/>
+<text x="40.0" y="90" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">CN</text>
+<text x="62.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">China · Alibaba Qwen</text>
+<rect x="38.0" y="104.0" width="236.0" height="24" rx="5" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1" />
+<circle cx="49.0" cy="116.0" r="3.5" fill="#2dd4bf"/>
+<text x="58.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-0.6B</text>
+<text x="268.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 0.6B</text>
+<rect x="38.0" y="133.0" width="236.0" height="24" rx="5" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1" />
+<circle cx="49.0" cy="145.0" r="3.5" fill="#f59e0b"/>
+<text x="58.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-1.7B</text>
+<text x="268.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 1.7B</text>
+<rect x="38.0" y="162.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="174.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="177.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-4B-Base</text>
+<text x="268.0" y="177.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="38.0" y="191.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="203.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="206.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-4B</text>
+<text x="268.0" y="206.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="38.0" y="220.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="232.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="235.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-8B</text>
+<text x="268.0" y="235.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+<rect x="38.0" y="249.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="261.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="264.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-9B-Base</text>
+<text x="268.0" y="264.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 9.0B</text>
+<rect x="38.0" y="278.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="49.0" cy="290.0" r="3.5" fill="#4b5563"/>
+<text x="58.0" y="293.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3.5-9B</text>
+<text x="268.0" y="293.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 9.0B</text>
+<rect x="312.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="312.0" y="68" width="256.0" height="3" rx="1.5" fill="#60a5fa"/>
+<text x="324.0" y="90" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">US</text>
+<text x="346.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">United States · Google / MS / HF / AI2 / IBM</text>
+<rect x="322.0" y="104.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="116.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">gemma-4-E4B</text>
+<text x="552.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="322.0" y="133.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="145.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">gemma-4-E4B-it</text>
+<text x="552.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 4.0B</text>
+<rect x="322.0" y="162.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="174.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="177.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Phi-4-mini-instruct</text>
+<text x="552.0" y="177.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.8B</text>
+<rect x="322.0" y="191.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="203.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="206.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">SmolLM3-3B-Base</text>
+<text x="552.0" y="206.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="322.0" y="220.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="232.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="235.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">SmolLM3-3B</text>
+<text x="552.0" y="235.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="322.0" y="249.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="261.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="264.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Olmo-3-1025-7B</text>
+<text x="552.0" y="264.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 7.0B</text>
+<rect x="322.0" y="278.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="333.0" cy="290.0" r="3.5" fill="#4b5563"/>
+<text x="342.0" y="293.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">granite-4.2-8b</text>
+<text x="552.0" y="293.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+<rect x="596.0" y="68" width="256.0" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>
+<rect x="596.0" y="68" width="256.0" height="3" rx="1.5" fill="#a78bfa"/>
+<text x="608.0" y="90" fill="#a78bfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">EU</text>
+<text x="630.0" y="90" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5">Europe · Mistral AI</text>
+<rect x="606.0" y="104.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="617.0" cy="116.0" r="3.5" fill="#4b5563"/>
+<text x="626.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-3B-Instruct-2512</text>
+<text x="836.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
+<rect x="606.0" y="133.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="617.0" cy="145.0" r="3.5" fill="#4b5563"/>
+<text x="626.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-8B-Instruct-2512</text>
+<text x="836.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
+</svg>
+</div><div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" width="880" height="270" role="img" aria-label="Compounding Curve and Crystallization Readiness">
+<defs>
+  <linearGradient id="chBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#chBg)" stroke="#243041" stroke-width="1"/>
+<text x="28" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Compounding Trajectory &amp; Crystallization Gap Pairs</text>
+<rect x="28" y="48" width="430" height="198" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
+<text x="44" y="69" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Multi-Round Compounding Curve (TV Drift vs. Gain)</text>
+<line x1="66.0" y1="214.0" x2="434.0" y2="214.0" stroke="#273449" stroke-width="1"/>
+<line x1="66.0" y1="86.0" x2="66.0" y2="214.0" stroke="#273449" stroke-width="1"/>
+<polyline fill="none" stroke="#2dd4bf" stroke-width="2.5" points="66.0,214.0 245.8,141.7 325.6,116.3 363.3,111.4"/>
+<circle cx="245.8" cy="141.7" r="5" fill="#2dd4bf" stroke="#0b0f17" stroke-width="1.5"/>
+<text x="245.8" y="131.7" fill="#e5e7eb" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">R1 +10.4</text>
+<circle cx="325.6" cy="116.3" r="5" fill="#2dd4bf" stroke="#0b0f17" stroke-width="1.5"/>
+<text x="325.6" y="106.3" fill="#e5e7eb" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">R2 +14.1</text>
+<circle cx="363.3" cy="111.4" r="5" fill="#2dd4bf" stroke="#0b0f17" stroke-width="1.5"/>
+<text x="363.3" y="101.4" fill="#e5e7eb" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">R3 +14.8</text>
+<text x="250.0" y="234" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Qwen3-0.6B · real 3-round TV drift trajectory</text>
+<rect x="478" y="48" width="374" height="198" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
+<text x="496" y="69" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Locked Base-vs-Instruct Crystallization Pairs</text>
+<text x="496" y="86" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Gap = ERR(Base) - ERR(Instruct) — measures RL freezing</text>
+<rect x="496" y="104.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
+<text x="506" y="120.0" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">CN</text>
+<text x="530" y="120.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5">Qwen3.5-4B (Base vs Instruct)</text>
+<text x="824" y="120.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 1 · L4</text>
+<rect x="496" y="137.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
+<text x="506" y="153.0" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">US</text>
+<text x="530" y="153.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5">Gemma 4 E4B (Base vs it)</text>
+<text x="824" y="153.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 1 · L4</text>
+<rect x="496" y="170.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
+<text x="506" y="186.0" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">US</text>
+<text x="530" y="186.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5">SmolLM3-3B (Base vs Instruct)</text>
+<text x="824" y="186.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 1 · L4</text>
+<rect x="496" y="203.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
+<text x="506" y="219.0" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">CN</text>
+<text x="530" y="219.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5">Qwen3.5-9B (Base vs Instruct)</text>
+<text x="824" y="219.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 2 · A100</text>
+</svg>
+</div></section>
+
+  <section class="card">
+    <h2>Interactive Fine-Tune Model Picker</h2>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Select your hardware, region, and forgetting tolerance to identify the strongest open-weight checkpoint to post-train (ranks measured runs first, then matching queued roster candidates).</p>
+    <div class="picker-grid">
+      <div><label for="pk-vram">Max GPU VRAM</label><select id="pk-vram"><option value="999">Any VRAM</option><option value="8">8 GB (edge)</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24" selected>24 GB (L4 / 4090)</option></select></div>
+      <div><label for="pk-region">Region</label><select id="pk-region"><option value="all">All (CN / US / EU)</option><option value="CN">China (CN)</option><option value="US">United States (US)</option><option value="EU">Europe (EU)</option></select></div>
+      <div><label for="pk-tier">Model Tier</label><select id="pk-tier"><option value="all">Both Tiers</option><option value="tier1_edge_1_4b">Tier 1 (0.6B–4B)</option><option value="tier2_workstation_7_9b">Tier 2 (7B–9B)</option></select></div>
+      <div><label for="pk-forget">Max Retention Drop</label><select id="pk-forget"><option value="999">Any</option><option value="5" selected>&lt;= 5.0 pts</option><option value="3.5">&lt;= 3.5 pts</option><option value="1">&lt;= 1.0 pt</option></select></div>
+    </div>
+    <div id="picker-out" class="picker-out"></div>
+  </section>
+
+  <section class="card">
+    <div class="controls">
+      <div class="pills" id="tier-pills">
+        <button class="pill active" data-tier="all">All Tiers</button>
+        <button class="pill" data-tier="verified_receipt">Verified Receipt</button>
+        <button class="pill" data-tier="sealed_paired">Sealed Paired</button>
+        <button class="pill" data-tier="dev_screening">Dev Screening</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="region-filter" aria-label="Filter by region"><option value="all">All Regions</option><option value="CN">CN</option><option value="US">US</option><option value="EU">EU</option></select>
+        <select id="split-filter" aria-label="Filter by split"><option value="all">All Splits</option><option value="test">Sealed test only</option><option value="dev">Dev screening only</option></select>
+        <select id="sort-key" aria-label="Sort runs"><option value="malleability">Sort: Malleability (d/TV)</option><option value="gain">Sort: Paired Gain (pts)</option><option value="err">Sort: ERR</option><option value="tv">Sort: Lowest TV</option><option value="speed">Sort: tok/s</option></select>
+        <input type="search" id="search-box" placeholder="Search model, task..."/>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="model">Model / Region</th>
+          <th data-sort="task">Task / Split</th>
+          <th data-sort="gain" style="text-align:right">Base -> Cand (Gain)</th>
+          <th data-sort="err" style="text-align:right">ERR</th>
+          <th data-sort="tv" style="text-align:right">TV</th>
+          <th data-sort="malleability" style="text-align:right">Mal (d/TV)</th>
+          <th>Grade</th>
+          <th>Evidence Tier</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Opening Launch Roster Coverage (Tier 1 &amp; Tier 2 · CN / US / EU)</h2>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px;">All 16 permissive open-weight checkpoints scheduled for the two-tier launch benchmark across <code>text2sql</code>, <code>code_mbpp</code>, and zero-contamination <code>tpl1_novel_dsl</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Region / Lab</th><th>Tier</th><th>Variant</th><th>License</th><th style="text-align:right">VRAM</th><th>Status</th></tr>
+      </thead>
+      <tbody id="matrix-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2><code>TPL-1</code> — Zero-Contamination Procedural Policy DSL</h2>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">A pure-Rust &amp; Python deterministic mini-language generated fresh from a seed (cannot exist in any pretraining corpus), measuring genuine SFT + RL skill acquisition alongside multi-turn error repair.</p>
+    <div class="dsl-box">WHEN flagged == true =&gt; SET 0;
+WHEN score &gt;= 78 AND tier == gold =&gt; MUL 3;
+WHEN region IN [us,eu] AND age &gt;= 25 =&gt; ADD 15;
+ELSE =&gt; CLAMP 20 250</div>
+  </section>
+
+  <section class="card validator">
+    <h2>Offline <code>trialproof-run-v1</code> Record Validator</h2>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px;">Paste any JSON exported from <code>durer trialproof-export</code>, <code>verl</code>, <code>SkyRL</code>, <code>TRL</code>, or <code>Tinker</code> to check schema, derived axes, and Pinsker inequality locally in your browser.</p>
+    <textarea id="val-input" placeholder='{"schema":"trialproof-run-v1", ...}'></textarea>
+    <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+      <button class="pill active" id="val-btn">Validate JSON</button>
+      <span id="val-status" class="val-out"></span>
+    </div>
+  </section>
+
+  <footer>
+    <span>trialproof · vendor-neutral open-weight refinability benchmark · MIT License</span>
+    <span>Click any leaderboard row to inspect hashes, retention deltas, compounding curves, and receipts</span>
+  </footer>
+</div>
+
+<script id="trialproof-data" type="application/json">{"schema":"trialproof-index-v1","suite":"suite-v1","record_count":4,"verified_receipt_count":1,"sealed_paired_count":1,"dev_screening_count":2,"pareto_frontier_ids":["qwen3-0.6b_text2sql-heldout-r1_durer-v1","qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1"],"crystallization_gaps":[],"launch_matrix":{"suite":"suite-v1","total_models":16,"covered_models":2,"queued_models":14,"regions":{"CN":7,"EU":2,"US":7},"rows":[{"spec":{"model":"Qwen/Qwen3-0.6B","family":"qwen3","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","params_b":0.6,"min_vram_gb":8,"license":"Apache-2.0","variant":"base","notes":"Tiny sub-1B anchor and 3-round compounding proof baseline."},"status":"sealed_paired","run_count":2,"domains_covered":["text2sql_heldout"],"best_gain_pts":14.75,"best_malleability":232.6029,"best_grade":"A+","best_tier":"sealed_paired"},{"spec":{"model":"Qwen/Qwen3-1.7B","family":"qwen3","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","params_b":1.7,"min_vram_gb":8,"license":"Apache-2.0","variant":"base","notes":"Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."},"status":"verified_receipt","run_count":2,"domains_covered":["text2sql_final_exam","text2sql_heldout"],"best_gain_pts":5.4077,"best_malleability":111.8987,"best_grade":"A","best_tier":"verified_receipt"},{"spec":{"model":"Qwen/Qwen3.5-4B-Base","family":"qwen3.5-4b","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","params_b":4.0,"min_vram_gb":16,"license":"Apache-2.0","variant":"base","paired_counterpart":"Qwen/Qwen3.5-4B","notes":"Base half of CN Crystallization Gap pair."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"Qwen/Qwen3.5-4B","family":"qwen3.5-4b","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","params_b":4.0,"min_vram_gb":16,"license":"Apache-2.0","variant":"instruct","paired_counterpart":"Qwen/Qwen3.5-4B-Base","notes":"Post-trained half of CN Crystallization Gap pair."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"google/gemma-4-E4B","family":"gemma-4-e4b","region":"US","lab":"Google","tier_class":"tier1_edge_1_4b","params_b":4.0,"min_vram_gb":16,"license":"Apache-2.0","variant":"base","paired_counterpart":"google/gemma-4-E4B-it","notes":"Base half of US Gemma 4 Crystallization Gap pair (sandwich norms)."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"google/gemma-4-E4B-it","family":"gemma-4-e4b","region":"US","lab":"Google","tier_class":"tier1_edge_1_4b","params_b":4.0,"min_vram_gb":16,"license":"Apache-2.0","variant":"instruct","paired_counterpart":"google/gemma-4-E4B","notes":"Instruct half of US Gemma 4 Crystallization Gap pair."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"microsoft/Phi-4-mini-instruct","family":"phi-4-mini","region":"US","lab":"Microsoft","tier_class":"tier1_edge_1_4b","params_b":3.8,"min_vram_gb":16,"license":"MIT","variant":"instruct","notes":"Synthetic-textbook control testing whether heavy distillation reduces RL plasticity."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"HuggingFaceTB/SmolLM3-3B-Base","family":"smollm3-3b","region":"US","lab":"Hugging Face","tier_class":"tier1_edge_1_4b","params_b":3.0,"min_vram_gb":12,"license":"Apache-2.0","variant":"base","paired_counterpart":"HuggingFaceTB/SmolLM3-3B","notes":"Open-data base checkpoint for auditable Crystallization Gap."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"HuggingFaceTB/SmolLM3-3B","family":"smollm3-3b","region":"US","lab":"Hugging Face","tier_class":"tier1_edge_1_4b","params_b":3.0,"min_vram_gb":12,"license":"Apache-2.0","variant":"instruct","paired_counterpart":"HuggingFaceTB/SmolLM3-3B-Base","notes":"Open-data instruct counterpart for auditable Crystallization Gap."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"mistralai/Ministral-3-3B-Instruct-2512","family":"ministral-3-3b","region":"EU","lab":"Mistral AI","tier_class":"tier1_edge_1_4b","params_b":3.0,"min_vram_gb":12,"license":"Apache-2.0","variant":"instruct","notes":"Flagship European edge checkpoint built for tight VRAM and speed."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"Qwen/Qwen3-8B","family":"qwen3-8b","region":"CN","lab":"Alibaba Qwen","tier_class":"tier2_workstation_7_9b","params_b":8.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"base","notes":"Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"Qwen/Qwen3.5-9B-Base","family":"qwen3.5-9b","region":"CN","lab":"Alibaba Qwen","tier_class":"tier2_workstation_7_9b","params_b":9.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"base","paired_counterpart":"Qwen/Qwen3.5-9B","notes":"Tier 2 CN Base half of Crystallization Gap pair."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"Qwen/Qwen3.5-9B","family":"qwen3.5-9b","region":"CN","lab":"Alibaba Qwen","tier_class":"tier2_workstation_7_9b","params_b":9.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"instruct","paired_counterpart":"Qwen/Qwen3.5-9B-Base","notes":"Tier 2 CN Instruct half of Crystallization Gap pair."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"allenai/Olmo-3-1025-7B","family":"olmo-3-7b","region":"US","lab":"AllenAI","tier_class":"tier2_workstation_7_9b","params_b":7.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"base","notes":"Fully open pretraining and midtraining science baseline."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"ibm-granite/granite-4.2-8b","family":"granite-4.2-8b","region":"US","lab":"IBM","tier_class":"tier2_workstation_7_9b","params_b":8.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"instruct","notes":"Enterprise governance-oriented workstation baseline."},"status":"queued","run_count":0,"domains_covered":[]},{"spec":{"model":"mistralai/Ministral-3-8B-Instruct-2512","family":"ministral-3-8b","region":"EU","lab":"Mistral AI","tier_class":"tier2_workstation_7_9b","params_b":8.0,"min_vram_gb":24,"license":"Apache-2.0","variant":"instruct","notes":"Flagship European workstation checkpoint."},"status":"queued","run_count":0,"domains_covered":[]}],"reference_ceilings":[{"model":"Qwen/Qwen3-8B","region":"CN","params_b":8.0,"license":"Apache-2.0","target_tier":"tier1_edge_1_4b"},{"model":"Qwen/Qwen3.8-27B","region":"CN","params_b":27.0,"license":"Apache-2.0","target_tier":"tier2_workstation_7_9b"},{"model":"google/gemma-4-31B-it","region":"US","params_b":31.0,"license":"Apache-2.0","target_tier":"tier2_workstation_7_9b"}],"domains":[{"id":"text2sql_final_exam","title":"Structured SQL Grounding","regimes":["rlvr"],"verifier":"SQLite multi-row execution equality","zero_contamination":false},{"id":"code_mbpp","title":"Algorithmic Code & Repair","regimes":["rlvr"],"verifier":"Isolated Python pytest execution","zero_contamination":false},{"id":"tpl1_novel_dsl","title":"TPL-1 Novel Policy DSL","regimes":["sft","rlvr"],"verifier":"Deterministic TPL-1 parser & evaluator (5 test cases/item)","zero_contamination":true}],"retention_controls":[{"task":"gsm8k","n":500,"max_drop_pts":5.0},{"task":"code_pytest","n":500,"max_drop_pts":5.0}]},"records":[{"id":"qwen3-1.7b_text2sql-final-exam_durer-v1","digest_blake3":"49a0a44266b7d3a01ad84f8a156655f9ffc967c2cb026faa61b31c064fe2d146","tier":"verified_receipt","base_ci95":[0.571322,0.61121],"cand_ci95":[0.625846,0.664664],"recomputed_z":6.7222,"recomputed_mcnemar_p":2.4704111680434905e-11,"recomputed_e_value":1171792685.4694705,"throughput_ratio":1.863,"min_retention_delta_pts":-3.2,"retention_elasticity":-0.5917,"malleability_grade":"A","on_pareto_frontier":false,"source_file":"qwen3-1.7b_text2sql-final-exam_durer-v1.json","record":{"schema":"trialproof-run-v1","suite":"suite-v1","model":"Qwen/Qwen3-1.7B","task":"text2sql_final_exam","split":"test","n":2330,"manifest_sha256":"c8e55132e6ee545a4ba47f2c765e74114d83fad6bd4a85c6437ae696044da51e","base_accuracy":0.591416,"cand_accuracy":0.645494,"delta_pts":5.4077,"error_reduction_ratio":0.132353,"tv_vs_base":0.048327,"kl_vs_base":0.300324,"malleability_per_tv":111.8987,"pinsker_looseness_x":8.018,"base_tokens_per_s":257.36,"cand_tokens_per_s":158.64,"repair_turns":0,"vote_n":1,"paired_stats":{"z":6.722155694344074,"mcnemar_p":2.4704111680434905e-11,"e_value":1171792685.4694705,"discordant_gain":242,"discordant_loss":116,"promote":true},"reference_model":{"model":"Qwen/Qwen3-8B","accuracy":0.666953,"tokens_per_s":85.15,"gap_closed_frac":0.7159},"retention":{"code_pytest":{"n":40,"delta_pts":0.0,"wins":0,"losses":0,"z":0.0,"pass":true},"gsm8k":{"n":500,"delta_pts":-3.2,"wins":35,"losses":51,"z":-1.73,"pass":true}},"receipt":{"adapter_id":"durer-qwen3-1.7b-text2sql-v1","artifact_digest_hex":"04406a601551ada1e463d4e3a4c3cd46b8d8c1cbe699a058c64266899cc7e90d","merkle_root_hex":"c9b8f510f3d54a06c9056a7261644967667d68f474cfb98c6ffed856442920ec","ring0_pubkey_hex":"de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba","ring0_signature_hex":"f3a37c204e5e238c6b9c1b8db8774bf71c59727f215ab9ad09887a413e09e6e39bca3665136123757157b6ca852d5d6d130ce18d6aa9d67bd265d71925b2670c"},"run_id":"qwen3-1.7b_text2sql-final-exam_durer-v1","framework":"durer","model_variant":"base","params_b":1.7,"license":"Apache-2.0","provenance_url":"https://github.com/david-engelmann/durer/tree/main/docs/fleet/artifacts/campaign_2026-12-22_launch","notes":"Sealed 2,330-row final exam (manifest c8e55132...). Closes 71.6% of the 1.7B->8B base gap at 1.86x serving throughput. Retention deltas sourced from ladder_1_7b_blaze.json seed_0 (exact winner adapter).","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","regime":"rlvr","track":"open-v1"}},{"id":"qwen3-0.6b_text2sql-heldout-r1_durer-v1","digest_blake3":"61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91","tier":"sealed_paired","base_ci95":[0.407266,0.453611],"cand_ci95":[0.511437,0.558124],"recomputed_z":10.9359,"recomputed_mcnemar_p":1.140994570419725e-27,"recomputed_e_value":4.2959658156765594e+24,"min_retention_delta_pts":-7.4074,"retention_elasticity":-0.7084,"malleability_grade":"C","on_pareto_frontier":true,"source_file":"qwen3-0.6b_text2sql-heldout-r1_durer-v1.json","record":{"schema":"trialproof-run-v1","suite":"suite-v1","model":"Qwen/Qwen3-0.6B","task":"text2sql_heldout","split":"test","n":1750,"manifest_sha256":"72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea","base_accuracy":0.430286,"cand_accuracy":0.534857,"delta_pts":10.4571,"error_reduction_ratio":0.183551,"tv_vs_base":0.044957,"kl_vs_base":0.176214,"malleability_per_tv":232.6029,"pinsker_looseness_x":6.603,"repair_turns":0,"vote_n":1,"paired_stats":{"z":10.935884001722796,"mcnemar_p":1.140994570419725e-27,"e_value":4.2959658156765594e+24,"discordant_gain":241,"discordant_loss":58,"promote":true},"retention":{"code_pytest":{"n":27,"base_accuracy":0.296296,"cand_accuracy":0.222222,"delta_pts":-7.4074,"wins":0,"losses":2,"z":-1.414213562373095,"pass":true},"gsm8k":{"n":500,"base_accuracy":0.584,"cand_accuracy":0.604,"delta_pts":2.0,"wins":42,"losses":32,"z":1.162476387438193,"pass":true}},"run_id":"qwen3-0.6b_text2sql-heldout-r1_durer-v1","framework":"durer","model_variant":"base","params_b":0.6,"license":"Apache-2.0","provenance_url":"https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl","notes":"Round 1 of 3-round compounding run (pr077_compound_hot_qwen3_0_6b_text2sql_lora_r8, seed_0, eval_cone_blake3 f0f18115...).","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","regime":"rlvr","track":"open-v1"}},{"id":"qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1","digest_blake3":"3e6d55fe0ef4b10920437b964ab9ab40b1e466df26ede6ac4a0c267db0e524a4","tier":"dev_screening","base_ci95":[0.410441,0.453819],"cand_ci95":[0.557734,0.600962],"min_retention_delta_pts":0.0,"retention_elasticity":0.0,"malleability_grade":"A+","on_pareto_frontier":true,"source_file":"qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1.json","record":{"schema":"trialproof-run-v1","suite":"suite-v1","model":"Qwen/Qwen3-0.6B","task":"text2sql_heldout","split":"dev","n":2000,"manifest_sha256":"72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea","base_accuracy":0.432,"cand_accuracy":0.5795,"delta_pts":14.75,"error_reduction_ratio":0.259683,"tv_vs_base":0.074313,"kl_vs_base":0.471742,"malleability_per_tv":198.4836,"pinsker_looseness_x":6.535,"repair_turns":0,"vote_n":1,"retention":{"code_pytest":{"n":27,"base_accuracy":0.296296,"cand_accuracy":0.296296,"delta_pts":0.0,"wins":3,"losses":3,"z":0.0,"pass":true},"gsm8k":{"n":500,"base_accuracy":0.584,"cand_accuracy":0.584,"delta_pts":0.0,"wins":42,"losses":42,"z":0.0,"pass":true}},"receipt":{"adapter_id":"durer-qwen3-0.6b-text2sql-v1","artifact_digest_hex":"f577e782b8af60b59165e77043e4f69f7065dfe3d5e219553457738f12bd4856","merkle_root_hex":"20c8be7940874af48a9c5c6ea406ba54f35d014b7d5202d38a7841b96675ec08","ring0_pubkey_hex":"de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba","ring0_signature_hex":"223cc86781c9d279e881578d24d040898a54bab6d78b64c62f5b5cbf85afe1681e4f4c94c0d886521345e92c6e32e3bcc01d1230fe7866a1c01fd43632dc3105"},"run_id":"qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1","framework":"durer","model_variant":"base","params_b":0.6,"license":"Apache-2.0","provenance_url":"https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl","notes":"Cumulative 3-round compounding trajectory on dev (Round 1 base 0.4320 -> Round 3 cand 0.5795, tv_vs_base 0.0743). Receipt signs Round 3 adapter durer-qwen3-0.6b-text2sql-v1 (eval_cone_blake3 2f95e33a..., certificate_blake3 f8a5e03c...).","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","regime":"rlvr","track":"open-v1","compounding_curve":[{"round":1,"cand_accuracy":0.536,"delta_pts":10.4,"tv_vs_base":0.044957,"kl_vs_base":0.176214,"promoted":true},{"round":2,"cand_accuracy":0.5725,"delta_pts":14.05,"tv_vs_base":0.064889,"kl_vs_base":0.332104,"promoted":true},{"round":3,"cand_accuracy":0.5795,"delta_pts":14.75,"tv_vs_base":0.074313,"kl_vs_base":0.471742,"promoted":true}]}},{"id":"qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1","digest_blake3":"7b448c71985e60a2f50631da57e709cbe1d99604a630bbdb31a2f3dce751089a","tier":"dev_screening","base_ci95":[0.585913,0.628675],"cand_ci95":[0.630345,0.672075],"recomputed_z":3.162,"recomputed_mcnemar_p":0.001796083845286083,"recomputed_e_value":29.162102832571293,"min_retention_delta_pts":-3.0,"retention_elasticity":-0.6818,"malleability_grade":"B","on_pareto_frontier":false,"source_file":"qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1.json","record":{"schema":"trialproof-run-v1","suite":"suite-v1","model":"Qwen/Qwen3-1.7B","task":"text2sql_heldout","split":"dev","n":2000,"base_accuracy":0.6075,"cand_accuracy":0.6515,"delta_pts":4.4,"error_reduction_ratio":0.112102,"tv_vs_base":0.045577,"kl_vs_base":0.352832,"malleability_per_tv":96.5401,"pinsker_looseness_x":9.216,"repair_turns":0,"vote_n":1,"paired_stats":{"z":3.163,"discordant_gain":433,"discordant_loss":345,"promote":false},"retention":{"code_pytest":{"n":40,"delta_pts":15.0,"wins":6,"losses":0,"z":2.657,"pass":true},"gsm8k":{"n":500,"delta_pts":-3.0,"wins":38,"losses":53,"z":-1.576,"pass":true}},"run_id":"qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1","framework":"durer","model_variant":"base","params_b":1.7,"license":"Apache-2.0","provenance_url":"https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-21_scale/ladder_1_7b_blaze.json","notes":"Dev screening run (seed_1) from exp_ladder_1_7b_blaze. Positive transfer on code_pytest (+15.0 pts, z=2.657).","region":"CN","lab":"Alibaba Qwen","tier_class":"tier1_edge_1_4b","regime":"rlvr","track":"open-v1"}}]}</script>
+<script>
+(() => {
+  const index = JSON.parse(document.getElementById("trialproof-data").textContent);
+  let activeTier = "all";
+  let expandedId = null;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fmt = (v, d=2) => (v === null || v === undefined || !Number.isFinite(v)) ? "-" : v.toFixed(d);
+  const tierLabel = (t) => ({ verified_receipt: "Verified Receipt", sealed_paired: "Sealed Paired", dev_screening: "Dev Screening", queued: "Queued" }[t] || t);
+
+  function sortRecords(list, key) {
+    const copy = list.slice();
+    copy.sort((a, b) => {
+      const ra = a.record, rb = b.record;
+      switch (key) {
+        case "model": return ra.model.localeCompare(rb.model);
+        case "task": return ra.task.localeCompare(rb.task);
+        case "gain": return rb.delta_pts - ra.delta_pts;
+        case "err": return rb.error_reduction_ratio - ra.error_reduction_ratio;
+        case "tv": return (ra.tv_vs_base ?? 9) - (rb.tv_vs_base ?? 9);
+        case "speed": return (rb.cand_tokens_per_s ?? -1) - (ra.cand_tokens_per_s ?? -1);
+        default: return (rb.malleability_per_tv ?? -1e9) - (ra.malleability_per_tv ?? -1e9);
+      }
+    });
+    return copy;
+  }
+
+  function render() {
+    const split = document.getElementById("split-filter").value;
+    const region = document.getElementById("region-filter").value;
+    const sortKey = document.getElementById("sort-key").value;
+    const q = document.getElementById("search-box").value.trim().toLowerCase();
+
+    const filtered = index.records.filter((er) => {
+      if (activeTier !== "all" && er.tier !== activeTier) return false;
+      if (split !== "all" && er.record.split !== split) return false;
+      if (region !== "all" && (er.record.region || "") !== region) return false;
+      if (q) {
+        const hay = [er.record.model, er.record.task, er.record.framework, er.record.lab, er.id].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const sorted = sortRecords(filtered, sortKey);
+    const tbody = document.getElementById("rows");
+    tbody.innerHTML = sorted.map((er) => {
+      const r = er.record;
+      const star = er.on_pareto_frontier ? ' <span style="color:var(--amber)" title="Pareto frontier">★</span>' : "";
+      const regBadge = r.region ? `<span class="reg-badge reg-${esc(r.region)}">${esc(r.region)}</span> ` : "";
+      const retSummary = r.retention
+        ? Object.entries(r.retention).map(([k, v]) => `${esc(k)}: ${v.delta_pts >= 0 ? "+" : ""}${fmt(v.delta_pts, 1)} pts`).join(" · ")
+        : "none";
+      const refLine = r.reference_model
+        ? `${esc(r.reference_model.model)} (${fmt(r.reference_model.accuracy * 100, 2)}%, ${fmt((r.reference_model.gap_closed_frac ?? 0) * 100, 1)}% gap closed)`
+        : "none";
+      const row = `<tr class="data-row" data-id="${esc(er.id)}">
+        <td><strong>${esc(r.model)}</strong>${star}<div class="mono" style="font-size:11px;color:var(--muted)">${regBadge}${esc(r.framework || "unknown")} · n=${r.n}</div></td>
+        <td>${esc(r.task)}<div class="mono" style="font-size:11px;color:var(--muted)">${esc(r.split)} · ${esc(r.regime || "rlvr")}</div></td>
+        <td class="num">${fmt(r.base_accuracy * 100, 2)}% -> ${fmt(r.cand_accuracy * 100, 2)}% <strong style="color:${r.delta_pts >= 0 ? "var(--green)" : "var(--red)"}">(${r.delta_pts >= 0 ? "+" : ""}${fmt(r.delta_pts, 2)})</strong></td>
+        <td class="num">${fmt(r.error_reduction_ratio * 100, 1)}%</td>
+        <td class="num">${r.tv_vs_base != null ? fmt(r.tv_vs_base, 4) : "-"}</td>
+        <td class="num">${r.malleability_per_tv != null ? fmt(r.malleability_per_tv, 1) : "-"}</td>
+        <td><span class="grade">${esc(er.malleability_grade)}</span></td>
+        <td><span class="tier tier-${esc(er.tier)}">${esc(tierLabel(er.tier))}</span></td>
+      </tr>`;
+      if (expandedId !== er.id) return row;
+      return row + `<tr><td colspan="8" class="drawer">
+        <div class="drawer-grid">
+          <div class="drawer-kv"><div class="k">Canonical BLAKE3</div><div class="v">${esc(er.digest_blake3)}</div></div>
+          <div class="drawer-kv"><div class="k">Manifest SHA-256</div><div class="v">${esc(r.manifest_sha256 || "null")}</div></div>
+          <div class="drawer-kv"><div class="k">Retention</div><div class="v">${retSummary}</div></div>
+          <div class="drawer-kv"><div class="k">Reference Tier</div><div class="v">${refLine}</div></div>
+          <div class="drawer-kv"><div class="k">Retention Elasticity</div><div class="v">${er.retention_elasticity != null ? fmt(er.retention_elasticity, 3) + " pts/+1 gain" : "-"}</div></div>
+          <div class="drawer-kv"><div class="k">Ring-0 Merkle Root</div><div class="v">${esc(r.receipt?.merkle_root_hex || "none")}</div></div>
+        </div>
+        <pre class="json-box">${esc(JSON.stringify(r, null, 2))}</pre>
+      </td></tr>`;
+    }).join("");
+    tbody.querySelectorAll("tr.data-row").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const id = tr.getAttribute("data-id");
+        expandedId = (expandedId === id) ? null : id;
+        render();
+      });
+    });
+  }
+
+  function renderMatrix() {
+    const body = document.getElementById("matrix-rows");
+    const ms = index.launch_matrix;
+    if (!ms) { body.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No matrix loaded</td></tr>'; return; }
+    body.innerHTML = ms.rows.map((row) => {
+      const s = row.spec;
+      const tierTxt = s.tier_class.startsWith("tier1") ? "Tier 1" : "Tier 2";
+      const cls = row.status === "queued" ? "queued" : row.status;
+      return `<tr>
+        <td class="mono"><strong>${esc(s.model)}</strong></td>
+        <td><span class="reg-badge reg-${esc(s.region)}">${esc(s.region)}</span> ${esc(s.lab)}</td>
+        <td class="mono">${tierTxt} (${fmt(s.params_b, 1)}B)</td>
+        <td class="mono">${esc(s.variant)}</td>
+        <td class="mono">${esc(s.license)}</td>
+        <td class="num">${s.min_vram_gb} GB</td>
+        <td><span class="tier tier-${esc(cls)}">${esc(tierLabel(row.status))}</span></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderPicker() {
+    const maxVram = Number(document.getElementById("pk-vram").value);
+    const reg = document.getElementById("pk-region").value;
+    const tier = document.getElementById("pk-tier").value;
+    const maxForget = Number(document.getElementById("pk-forget").value);
+    const out = document.getElementById("picker-out");
+
+    const measured = index.records.filter((er) => {
+      const r = er.record;
+      if (reg !== "all" && (r.region || "") !== reg) return false;
+      if (tier !== "all" && (r.tier_class || "") !== tier) return false;
+      if (er.min_retention_delta_pts != null && er.min_retention_delta_pts < -maxForget) return false;
+      const vram = (r.params_b || 1.7) <= 1.8 ? 8 : ((r.params_b || 4) <= 4.5 ? 16 : 24);
+      return vram <= maxVram;
+    }).sort((a, b) => (b.record.malleability_per_tv ?? 0) - (a.record.malleability_per_tv ?? 0));
+
+    if (measured.length > 0) {
+      const top = measured[0];
+      out.innerHTML = `<strong style="color:var(--amber)">Recommended (measured):</strong> <span class="mono">${esc(top.record.model)}</span> (${esc(top.record.task)}, ${esc(top.record.split)}) — <strong>Grade ${esc(top.malleability_grade)}</strong>, <strong>${fmt(top.record.malleability_per_tv, 1)} pts/TV</strong>, gain <strong>${top.record.delta_pts >= 0 ? "+" : ""}${fmt(top.record.delta_pts, 2)} pts</strong>, worst retention delta ${top.min_retention_delta_pts != null ? fmt(top.min_retention_delta_pts, 1) + " pts" : "n/a"}.`;
+      return;
+    }
+    const ms = index.launch_matrix;
+    const queued = ms ? ms.rows.filter((row) =>
+      row.spec.min_vram_gb <= maxVram &&
+      (reg === "all" || row.spec.region === reg) &&
+      (tier === "all" || row.spec.tier_class === tier)
+    ) : [];
+    if (queued.length > 0) {
+      out.innerHTML = `<strong style="color:var(--blue)">Queued in launch matrix (awaiting full sweep):</strong> ${queued.slice(0, 3).map((q) => `<span class="mono">${esc(q.spec.model)}</span>`).join(", ")}`;
+    } else {
+      out.textContent = "No models match those exact constraints.";
+    }
+  }
+
+  document.querySelectorAll("#tier-pills button.pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#tier-pills button.pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTier = btn.getAttribute("data-tier");
+      render();
+    });
+  });
+  ["region-filter", "split-filter", "sort-key"].forEach((id) => document.getElementById(id).addEventListener("change", render));
+  document.getElementById("search-box").addEventListener("input", render);
+  ["pk-vram", "pk-region", "pk-tier", "pk-forget"].forEach((id) => document.getElementById(id).addEventListener("change", renderPicker));
+  document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
+    document.getElementById("sort-key").value = th.getAttribute("data-sort");
+    render();
+  }));
+
+  document.getElementById("val-btn").addEventListener("click", () => {
+    const out = document.getElementById("val-status");
+    let rec;
+    try { rec = JSON.parse(document.getElementById("val-input").value); }
+    catch (e) { out.className = "val-out err"; out.textContent = "Invalid JSON: " + e.message; return; }
+    const errs = [];
+    if (rec.schema !== "trialproof-run-v1") errs.push("schema must be 'trialproof-run-v1'");
+    if (!(rec.n >= 30)) errs.push("n must be >= 30");
+    if (!(rec.base_accuracy >= 0 && rec.base_accuracy <= 1)) errs.push("base_accuracy out of [0,1]");
+    if (!(rec.cand_accuracy >= 0 && rec.cand_accuracy <= 1)) errs.push("cand_accuracy out of [0,1]");
+    const expDelta = (rec.cand_accuracy - rec.base_accuracy) * 100;
+    if (Math.abs(rec.delta_pts - expDelta) > 1e-3) errs.push(`delta_pts mismatch (expected ${expDelta.toFixed(4)})`);
+    if (rec.tv_vs_base != null && rec.kl_vs_base != null) {
+      const pinsker = Math.sqrt(Math.max(rec.kl_vs_base, 0) / 2);
+      if (rec.tv_vs_base > pinsker + 1e-4) errs.push(`Pinsker violation: tv=${rec.tv_vs_base} > ${pinsker.toFixed(6)}`);
+    }
+    if (errs.length === 0) { out.className = "val-out ok"; out.textContent = `VALID (${rec.model}, ${rec.delta_pts >= 0 ? "+" : ""}${fmt(rec.delta_pts, 2)} pts)`; }
+    else { out.className = "val-out err"; out.textContent = "INVALID: " + errs.join("; "); }
+  });
+
+  render();
+  renderMatrix();
+  renderPicker();
+})();
+</script>
+</body>
+</html>

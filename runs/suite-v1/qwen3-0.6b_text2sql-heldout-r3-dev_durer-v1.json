@@ -1,0 +1,86 @@
+{
+  "schema": "trialproof-run-v1",
+  "suite": "suite-v1",
+  "model": "Qwen/Qwen3-0.6B",
+  "task": "text2sql_heldout",
+  "split": "dev",
+  "n": 2000,
+  "manifest_sha256": "72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea",
+  "base_accuracy": 0.432,
+  "cand_accuracy": 0.5795,
+  "delta_pts": 14.75,
+  "error_reduction_ratio": 0.259683,
+  "tv_vs_base": 0.074313,
+  "kl_vs_base": 0.471742,
+  "malleability_per_tv": 198.4836,
+  "pinsker_looseness_x": 6.535,
+  "repair_turns": 0,
+  "vote_n": 1,
+  "retention": {
+    "code_pytest": {
+      "n": 27,
+      "base_accuracy": 0.296296,
+      "cand_accuracy": 0.296296,
+      "delta_pts": 0.0,
+      "wins": 3,
+      "losses": 3,
+      "z": 0.0,
+      "pass": true
+    },
+    "gsm8k": {
+      "n": 500,
+      "base_accuracy": 0.584,
+      "cand_accuracy": 0.584,
+      "delta_pts": 0.0,
+      "wins": 42,
+      "losses": 42,
+      "z": 0.0,
+      "pass": true
+    }
+  },
+  "receipt": {
+    "adapter_id": "durer-qwen3-0.6b-text2sql-v1",
+    "artifact_digest_hex": "f577e782b8af60b59165e77043e4f69f7065dfe3d5e219553457738f12bd4856",
+    "merkle_root_hex": "20c8be7940874af48a9c5c6ea406ba54f35d014b7d5202d38a7841b96675ec08",
+    "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
+    "ring0_signature_hex": "223cc86781c9d279e881578d24d040898a54bab6d78b64c62f5b5cbf85afe1681e4f4c94c0d886521345e92c6e32e3bcc01d1230fe7866a1c01fd43632dc3105"
+  },
+  "run_id": "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1",
+  "framework": "durer",
+  "model_variant": "base",
+  "params_b": 0.6,
+  "license": "Apache-2.0",
+  "region": "CN",
+  "lab": "Alibaba Qwen",
+  "tier_class": "tier1_edge_1_4b",
+  "regime": "rlvr",
+  "track": "open-v1",
+  "compounding_curve": [
+    {
+      "round": 1,
+      "cand_accuracy": 0.536,
+      "delta_pts": 10.4,
+      "tv_vs_base": 0.044957,
+      "kl_vs_base": 0.176214,
+      "promoted": true
+    },
+    {
+      "round": 2,
+      "cand_accuracy": 0.5725,
+      "delta_pts": 14.05,
+      "tv_vs_base": 0.064889,
+      "kl_vs_base": 0.332104,
+      "promoted": true
+    },
+    {
+      "round": 3,
+      "cand_accuracy": 0.5795,
+      "delta_pts": 14.75,
+      "tv_vs_base": 0.074313,
+      "kl_vs_base": 0.471742,
+      "promoted": true
+    }
+  ],
+  "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl",
+  "notes": "Cumulative 3-round compounding trajectory on dev (Round 1 base 0.4320 -> Round 3 cand 0.5795, tv_vs_base 0.0743). Receipt signs Round 3 adapter durer-qwen3-0.6b-text2sql-v1 (eval_cone_blake3 2f95e33a..., certificate_blake3 f8a5e03c...)."
+}
