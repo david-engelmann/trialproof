@@ -165,8 +165,8 @@ fn all_seeded_suite_v1_runs_validate_cleanly() {
         }
         count += 1;
     }
-    assert_eq!(count, 4);
-    assert_eq!(strict_count, 2);
+    assert!(count >= 5);
+    assert!(strict_count >= 3);
 }
 
 #[test]
@@ -324,7 +324,7 @@ fn build_site_produces_four_zero_cdn_svgs() {
         Some(&root.join("suites/suite-v1-launch.json")),
     )
     .expect("build_site");
-    assert_eq!(summary.record_count, 4);
+    assert!(summary.record_count >= 5);
     assert!(summary.pareto_count >= 1);
 
     for rel in [
