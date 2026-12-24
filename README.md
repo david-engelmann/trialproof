@@ -1,5 +1,6 @@
 # trialproof
 
+[![CI](https://github.com/david-engelmann/trialproof/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/trialproof/actions/workflows/ci.yml)
 [![Build Leaderboard Site](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml/badge.svg)](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml)
 [![Live Leaderboard](https://img.shields.io/badge/leaderboard-live%20on%20GitHub%20Pages-f59e0b)](https://david-engelmann.github.io/trialproof/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -21,6 +22,18 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
     <img src="docs/assets/region-matrix.svg" alt="trialproof Two-Tier CN US EU Launch Matrix across 16 Apache-2.0 and MIT checkpoints" width="100%"/>
   </a>
 </p>
+
+## Live Verified Highlights (`runs/suite-v1`, 5 runs)
+
+| Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
+| :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
+| **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`test`, `500`) | `10.80% → 52.40%` | **`+41.60`** | **`46.6%`** | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
+| `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`test`, `1,750`) | `43.03% → 53.49%` | `+10.46` | `18.4%` | `0.0450` | `232.6*` | `C` |
+| `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`3-round dev`, `2,000`) | `43.20% → 57.95%` | `+14.75` | `26.0%` | `0.0743` | `198.5` | `A+` |
+| **`Qwen/Qwen3-1.7B`** | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
+| `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
+
+*\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`).*
 
 ## Six Orthogonal Axes (`suite-v1`)
 

@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -40,9 +44,5 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Run tests
         run: cargo test --locked
-      - name: Validate suite-v1 runs
-        run: cargo run --locked -- validate runs/suite-v1
-      - name: Verify zero-CDN site build
-        run: |
-          cargo run --locked -- build-site --runs runs/suite-v1 --out /tmp/trialproof-site
-          diff -ru docs /tmp/trialproof-site
+      - name: Run doctor (validate runs, byte-exact docs/, zero-CDN scan)
+        run: cargo run --locked -- doctor
