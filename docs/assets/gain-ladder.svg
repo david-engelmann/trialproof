@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 396" width="880" height="396" role="img" aria-label="Paired Accuracy Gain Ladder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 508" width="880" height="508" role="img" aria-label="Paired Accuracy Gain Ladder">
 <defs>
   <linearGradient id="ladderBg" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#0d1117"/>
@@ -8,16 +8,16 @@
 <rect width="100%" height="100%" rx="12" fill="url(#ladderBg)" stroke="#243041" stroke-width="1"/>
 <text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Paired Base -> Post-RL Accuracy Ladder (95% Wilson CI)</text>
 <text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Hollow circle = Pre-RL Base · Filled circle = Post-RL Refined · Diamond = larger untrained reference model</text>
-<line x1="250.0" y1="68.0" x2="250.0" y2="348.0" stroke="#1f2937" stroke-width="1"/>
-<text x="250.0" y="368.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0%</text>
-<line x1="383.0" y1="68.0" x2="383.0" y2="348.0" stroke="#1f2937" stroke-width="1"/>
-<text x="383.0" y="368.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">20%</text>
-<line x1="516.0" y1="68.0" x2="516.0" y2="348.0" stroke="#1f2937" stroke-width="1"/>
-<text x="516.0" y="368.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">40%</text>
-<line x1="649.0" y1="68.0" x2="649.0" y2="348.0" stroke="#1f2937" stroke-width="1"/>
-<text x="649.0" y="368.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">60%</text>
-<line x1="782.0" y1="68.0" x2="782.0" y2="348.0" stroke="#1f2937" stroke-width="1"/>
-<text x="782.0" y="368.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">80%</text>
+<line x1="250.0" y1="68.0" x2="250.0" y2="460.0" stroke="#1f2937" stroke-width="1"/>
+<text x="250.0" y="480.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0%</text>
+<line x1="383.0" y1="68.0" x2="383.0" y2="460.0" stroke="#1f2937" stroke-width="1"/>
+<text x="383.0" y="480.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">20%</text>
+<line x1="516.0" y1="68.0" x2="516.0" y2="460.0" stroke="#1f2937" stroke-width="1"/>
+<text x="516.0" y="480.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">40%</text>
+<line x1="649.0" y1="68.0" x2="649.0" y2="460.0" stroke="#1f2937" stroke-width="1"/>
+<text x="649.0" y="480.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">60%</text>
+<line x1="782.0" y1="68.0" x2="782.0" y2="460.0" stroke="#1f2937" stroke-width="1"/>
+<text x="782.0" y="480.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">80%</text>
 <text x="28" y="93.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · text2sql_final_exam</text>
 <text x="28" y="108.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=2330 · Grade A</text>
 <line x1="629.9" y1="96.0" x2="656.5" y2="96.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
@@ -37,30 +37,48 @@
 <circle cx="598.5" cy="152.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
 <text x="854.0" y="156.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+41.60 pts</text>
 <line x1="24" y1="180.0" x2="856.0" y2="180.0" stroke="#1a2230" stroke-width="1"/>
-<text x="28" y="205.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-0.6B · text2sql_heldout</text>
-<text x="28" y="220.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=1750 · Grade C</text>
-<line x1="520.8" y1="208.0" x2="551.7" y2="208.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
-<line x1="590.1" y1="208.0" x2="621.2" y2="208.0" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6"/>
-<line x1="536.1" y1="208.0" x2="605.7" y2="208.0" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
-<circle cx="536.1" cy="208.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
-<circle cx="605.7" cy="208.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
-<text x="854.0" y="212.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+10.46 pts</text>
+<text x="28" y="205.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · tpl1_novel_dsl</text>
+<text x="28" y="220.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=500 · Grade A+</text>
+<line x1="305.7" y1="208.0" x2="341.9" y2="208.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="569.3" y1="208.0" x2="627.3" y2="208.0" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="321.8" y1="208.0" x2="598.5" y2="208.0" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+<circle cx="321.8" cy="208.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="598.5" cy="208.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="212.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+41.60 pts</text>
 <line x1="24" y1="236.0" x2="856.0" y2="236.0" stroke="#1a2230" stroke-width="1"/>
 <text x="28" y="261.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-0.6B · text2sql_heldout</text>
-<text x="28" y="276.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade A+</text>
-<line x1="522.9" y1="264.0" x2="551.8" y2="264.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
-<line x1="620.9" y1="264.0" x2="649.6" y2="264.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
-<line x1="537.3" y1="264.0" x2="635.4" y2="264.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-<circle cx="537.3" cy="264.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
-<circle cx="635.4" cy="264.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
-<text x="854.0" y="268.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+14.75 pts</text>
+<text x="28" y="276.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=1750 · Grade C</text>
+<line x1="520.8" y1="264.0" x2="551.7" y2="264.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="590.1" y1="264.0" x2="621.2" y2="264.0" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="536.1" y1="264.0" x2="605.7" y2="264.0" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+<circle cx="536.1" cy="264.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="605.7" cy="264.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="268.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+10.46 pts</text>
 <line x1="24" y1="292.0" x2="856.0" y2="292.0" stroke="#1a2230" stroke-width="1"/>
 <text x="28" y="317.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · text2sql_heldout</text>
-<text x="28" y="332.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade B</text>
-<line x1="639.6" y1="320.0" x2="668.1" y2="320.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
-<line x1="669.2" y1="320.0" x2="696.9" y2="320.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
-<line x1="654.0" y1="320.0" x2="683.2" y2="320.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-<circle cx="654.0" cy="320.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
-<circle cx="683.2" cy="320.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
-<text x="854.0" y="324.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+4.40 pts</text>
+<text x="28" y="332.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">test · n=1750 · Grade A</text>
+<line x1="632.8" y1="320.0" x2="663.4" y2="320.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="664.7" y1="320.0" x2="694.4" y2="320.0" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="648.2" y1="320.0" x2="679.8" y2="320.0" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+<circle cx="648.2" cy="320.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="679.8" cy="320.0" r="6.5" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="324.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+4.74 pts</text>
+<line x1="24" y1="348.0" x2="856.0" y2="348.0" stroke="#1a2230" stroke-width="1"/>
+<text x="28" y="373.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-0.6B · text2sql_heldout</text>
+<text x="28" y="388.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade A+</text>
+<line x1="522.9" y1="376.0" x2="551.8" y2="376.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="620.9" y1="376.0" x2="649.6" y2="376.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="537.3" y1="376.0" x2="635.4" y2="376.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+<circle cx="537.3" cy="376.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="635.4" cy="376.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="380.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+14.75 pts</text>
+<line x1="24" y1="404.0" x2="856.0" y2="404.0" stroke="#1a2230" stroke-width="1"/>
+<text x="28" y="429.0" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Qwen3-1.7B · text2sql_heldout</text>
+<text x="28" y="444.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">dev · n=2000 · Grade B</text>
+<line x1="639.6" y1="432.0" x2="668.1" y2="432.0" stroke="#6b7280" stroke-width="1.5" stroke-opacity="0.7"/>
+<line x1="669.2" y1="432.0" x2="696.9" y2="432.0" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.6"/>
+<line x1="654.0" y1="432.0" x2="683.2" y2="432.0" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+<circle cx="654.0" cy="432.0" r="5.5" fill="#0d1117" stroke="#9ca3af" stroke-width="2"/>
+<circle cx="683.2" cy="432.0" r="6.5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
+<text x="854.0" y="436.0" fill="#60a5fa" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">+4.40 pts</text>
 </svg>

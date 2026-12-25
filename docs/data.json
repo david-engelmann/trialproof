@@ -1,11 +1,12 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 5,
+  "record_count": 7,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 2,
+  "sealed_paired_count": 4,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
+    "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
     "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
     "qwen3-1.7b_tpl1-cispo_v2-turbo-r2"
   ],
@@ -58,7 +59,7 @@
           "notes": "Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."
         },
         "status": "verified_receipt",
-        "run_count": 3,
+        "run_count": 5,
         "domains_covered": [
           "text2sql_final_exam",
           "text2sql_heldout",
@@ -536,6 +537,64 @@
       }
     },
     {
+      "id": "qwen3-1.7b_tpl1-sdpo-r2_v2-compound",
+      "digest_blake3": "5626b862c6c0aa7c099867c653237462d217f3091d041e545f5a039fbd3543a9",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.083723,
+        0.138255
+      ],
+      "cand_ci95": [
+        0.480208,
+        0.567426
+      ],
+      "recomputed_z": 18.8534,
+      "recomputed_mcnemar_p": 4.861730685829067e-63,
+      "recomputed_e_value": 1.4296324467486576e+47,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3-1.7b_tpl1-sdpo-r2_v2-compound.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.108,
+        "cand_accuracy": 0.524,
+        "delta_pts": 41.6,
+        "error_reduction_ratio": 0.466368,
+        "tv_vs_base": 0.052743,
+        "kl_vs_base": 0.679909,
+        "malleability_per_tv": 788.7308,
+        "pinsker_looseness_x": 11.055,
+        "base_tokens_per_s": 531.86,
+        "cand_tokens_per_s": 429.55,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 18.85343615351112,
+          "mcnemar_p": 4.861730685829067e-63,
+          "e_value": 1.4296324467486576e+47,
+          "discordant_gain": 208,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "qwen3-1.7b_tpl1-sdpo-r2_v2-compound",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 1.7,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
       "id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
       "digest_blake3": "61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91",
       "tier": "sealed_paired",
@@ -610,6 +669,64 @@
         "license": "Apache-2.0",
         "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl",
         "notes": "Round 1 of 3-round compounding run (pr077_compound_hot_qwen3_0_6b_text2sql_lora_r8, seed_0, eval_cone_blake3 f0f18115...).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
+      "id": "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
+      "digest_blake3": "372cabbec76847b4571eb2c85986ae5ea3e75f7ca7df73ffd4946f314176761d",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.575701,
+        0.62158
+      ],
+      "cand_ci95": [
+        0.623587,
+        0.668344
+      ],
+      "recomputed_z": 5.4825,
+      "recomputed_mcnemar_p": 5.696306944797387e-8,
+      "recomputed_e_value": 665511.1887356659,
+      "malleability_grade": "A",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-1.7b_sdpo-codelora-r3_v2-compound.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "task": "text2sql_heldout",
+        "split": "test",
+        "n": 1750,
+        "manifest_sha256": "72ad2476f6943ee618bb9a057b9e478eba7f47dbd32f11eb2a29d95ba88794ea",
+        "base_accuracy": 0.598857,
+        "cand_accuracy": 0.646286,
+        "delta_pts": 4.7429,
+        "error_reduction_ratio": 0.118234,
+        "tv_vs_base": 0.041752,
+        "kl_vs_base": 0.490344,
+        "malleability_per_tv": 113.5948,
+        "pinsker_looseness_x": 11.859,
+        "base_tokens_per_s": 261.27,
+        "cand_tokens_per_s": 167.34,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 5.482467859516411,
+          "mcnemar_p": 5.696306944797387e-8,
+          "e_value": 665511.1887356659,
+          "discordant_gain": 158,
+          "discordant_loss": 75,
+          "promote": true
+        },
+        "run_id": "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 1.7,
+        "license": "Apache-2.0",
         "region": "CN",
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
