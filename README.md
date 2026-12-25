@@ -23,12 +23,14 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 7 runs)
+## Live Verified Highlights (`runs/suite-v1`, 9 runs)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
-| **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`test`, `500`) | `10.80% → 52.40%` | **`+41.60`** | **`46.6%`** | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
+| **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`R2 SDPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0527` | `788.7` (KL gate rejected) | `A+` |
+| **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`SFT`, `500`) | `10.80% → 100.00%` | **`+89.20`** | **`100.0%`** | `0.1329` | **`671.0*`** (`446/0`, `z=64.20`, RLVR KL veto) | **`A+`** |
+| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT+SDPO`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1360` | `655.8` (TV early stop, RLVR KL veto) | `A+` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`test`, `1,750`) | `43.03% → 53.49%` | `+10.46` | `18.4%` | `0.0450` | `232.6*` | `C` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`3-round dev`, `2,000`) | `43.20% → 57.95%` | `+14.75` | `26.0%` | `0.0743` | `198.5` | `A+` |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`text2sql_heldout`** (`SDPO R3 test`, `1,750`) | `59.89% → 64.63%` | `+4.74` | `11.8%` | **`0.0418`** | **`113.6*`** (`158/75`, `z=5.48`) | **`A`** |
