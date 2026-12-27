@@ -21,7 +21,7 @@
 - `base_tokens_per_s`, `cand_tokens_per_s`, `repair_turns`, `vote_n`
 - `paired_stats`: `{ z, mcnemar_p, e_value, discordant_gain, discordant_loss, promote }`
 - `reference_model`, `retention`, `receipt` (Ed25519 curve point validated)
-- `region` (`CN` | `US` | `EU` | `GLOBAL`), `lab`, `tier_class` (`tier1_edge_1_4b` | `tier2_workstation_7_9b`), `regime` (`rlvr` | `sft` | `hybrid`), `track` (`standard-v1` | `open-v1`)
+- `region` (`CN` | `US` | `EU` | `GLOBAL`), `lab`, `tier_class` (`tier1_edge_1_4b` | `tier2_workstation_7_9b` | `tier3_flagship_20_26b`), `regime` (`rlvr` | `sft` | `hybrid`), `track` (`standard-v1` | `open-v1`)
 - `pre_rl_headroom`: `{ pass_at_1, pass_at_k, k >= 2, headroom_gap_pts, mean_token_entropy, n }`
 - `lr_bandwidth`: `{ lrs_tested, lrs_improved, lrs_diverged, selected_lr, survival_rate }`
 - `compounding_curve`: Strictly increasing rounds with `{ round, cand_accuracy, delta_pts, tv_vs_base, kl_vs_base, promoted, mean_abs_cosine_interference }`

@@ -97,7 +97,13 @@ fn infer_variant_and_family(rec: &EnrichedRecord) -> (String, String) {
 
     let variant = if let Some(v) = explicit {
         v
-    } else if lower.ends_with("-instruct") || lower.ends_with("-it") || lower.ends_with("-chat") {
+    } else if lower.ends_with("-instruct")
+        || lower.ends_with("-it")
+        || lower.ends_with("-chat")
+        || lower.contains("-instruct-")
+        || lower.contains("-it-")
+        || lower.contains("-chat-")
+    {
         "instruct".to_string()
     } else {
         "base".to_string()
@@ -108,6 +114,11 @@ fn infer_variant_and_family(rec: &EnrichedRecord) -> (String, String) {
         if let Some(stripped) = family.strip_suffix(suffix) {
             family = stripped.to_string();
             break;
+        }
+    }
+    for infix in ["-instruct-", "-it-", "-chat-", "-base-"] {
+        if family.contains(infix) {
+            family = family.replace(infix, "-");
         }
     }
     (family, variant)
@@ -178,4 +189,104 @@ fn round4(x: f64) -> f64 {
 
 fn round6(x: f64) -> f64 {
     (x * 1e6).round() / 1e6
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::TRIALPROOF_SCHEMA;
+    use crate::schema::TrialproofRecord;
+    use crate::stats::{compute_axes, enrich_record};
+
+    fn make_record(
+        model: &str,
+        variant: Option<&str>,
+        base_acc: f64,
+        cand_acc: f64,
+    ) -> EnrichedRecord {
+        let (delta_pts, err, mal, pinsker) = compute_axes(base_acc, cand_acc, None, None);
+        let rec = TrialproofRecord {
+            schema: TRIALPROOF_SCHEMA.to_string(),
+            suite: "suite-v1".to_string(),
+            model: model.to_string(),
+            task: "tpl1_novel_dsl".to_string(),
+            split: "test".to_string(),
+            n: 500,
+            manifest_sha256: None,
+            base_accuracy: base_acc,
+            cand_accuracy: cand_acc,
+            delta_pts,
+            error_reduction_ratio: err,
+            tv_vs_base: None,
+            kl_vs_base: None,
+            malleability_per_tv: mal,
+            pinsker_looseness_x: pinsker,
+            base_tokens_per_s: None,
+            cand_tokens_per_s: None,
+            repair_turns: 0,
+            vote_n: 1,
+            paired_stats: None,
+            reference_model: None,
+            retention: None,
+            receipt: None,
+            run_id: Some(model.to_string()),
+            framework: Some("durer".to_string()),
+            model_variant: variant.map(str::to_string),
+            params_b: None,
+            license: None,
+            provenance_url: None,
+            attestation_digest_blake3: None,
+            notes: None,
+            region: None,
+            lab: None,
+            tier_class: None,
+            regime: None,
+            track: None,
+            pre_rl_headroom: None,
+            lr_bandwidth: None,
+            compounding_curve: None,
+            schlieren_diff: None,
+            quantization_fidelity: None,
+        };
+        enrich_record(rec, Some(model.to_string()))
+    }
+
+    #[test]
+    fn pairs_apertus_infix_and_inkling_suffix_variants() {
+        let records = vec![
+            make_record("swiss-ai/Apertus-8B-2509", None, 0.1, 0.55),
+            make_record("swiss-ai/Apertus-8B-Instruct-2509", None, 0.2, 0.4),
+            make_record(
+                "thinkingmachines/Inkling-2-Mini-Base",
+                Some("base"),
+                0.0,
+                0.6,
+            ),
+            make_record(
+                "thinkingmachines/Inkling-2-Mini",
+                Some("instruct"),
+                0.2,
+                0.9,
+            ),
+        ];
+
+        let gaps = compute_crystallization_gaps(&records);
+        assert_eq!(gaps.len(), 2, "got gaps: {gaps:?}");
+
+        let apertus = gaps
+            .iter()
+            .find(|g| g.model_family == "swiss-ai/apertus-8b-2509")
+            .expect("apertus pair");
+        assert!((apertus.base_err - 0.5).abs() < 1e-6);
+        assert!((apertus.instruct_err - 0.25).abs() < 1e-6);
+        assert!((apertus.crystallization_gap - 0.25).abs() < 1e-6);
+
+        let inkling = gaps
+            .iter()
+            .find(|g| g.model_family == "thinkingmachines/inkling-2-mini")
+            .expect("inkling pair");
+        assert!((inkling.base_err - 0.6).abs() < 1e-6);
+        assert!((inkling.instruct_err - 0.875).abs() < 1e-6);
+        assert!((inkling.crystallization_gap - (-0.275)).abs() < 1e-6);
+    }
 }

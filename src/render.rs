@@ -574,8 +574,8 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
 /// 4. Standalone SVG: 3-Round Compounding Trajectory & Crystallization/Headroom preview.
 pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String {
     let width = 880.0_f64;
-    let height = 270.0_f64;
-    let mut s = String::with_capacity(8192);
+    let height = 334.0_f64;
+    let mut s = String::with_capacity(12288);
     let _ = writeln!(
         s,
         r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Compounding Curve and Crystallization Readiness">"#
@@ -594,7 +594,7 @@ pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String
 
     // Left panel: real compounding curve(s).
     s.push_str(
-        r##"<rect x="28" y="48" width="430" height="198" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
+        r##"<rect x="28" y="48" width="430" height="262" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
 <text x="44" y="69" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Multi-Round Compounding Curve (TV Drift vs. Gain)</text>
 "##,
     );
@@ -612,9 +612,9 @@ pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String
             * 1.15;
         let max_d = curve.iter().map(|p| p.delta_pts).fold(16.0_f64, f64::max) * 1.15;
         let px0 = 66.0_f64;
-        let py0 = 86.0_f64;
+        let py0 = 92.0_f64;
         let pw = 368.0_f64;
-        let ph = 128.0_f64;
+        let ph = 180.0_f64;
         let sx = |tv: f64| px0 + (tv / max_tv) * pw;
         let sy = |d: f64| py0 + ph - (d / max_d) * ph;
 
@@ -660,45 +660,89 @@ pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String
         }
         let _ = writeln!(
             s,
-            r##"<text x="{:.1}" y="234" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">{} · real 3-round TV drift trajectory</text>"##,
+            r##"<text x="{:.1}" y="295" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">{} · real 3-round TV drift trajectory</text>"##,
             px0 + pw / 2.0,
             xml_escape(&short_model(&er.record.model))
         );
     }
 
-    // Right panel: locked Crystallization Gap pairs waiting for paired sweep.
+    // Right panel: all 7 Option B Base-vs-Instruct Crystallization Gap pairs with live badges.
+    let gaps = compute_crystallization_gaps(records);
+    let mut gap_by_family = std::collections::HashMap::new();
+    for g in &gaps {
+        let key = g.model_family.to_ascii_lowercase();
+        gap_by_family
+            .entry(key)
+            .or_insert(g.crystallization_gap * 100.0);
+    }
     s.push_str(
-        r##"<rect x="478" y="48" width="374" height="198" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
-<text x="496" y="69" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Locked Base-vs-Instruct Crystallization Pairs</text>
+        r##"<rect x="478" y="48" width="374" height="262" rx="9" fill="#0b0f17" stroke="#223044" stroke-width="1"/>
+<text x="496" y="69" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Base-vs-Instruct Crystallization Pairs (7 Pairs)</text>
 <text x="496" y="86" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Gap = ERR(Base) - ERR(Instruct) — measures RL freezing</text>
 "##,
     );
     let pairs = [
         (
             "CN",
-            "Qwen3.5-4B (Base vs Instruct)",
+            "qwen/qwen3.5-4b",
+            "Qwen3.5-4B (Base vs Inst)",
             "Tier 1 · L4",
             "#f59e0b",
         ),
-        ("US", "Gemma 4 E4B (Base vs it)", "Tier 1 · L4", "#60a5fa"),
         (
             "US",
-            "SmolLM3-3B (Base vs Instruct)",
+            "google/gemma-4-e4b",
+            "Gemma 4 E4B (Base vs it)",
             "Tier 1 · L4",
             "#60a5fa",
         ),
         (
+            "US",
+            "huggingfacetb/smollm3-3b",
+            "SmolLM3-3B (Base vs Inst)",
+            "Tier 1 · L4",
+            "#60a5fa",
+        ),
+        (
+            "US",
+            "thinkingmachines/inkling-2-mini",
+            "Inkling-2-Mini (Base vs Inst)",
+            "Tier 3 · A100",
+            "#60a5fa",
+        ),
+        (
+            "US",
+            "google/gemma-4-12b",
+            "Gemma 4 12B (Base vs it)",
+            "Tier 2 · A100",
+            "#60a5fa",
+        ),
+        (
+            "EU",
+            "swiss-ai/apertus-8b-2509",
+            "Apertus-8B (Base vs Inst)",
+            "Tier 2 · A100",
+            "#a78bfa",
+        ),
+        (
             "CN",
-            "Qwen3.5-9B (Base vs Instruct)",
+            "qwen/qwen3.5-9b",
+            "Qwen3.5-9B (Base vs Inst)",
             "Tier 2 · A100",
             "#f59e0b",
         ),
     ];
-    for (idx, (reg, label, tier, color)) in pairs.iter().enumerate() {
-        let y = 104.0 + idx as f64 * 33.0;
+    for (idx, (reg, family_key, label, tier, color)) in pairs.iter().enumerate() {
+        let y = 98.0 + idx as f64 * 30.0;
+        let measured = gap_by_family.get(*family_key).copied();
+        let border = if measured.is_some() {
+            "#1f4b44"
+        } else {
+            "#263347"
+        };
         let _ = writeln!(
             s,
-            r##"<rect x="496" y="{y:.1}" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>"##
+            r##"<rect x="496" y="{y:.1}" width="338" height="25" rx="5" fill="#101622" stroke="{border}" stroke-width="1"/>"##
         );
         let _ = writeln!(
             s,
@@ -707,14 +751,34 @@ pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String
         );
         let _ = writeln!(
             s,
-            r##"<text x="530" y="{:.1}" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5">{label}</text>"##,
+            r##"<text x="530" y="{:.1}" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.2">{label}</text>"##,
             y + 16.0
         );
-        let _ = writeln!(
-            s,
-            r##"<text x="824" y="{:.1}" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">{tier}</text>"##,
-            y + 16.0
-        );
+        if let Some(gap_pct) = measured {
+            let gap_color = if gap_pct > 5.0 {
+                "#f87171"
+            } else if gap_pct < -5.0 {
+                "#2dd4bf"
+            } else {
+                "#f59e0b"
+            };
+            let gap_txt = if gap_pct.abs() < 0.05 {
+                "Gap 0.0%".to_string()
+            } else {
+                format!("Gap {gap_pct:+.1}%")
+            };
+            let _ = writeln!(
+                s,
+                r##"<text x="824" y="{:.1}" fill="{gap_color}" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2" font-weight="700">{gap_txt}</text>"##,
+                y + 16.0
+            );
+        } else {
+            let _ = writeln!(
+                s,
+                r##"<text x="824" y="{:.1}" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">{tier}</text>"##,
+                y + 16.0
+            );
+        }
     }
 
     s.push_str("</svg>\n");
@@ -826,7 +890,7 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
   <header>
     <div>
       <h1 class="brand">trial<span>proof</span></h1>
-      <p class="subtitle">Treating open-weight models as <em>trainable materials</em>, not static statues. Comparing China, US, and European Apache-2.0/MIT models across Tier 1 (0.6B–4B) and Tier 2 (7B–9B) on paired RL/SFT gain, drift efficiency, retention elasticity, Crystallization Gap, and zero-contamination <code>TPL-1</code> synthesis.</p>
+      <p class="subtitle">Treating open-weight models as <em>trainable materials</em>, not static statues. Comparing China, US, and European Apache-2.0/MIT models across Tier 1 (0.6B–4B), Tier 2 (7B–12B), and Tier 3 (20B–26B) on paired RL/SFT gain, drift efficiency, retention elasticity, Crystallization Gap, and zero-contamination <code>TPL-1</code> synthesis.</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <span class="badge">trialproof-run-v1</span>
@@ -842,7 +906,7 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
         html,
         r##"  <section class="kpis">
     <div class="kpi"><div class="label">Verified Runs</div><div class="value">{}</div><div class="sub">{} receipt · {} sealed · {} dev</div></div>
-    <div class="kpi"><div class="label">Launch Matrix</div><div class="value">{matrix_label}</div><div class="sub">Tier 1 + Tier 2 (CN / US / EU)</div></div>
+    <div class="kpi"><div class="label">Launch Matrix</div><div class="value">{matrix_label}</div><div class="sub">3 Tiers (CN / US / EU)</div></div>
     <div class="kpi"><div class="label">Peak Malleability</div><div class="value">{best_mal:.1}</div><div class="sub">pts gained per 1.0 TV drift</div></div>
     <div class="kpi"><div class="label">Peak Paired Gain</div><div class="value">{best_gain:+.2}</div><div class="sub">percentage points vs. base</div></div>
     <div class="kpi"><div class="label">Pareto Frontier</div><div class="value">{}</div><div class="sub">non-dominated (gain vs. TV)</div></div>

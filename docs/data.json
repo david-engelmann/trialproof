@@ -1,11 +1,12 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 19,
+  "record_count": 20,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 16,
+  "sealed_paired_count": 17,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
+    "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
     "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
     "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
     "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
@@ -48,8 +49,8 @@
   "launch_matrix": {
     "suite": "suite-v1",
     "total_models": 23,
-    "covered_models": 10,
-    "queued_models": 13,
+    "covered_models": 11,
+    "queued_models": 12,
     "regions": {
       "CN": 7,
       "EU": 4,
@@ -485,9 +486,15 @@
           "paired_counterpart": "thinkingmachines/Inkling-2-Mini",
           "notes": "Tier 3 US looped-MoE Base half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 0.0,
+        "best_malleability": 0.0,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -1459,6 +1466,64 @@
         "region": "US",
         "lab": "Google",
         "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "93d1a8d30652ef8fe30411990bf5fc62dc5841d3dc66464bb583f409883ae28b",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": true,
+      "source_file": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "thinkingmachines/Inkling-2-Mini-Base",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.020634,
+        "kl_vs_base": 0.010334,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 3.484,
+        "base_tokens_per_s": 11.76,
+        "cand_tokens_per_s": 10.88,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 26.4,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Thinking Machines Lab",
+        "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
         "track": "standard-v1"
       }

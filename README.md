@@ -23,7 +23,7 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 19 runs, 6 Pareto Frontier, 3 Crystallization Gaps)
+## Live Verified Highlights (`runs/suite-v1`, 20 runs, 7 Pareto Frontier, 3 Crystallization Gaps)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
@@ -43,6 +43,7 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
 | `google/gemma-4-E4B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.20% → 7.60%` | `+4.40` | `4.5%` | `0.0863` | `51.0` (`34/12`, `z=3.28`) | `C` |
+| `thinkingmachines/Inkling-2-Mini-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0206` | `0.0*` (`10.88 tok/s`, Tier 3) | `D` |
 | `Qwen/Qwen3-0.6B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0671` | `0.0` | `D` |
 | `HuggingFaceTB/SmolLM3-3B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0739` | `0.0` (`+37.7%` gap vs Base) | `D` |
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
@@ -74,7 +75,7 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 # Validate all records, verify docs/ matches a fresh build byte-for-byte, and scan zero-CDN
 cargo run -- doctor
 
-# View live coverage across the 16-model CN/US/EU launch matrix
+# View live coverage across the 23-model CN/US/EU launch matrix
 cargo run -- matrix --suite suites/suite-v1-launch.json --runs runs/suite-v1
 
 # Print the ranked leaderboard (malleability | gain | err | tv | speed | n)
