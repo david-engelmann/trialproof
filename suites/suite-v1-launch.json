@@ -1,7 +1,7 @@
 {
   "schema": "trialproof-suite-v1",
   "suite": "suite-v1",
-  "description": "Opening launch matrix spanning Tier 1 (1.7B-4B, single L4) and Tier 2 (7B-9B, single A100) across China, US, and Europe — permissive Apache-2.0 / MIT checkpoints only.",
+  "description": "Opening launch matrix spanning Tier 1 (0.6B-4B, single L4), Tier 2 (7B-12B, single A100-40), and Tier 3 (20B-26B, single A100-80) across China, US, and Europe — permissive Apache-2.0 / MIT checkpoints only.",
   "models": [
     {
       "model": "Qwen/Qwen3-0.6B",
@@ -210,6 +210,97 @@
       "variant": "instruct",
       "paired_counterpart": null,
       "notes": "Flagship European workstation checkpoint."
+    },
+    {
+      "model": "google/gemma-4-12B",
+      "family": "gemma-4-12b",
+      "region": "US",
+      "lab": "Google",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 12.0,
+      "min_vram_gb": 32,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "google/gemma-4-12B-it",
+      "notes": "Tier 2 US Gemma 4 Base half of Crystallization Gap pair."
+    },
+    {
+      "model": "google/gemma-4-12B-it",
+      "family": "gemma-4-12b",
+      "region": "US",
+      "lab": "Google",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 12.0,
+      "min_vram_gb": 32,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "google/gemma-4-12B",
+      "notes": "Tier 2 US Gemma 4 Instruct half of Crystallization Gap pair."
+    },
+    {
+      "model": "swiss-ai/Apertus-8B-2509",
+      "family": "apertus-8b",
+      "region": "EU",
+      "lab": "Swiss AI",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 8.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "swiss-ai/Apertus-8B-Instruct-2509",
+      "notes": "Tier 2 EU Base half of Swiss AI Crystallization Gap pair."
+    },
+    {
+      "model": "swiss-ai/Apertus-8B-Instruct-2509",
+      "family": "apertus-8b",
+      "region": "EU",
+      "lab": "Swiss AI",
+      "tier_class": "tier2_workstation_7_9b",
+      "params_b": 8.0,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "swiss-ai/Apertus-8B-2509",
+      "notes": "Tier 2 EU Instruct half of Swiss AI Crystallization Gap pair."
+    },
+    {
+      "model": "thinkingmachines/Inkling-2-Mini-Base",
+      "family": "inkling-2-mini",
+      "region": "US",
+      "lab": "Thinking Machines Lab",
+      "tier_class": "tier3_flagship_20_26b",
+      "params_b": 26.4,
+      "min_vram_gb": 40,
+      "license": "Apache-2.0",
+      "variant": "base",
+      "paired_counterpart": "thinkingmachines/Inkling-2-Mini",
+      "notes": "Tier 3 US looped-MoE Base half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
+    },
+    {
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "family": "inkling-2-mini",
+      "region": "US",
+      "lab": "Thinking Machines Lab",
+      "tier_class": "tier3_flagship_20_26b",
+      "params_b": 26.4,
+      "min_vram_gb": 40,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": "thinkingmachines/Inkling-2-Mini-Base",
+      "notes": "Tier 3 US looped-MoE Instruct half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "family": "gpt-oss-20b",
+      "region": "US",
+      "lab": "OpenAI",
+      "tier_class": "tier3_flagship_20_26b",
+      "params_b": 20.9,
+      "min_vram_gb": 48,
+      "license": "Apache-2.0",
+      "variant": "instruct",
+      "paired_counterpart": null,
+      "notes": "Tier 3 US OpenAI open-weight checkpoint (mxfp4 quantized)."
     }
   ],
   "reference_ceilings": [

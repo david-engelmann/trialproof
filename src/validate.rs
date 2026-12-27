@@ -23,7 +23,11 @@ pub const VALID_REGIMES: [&str; 3] = ["rlvr", "sft", "hybrid"];
 /// Allowed leaderboard tracks.
 pub const VALID_TRACKS: [&str; 2] = ["standard-v1", "open-v1"];
 /// Allowed parameter-size tier classes.
-pub const VALID_TIER_CLASSES: [&str; 2] = ["tier1_edge_1_4b", "tier2_workstation_7_9b"];
+pub const VALID_TIER_CLASSES: [&str; 3] = [
+    "tier1_edge_1_4b",
+    "tier2_workstation_7_9b",
+    "tier3_flagship_20_26b",
+];
 
 /// Validation result for a single `trialproof-run-v1` record.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

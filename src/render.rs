@@ -452,12 +452,22 @@ pub fn render_gain_ladder_svg(records: &[EnrichedRecord]) -> String {
 
 /// 3. Standalone SVG: CN vs US vs EU Tier 1 & Tier 2 Launch Matrix coverage card.
 pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
+    let max_rows = matrix
+        .map(|ms| {
+            ["CN", "US", "EU"]
+                .iter()
+                .map(|c| ms.rows.iter().filter(|r| r.spec.region == *c).count())
+                .max()
+                .unwrap_or(0)
+        })
+        .unwrap_or(7);
+    let col_h = (46.0 + max_rows as f64 * 29.0).max(248.0);
     let width = 880.0_f64;
-    let height = 340.0_f64;
+    let height = 68.0 + col_h + 24.0;
     let mut s = String::with_capacity(8192);
     let _ = writeln!(
         s,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Two-Tier CN US EU Launch Matrix">"#
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Three-Tier CN US EU Launch Matrix">"#
     );
     s.push_str(
         r##"<defs>
@@ -467,8 +477,8 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
   </linearGradient>
 </defs>
 <rect width="100%" height="100%" rx="12" fill="url(#matBg)" stroke="#243041" stroke-width="1"/>
-<text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Two-Tier Global Launch Matrix (CN · US · EU — Apache-2.0 / MIT)</text>
-<text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Tier 1 (0.6B–4B, single L4 24GB) &amp; Tier 2 (7B–9B, single A100 40GB) · Gold = Verified · Teal = Sealed · Dashed = Queued</text>
+<text x="28" y="30" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Three-Tier Global Launch Matrix (CN · US · EU — Apache-2.0 / MIT)</text>
+<text x="28" y="48" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Tier 1 (0.6B–4B, L4) · Tier 2 (7B–12B, A100-40) · Tier 3 (20B–26B, A100-80) · Gold = Verified · Teal = Sealed · Dashed = Queued</text>
 "##,
     );
 
@@ -481,12 +491,8 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
 
     let cols = [
         ("CN", "China · Alibaba Qwen", 28.0_f64),
-        (
-            "US",
-            "United States · Google / MS / HF / AI2 / IBM",
-            312.0_f64,
-        ),
-        ("EU", "Europe · Mistral AI", 596.0_f64),
+        ("US", "United States · Google / MS / HF / TML / OpenAI", 312.0_f64),
+        ("EU", "Europe · Mistral AI / Swiss AI", 596.0_f64),
     ];
     let col_w = 256.0_f64;
 
@@ -494,7 +500,7 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
         let rc = region_color(code);
         let _ = writeln!(
             s,
-            r##"<rect x="{x:.1}" y="68" width="{col_w:.1}" height="248" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>"##
+            r##"<rect x="{x:.1}" y="68" width="{col_w:.1}" height="{col_h:.1}" rx="10" fill="#0b0f17" stroke="#233044" stroke-width="1"/>"##
         );
         let _ = writeln!(
             s,
@@ -514,9 +520,6 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
 
         let mut y = 104.0_f64;
         for row in ms.rows.iter().filter(|r| r.spec.region == code) {
-            if y > 292.0 {
-                break;
-            }
             let (fill, stroke, dash, dot) = match row.status.as_str() {
                 "verified_receipt" => ("rgba(245,158,11,0.14)", "#f59e0b", "", "#f59e0b"),
                 "sealed_paired" => ("rgba(45,212,191,0.12)", "#2dd4bf", "", "#2dd4bf"),
@@ -538,8 +541,10 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
             let name = short_model(&row.spec.model);
             let tier_tag = if row.spec.tier_class.starts_with("tier1") {
                 "T1"
-            } else {
+            } else if row.spec.tier_class.starts_with("tier2") {
                 "T2"
+            } else {
+                "T3"
             };
             let _ = writeln!(
                 s,
@@ -859,9 +864,9 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
     <h2>Interactive Fine-Tune Model Picker</h2>
     <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Select your hardware, region, and forgetting tolerance to identify the strongest open-weight checkpoint to post-train (ranks measured runs first, then matching queued roster candidates).</p>
     <div class="picker-grid">
-      <div><label for="pk-vram">Max GPU VRAM</label><select id="pk-vram"><option value="999">Any VRAM</option><option value="8">8 GB (edge)</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24" selected>24 GB (L4 / 4090)</option></select></div>
+      <div><label for="pk-vram">Max GPU VRAM</label><select id="pk-vram"><option value="999">Any VRAM</option><option value="8">8 GB (edge)</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24" selected>24 GB (L4 / 4090)</option><option value="40">40 GB (A100-40)</option><option value="80">80 GB (A100-80)</option></select></div>
       <div><label for="pk-region">Region</label><select id="pk-region"><option value="all">All (CN / US / EU)</option><option value="CN">China (CN)</option><option value="US">United States (US)</option><option value="EU">Europe (EU)</option></select></div>
-      <div><label for="pk-tier">Model Tier</label><select id="pk-tier"><option value="all">Both Tiers</option><option value="tier1_edge_1_4b">Tier 1 (0.6B–4B)</option><option value="tier2_workstation_7_9b">Tier 2 (7B–9B)</option></select></div>
+      <div><label for="pk-tier">Model Tier</label><select id="pk-tier"><option value="all">All Tiers</option><option value="tier1_edge_1_4b">Tier 1 (0.6B–4B)</option><option value="tier2_workstation_7_9b">Tier 2 (7B–12B)</option><option value="tier3_flagship_20_26b">Tier 3 (20B–26B)</option></select></div>
       <div><label for="pk-forget">Max Retention Drop</label><select id="pk-forget"><option value="999">Any</option><option value="5" selected>&lt;= 5.0 pts</option><option value="3.5">&lt;= 3.5 pts</option><option value="1">&lt;= 1.0 pt</option></select></div>
     </div>
     <div id="picker-out" class="picker-out"></div>
@@ -1033,7 +1038,7 @@ ELSE =&gt; CLAMP 20 250</div>
     if (!ms) { body.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No matrix loaded</td></tr>'; return; }
     body.innerHTML = ms.rows.map((row) => {
       const s = row.spec;
-      const tierTxt = s.tier_class.startsWith("tier1") ? "Tier 1" : "Tier 2";
+      const tierTxt = s.tier_class.startsWith("tier1") ? "Tier 1" : (s.tier_class.startsWith("tier2") ? "Tier 2" : "Tier 3");
       const cls = row.status === "queued" ? "queued" : row.status;
       return `<tr>
         <td class="mono"><strong>${esc(s.model)}</strong></td>

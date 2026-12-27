@@ -263,7 +263,7 @@ fn tpl1_dsl_is_deterministic_and_self_verifying() {
 fn launch_matrix_status_and_pareto_gap() {
     let suite_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("suites/suite-v1-launch.json");
     let matrix = load_launch_matrix(&suite_path).expect("load matrix");
-    assert_eq!(matrix.models.len(), 16);
+    assert_eq!(matrix.models.len(), 23);
 
     let mut base_rec = sample_valid_record();
     base_rec.run_id = Some("base-r".to_string());
@@ -302,7 +302,7 @@ fn launch_matrix_status_and_pareto_gap() {
     let e_inst = enrich_record(inst_rec, None);
     let status = compute_matrix_status(&matrix, std::slice::from_ref(&e_base));
     assert_eq!(status.covered_models, 1);
-    assert_eq!(status.queued_models, 15);
+    assert_eq!(status.queued_models, matrix.models.len() - 1);
     assert!(compare_twins(&e_base, &e_inst).crystallization_gap > 0.1);
     assert_eq!(
         compute_crystallization_gaps(&[e_base.clone(), e_inst.clone()]).len(),

@@ -5,7 +5,7 @@
 [![Live Leaderboard](https://img.shields.io/badge/leaderboard-live%20on%20GitHub%20Pages-f59e0b)](https://david-engelmann.github.io/trialproof/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
 
-**Open-Weight Model Malleability & Refinability Benchmark** — a standalone, vendor-neutral, pure-Rust validator, deterministic `TPL-1` zero-contamination DSL engine, two-tier CN/US/EU launch matrix tracker, and zero-CDN interactive leaderboard.
+**Open-Weight Model Malleability & Refinability Benchmark** — a standalone, vendor-neutral, pure-Rust validator, deterministic `TPL-1` zero-contamination DSL engine, three-tier CN/US/EU 23-model launch matrix tracker, and zero-CDN interactive leaderboard.
 
 > Static leaderboards measure only zero-shot accuracy. **`trialproof`** treats open-weight models as *trainable materials* — pairing every **Pre-RL Base** run against its **Post-RL Refined** twin on frozen evaluation splits, tracking yield, drift, retention elasticity, Crystallization Gap, LR bandwidth, compounding fatigue, and serving throughput.
 
@@ -19,11 +19,11 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 
 <p align="center">
   <a href="https://david-engelmann.github.io/trialproof/">
-    <img src="docs/assets/region-matrix.svg" alt="trialproof Two-Tier CN US EU Launch Matrix across 16 Apache-2.0 and MIT checkpoints" width="100%"/>
+    <img src="docs/assets/region-matrix.svg" alt="trialproof Three-Tier CN US EU Launch Matrix across 23 Apache-2.0 and MIT checkpoints" width="100%"/>
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 15 runs, 2 Crystallization Gaps)
+## Live Verified Highlights (`runs/suite-v1`, 19 runs, 6 Pareto Frontier, 3 Crystallization Gaps)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
@@ -31,15 +31,19 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`) | `A+` |
 | **`microsoft/Phi-4-mini-instruct`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | **`886.6*`** (`244/0`, `z=21.81`) | **`A+`** |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
+| **`google/gemma-4-E4B-it`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | **`52.40% → 100.00%`** | `+47.60` | **`100.0%`** | `0.0548` | **`867.9*`** (`238/0`, `z=21.29`, `-95.5%` gap) | **`A+`** |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`R2 SDPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0527` | `788.7` (KL gate rejected) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1329` | `671.0` (`446/0`, `z=64.20`, RLVR KL veto) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT+SDPO`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1360` | `655.8` (TV early stop, RLVR KL veto) | `A+` |
 | **`HuggingFaceTB/SmolLM3-3B-Base`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `8.20% → 42.80%` | `+34.60` | `37.7%` | `0.0764` | `453.1` (`173/0`, `z=16.25`) | `A+` |
+| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `10.80% → 29.60%` | `+18.80` | `21.1%` | `0.0479` | `392.5` (`127/33`, `z=7.87`) | `A+` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`test`, `1,750`) | `43.03% → 53.49%` | `+10.46` | `18.4%` | `0.0450` | `232.6*` | `C` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`3-round dev`, `2,000`) | `43.20% → 57.95%` | `+14.75` | `26.0%` | `0.0743` | `198.5` | `A+` |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`text2sql_heldout`** (`SDPO R3 test`, `1,750`) | `59.89% → 64.63%` | `+4.74` | `11.8%` | **`0.0418`** | **`113.6*`** (`158/75`, `z=5.48`) | **`A`** |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
+| `google/gemma-4-E4B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.20% → 7.60%` | `+4.40` | `4.5%` | `0.0863` | `51.0` (`34/12`, `z=3.28`) | `C` |
+| `Qwen/Qwen3-0.6B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0671` | `0.0` | `D` |
 | `HuggingFaceTB/SmolLM3-3B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0739` | `0.0` (`+37.7%` gap vs Base) | `D` |
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
 
@@ -56,13 +60,13 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | 5. Crystallization Gap & Forgiveness | `crystallization_gap`, `lr_bandwidth` | `ERR(Base) - ERR(Instruct)` across same-family pairs + 3-LR survival rate |
 | 6. Compounding & Speed | `compounding_curve`, `reference_model`, `cand_tokens_per_s` | Multi-round gain/TV trajectory, `schlieren` diff, and larger untrained ceiling comparison |
 
-## Opening Two-Tier Launch Matrix (`suites/suite-v1-launch.json`)
+## Opening Three-Tier Launch Matrix (`suites/suite-v1-launch.json`, 23 Models)
 
-16 Apache-2.0 / MIT checkpoints across **China, United States, and Europe** (Tier 1: `0.6B-4B`, single L4 24GB; Tier 2: `7B-9B`, single A100 40GB):
+23 Apache-2.0 / MIT checkpoints across **China, United States, and Europe** (Tier 1: `0.6B–4B`, single L4 24GB; Tier 2: `7B–12B`, single A100 40GB; Tier 3: `20B–26B`, single A100 80GB):
 
 - **China (`CN`):** `Qwen3-0.6B`, `Qwen3-1.7B`, `Qwen3.5-4B` (+ `-Base`), `Qwen3-8B`, `Qwen3.5-9B` (+ `-Base`)
-- **United States (`US`):** `gemma-4-E4B` (+ `-it`), `Phi-4-mini-instruct`, `SmolLM3-3B` (+ `-Base`), `Olmo-3-1025-7B`, `granite-4.2-8b`
-- **Europe (`EU`):** `Ministral-3-3B-Instruct-2512`, `Ministral-3-8B-Instruct-2512`
+- **United States (`US`):** `gemma-4-E4B` (+ `-it`), `Phi-4-mini-instruct`, `SmolLM3-3B` (+ `-Base`), `Olmo-3-1025-7B`, `granite-4.2-8b`, `gemma-4-12B` (+ `-it`), **`Inkling-2-Mini`** (+ `-Base`, `26.4B`), **`gpt-oss-20b`** (`20.9B`)
+- **Europe (`EU`):** `Ministral-3-3B-Instruct-2512`, `Ministral-3-8B-Instruct-2512`, **`Apertus-8B-2509`** (+ `-Instruct-2509`)
 
 ## Quickstart
 

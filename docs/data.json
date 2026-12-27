@@ -1,18 +1,29 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 15,
+  "record_count": 19,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 12,
+  "sealed_paired_count": 16,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
     "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
     "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
+    "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
     "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
     "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1"
   ],
   "crystallization_gaps": [
+    {
+      "model_family": "google/gemma-4-e4b",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
+      "base_err": 0.045455,
+      "instruct_err": 1.0,
+      "crystallization_gap": -0.954545
+    },
     {
       "model_family": "huggingfacetb/smollm3-3b",
       "task": "tpl1_novel_dsl",
@@ -36,13 +47,13 @@
   ],
   "launch_matrix": {
     "suite": "suite-v1",
-    "total_models": 16,
-    "covered_models": 8,
-    "queued_models": 8,
+    "total_models": 23,
+    "covered_models": 10,
+    "queued_models": 13,
     "regions": {
       "CN": 7,
-      "EU": 2,
-      "US": 7
+      "EU": 4,
+      "US": 12
     },
     "rows": [
       {
@@ -59,9 +70,10 @@
           "notes": "Tiny sub-1B anchor and 3-round compounding proof baseline."
         },
         "status": "sealed_paired",
-        "run_count": 2,
+        "run_count": 3,
         "domains_covered": [
-          "text2sql_heldout"
+          "text2sql_heldout",
+          "tpl1_novel_dsl"
         ],
         "best_gain_pts": 14.75,
         "best_malleability": 232.6029,
@@ -82,7 +94,7 @@
           "notes": "Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."
         },
         "status": "verified_receipt",
-        "run_count": 7,
+        "run_count": 8,
         "domains_covered": [
           "text2sql_final_exam",
           "text2sql_heldout",
@@ -155,9 +167,15 @@
           "paired_counterpart": "google/gemma-4-E4B-it",
           "notes": "Base half of US Gemma 4 Crystallization Gap pair (sandwich norms)."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 4.4,
+        "best_malleability": 50.958,
+        "best_grade": "C",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -173,9 +191,15 @@
           "paired_counterpart": "google/gemma-4-E4B",
           "notes": "Instruct half of US Gemma 4 Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 47.6,
+        "best_malleability": 867.9197,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -370,6 +394,131 @@
           "license": "Apache-2.0",
           "variant": "instruct",
           "notes": "Flagship European workstation checkpoint."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "google/gemma-4-12B",
+          "family": "gemma-4-12b",
+          "region": "US",
+          "lab": "Google",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 12.0,
+          "min_vram_gb": 32,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "google/gemma-4-12B-it",
+          "notes": "Tier 2 US Gemma 4 Base half of Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "google/gemma-4-12B-it",
+          "family": "gemma-4-12b",
+          "region": "US",
+          "lab": "Google",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 12.0,
+          "min_vram_gb": 32,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "google/gemma-4-12B",
+          "notes": "Tier 2 US Gemma 4 Instruct half of Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "swiss-ai/Apertus-8B-2509",
+          "family": "apertus-8b",
+          "region": "EU",
+          "lab": "Swiss AI",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 8.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "swiss-ai/Apertus-8B-Instruct-2509",
+          "notes": "Tier 2 EU Base half of Swiss AI Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "swiss-ai/Apertus-8B-Instruct-2509",
+          "family": "apertus-8b",
+          "region": "EU",
+          "lab": "Swiss AI",
+          "tier_class": "tier2_workstation_7_9b",
+          "params_b": 8.0,
+          "min_vram_gb": 24,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "swiss-ai/Apertus-8B-2509",
+          "notes": "Tier 2 EU Instruct half of Swiss AI Crystallization Gap pair."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "thinkingmachines/Inkling-2-Mini-Base",
+          "family": "inkling-2-mini",
+          "region": "US",
+          "lab": "Thinking Machines Lab",
+          "tier_class": "tier3_flagship_20_26b",
+          "params_b": 26.4,
+          "min_vram_gb": 40,
+          "license": "Apache-2.0",
+          "variant": "base",
+          "paired_counterpart": "thinkingmachines/Inkling-2-Mini",
+          "notes": "Tier 3 US looped-MoE Base half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "thinkingmachines/Inkling-2-Mini",
+          "family": "inkling-2-mini",
+          "region": "US",
+          "lab": "Thinking Machines Lab",
+          "tier_class": "tier3_flagship_20_26b",
+          "params_b": 26.4,
+          "min_vram_gb": 40,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "paired_counterpart": "thinkingmachines/Inkling-2-Mini-Base",
+          "notes": "Tier 3 US looped-MoE Instruct half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
+        },
+        "status": "queued",
+        "run_count": 0,
+        "domains_covered": []
+      },
+      {
+        "spec": {
+          "model": "openai/gpt-oss-20b",
+          "family": "gpt-oss-20b",
+          "region": "US",
+          "lab": "OpenAI",
+          "tier_class": "tier3_flagship_20_26b",
+          "params_b": 20.9,
+          "min_vram_gb": 48,
+          "license": "Apache-2.0",
+          "variant": "instruct",
+          "notes": "Tier 3 US OpenAI open-weight checkpoint (mxfp4 quantized)."
         },
         "status": "queued",
         "run_count": 0,
@@ -769,6 +918,64 @@
       }
     },
     {
+      "id": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "1fbea11ca605f0334ee6e115c4b5193956dde3e89c8af130d86f8725a9c4255e",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.480208,
+        0.567426
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 21.2906,
+      "recomputed_mcnemar_p": 4.527839539413406e-72,
+      "recomputed_e_value": 1.1713644452891229e+54,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-E4B-it",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.524,
+        "cand_accuracy": 1.0,
+        "delta_pts": 47.6,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.054844,
+        "kl_vs_base": 0.486145,
+        "malleability_per_tv": 867.9197,
+        "pinsker_looseness_x": 8.99,
+        "base_tokens_per_s": 216.71,
+        "cand_tokens_per_s": 167.41,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 21.290610050815378,
+          "mcnemar_p": 4.527839539413406e-72,
+          "e_value": 1.1713644452891227e+54,
+          "discordant_gain": 238,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 4.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3-1.7b_tpl1-sdpo-r2_v2-compound",
       "digest_blake3": "5626b862c6c0aa7c099867c653237462d217f3091d041e545f5a039fbd3543a9",
       "tier": "sealed_paired",
@@ -1001,6 +1208,64 @@
       }
     },
     {
+      "id": "qwen3-1.7b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "70dae15ad2a1bf9255976170630c6b97aa9b459d0655cae3361a77016bfb9008",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.083723,
+        0.138255
+      ],
+      "cand_ci95": [
+        0.257665,
+        0.337445
+      ],
+      "recomputed_z": 7.8713,
+      "recomputed_mcnemar_p": 3.308526765394998e-14,
+      "recomputed_e_value": 623503683975.2806,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3-1.7b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.108,
+        "cand_accuracy": 0.296,
+        "delta_pts": 18.8,
+        "error_reduction_ratio": 0.210762,
+        "tv_vs_base": 0.047902,
+        "kl_vs_base": 0.427549,
+        "malleability_per_tv": 392.4668,
+        "pinsker_looseness_x": 9.652,
+        "base_tokens_per_s": 310.47,
+        "cand_tokens_per_s": 163.62,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 7.87132693041261,
+          "mcnemar_p": 3.3085267653949984e-14,
+          "e_value": 623503683975.2806,
+          "discordant_gain": 127,
+          "discordant_loss": 33,
+          "promote": true
+        },
+        "run_id": "qwen3-1.7b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 1.7,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
       "digest_blake3": "61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91",
       "tier": "sealed_paired",
@@ -1138,6 +1403,122 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
         "track": "open-v1"
+      }
+    },
+    {
+      "id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "d3b1d1f660faf404bf60340c866f6ac4d88ba73801951cd2f18ba9c50d73cf87",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.019792,
+        0.051345
+      ],
+      "cand_ci95": [
+        0.055869,
+        0.102596
+      ],
+      "recomputed_z": 3.2751,
+      "recomputed_mcnemar_p": 0.001641491340848196,
+      "recomputed_e_value": 78.46918241432356,
+      "malleability_grade": "C",
+      "on_pareto_frontier": false,
+      "source_file": "gemma-4-e4b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-E4B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.032,
+        "cand_accuracy": 0.076,
+        "delta_pts": 4.4,
+        "error_reduction_ratio": 0.045455,
+        "tv_vs_base": 0.086346,
+        "kl_vs_base": 0.089053,
+        "malleability_per_tv": 50.958,
+        "pinsker_looseness_x": 2.444,
+        "base_tokens_per_s": 147.43,
+        "cand_tokens_per_s": 84.44,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 3.275120878730528,
+          "mcnemar_p": 0.001641491340848196,
+          "e_value": 78.46918241432356,
+          "discordant_gain": 34,
+          "discordant_loss": 12,
+          "promote": true
+        },
+        "run_id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 4.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "qwen3-0.6b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "302806ad130ef8362eea92c689598dabdc3b21594f94704700bc47ffdd4c6052",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3-0.6b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-0.6B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.067067,
+        "kl_vs_base": 0.692125,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 8.771,
+        "base_tokens_per_s": 230.61,
+        "cand_tokens_per_s": 255.99,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "qwen3-0.6b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 0.6,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
       }
     },
     {
