@@ -491,7 +491,11 @@ pub fn render_region_matrix_svg(matrix: Option<&SuiteMatrixStatus>) -> String {
 
     let cols = [
         ("CN", "China · Alibaba Qwen", 28.0_f64),
-        ("US", "United States · Google / MS / HF / TML / OpenAI", 312.0_f64),
+        (
+            "US",
+            "United States · Google / MS / HF / TML / OpenAI",
+            312.0_f64,
+        ),
         ("EU", "Europe · Mistral AI / Swiss AI", 596.0_f64),
     ];
     let col_w = 256.0_f64;
