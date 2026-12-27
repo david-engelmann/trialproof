@@ -1,22 +1,44 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 9,
+  "record_count": 15,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 6,
+  "sealed_paired_count": 12,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
     "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
     "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
-    "qwen3-1.7b_tpl1-sft_v2-compound"
+    "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
+    "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1"
   ],
-  "crystallization_gaps": [],
+  "crystallization_gaps": [
+    {
+      "model_family": "huggingfacetb/smollm3-3b",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "smollm3-3b_tpl1_novel_dsl_standard-v1",
+      "base_err": 0.376906,
+      "instruct_err": 0.0,
+      "crystallization_gap": 0.376906
+    },
+    {
+      "model_family": "qwen/qwen3.5-4b",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
+      "base_err": 1.0,
+      "instruct_err": 1.0,
+      "crystallization_gap": 0.0
+    }
+  ],
   "launch_matrix": {
     "suite": "suite-v1",
     "total_models": 16,
-    "covered_models": 2,
-    "queued_models": 14,
+    "covered_models": 8,
+    "queued_models": 8,
     "regions": {
       "CN": 7,
       "EU": 2,
@@ -85,9 +107,15 @@
           "paired_counterpart": "Qwen/Qwen3.5-4B",
           "notes": "Base half of CN Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 100.0,
+        "best_malleability": 1221.3232,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -103,9 +131,15 @@
           "paired_counterpart": "Qwen/Qwen3.5-4B-Base",
           "notes": "Post-trained half of CN Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 92.2,
+        "best_malleability": 1118.9829,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -156,9 +190,15 @@
           "variant": "instruct",
           "notes": "Synthetic-textbook control testing whether heavy distillation reduces RL plasticity."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 48.8,
+        "best_malleability": 886.5636,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -174,9 +214,15 @@
           "paired_counterpart": "HuggingFaceTB/SmolLM3-3B",
           "notes": "Open-data base checkpoint for auditable Crystallization Gap."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 34.6,
+        "best_malleability": 453.1475,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -192,9 +238,15 @@
           "paired_counterpart": "HuggingFaceTB/SmolLM3-3B-Base",
           "notes": "Open-data instruct counterpart for auditable Crystallization Gap."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 0.0,
+        "best_malleability": 0.0,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -209,9 +261,15 @@
           "variant": "instruct",
           "notes": "Flagship European edge checkpoint built for tight VRAM and speed."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": -19.8,
+        "best_malleability": -207.4555,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -480,6 +538,179 @@
       }
     },
     {
+      "id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "967868200e0e326b05dc88bf0eeee0c82f850d59a0f103c0f7479c9cba6d8538",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_mcnemar_p": 6.109872726999418e-151,
+      "recomputed_e_value": 2.7945342630389293e+114,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3.5-4B-Base",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 1.0,
+        "delta_pts": 100.0,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.081878,
+        "kl_vs_base": 0.366369,
+        "malleability_per_tv": 1221.3232,
+        "pinsker_looseness_x": 5.227,
+        "base_tokens_per_s": 146.22,
+        "cand_tokens_per_s": 138.85,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 22.360679774997894,
+          "mcnemar_p": 6.109872726999418e-151,
+          "e_value": 2.7945342630389293e+114,
+          "discordant_gain": 500,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 4.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "529d500e47c1272b76ab5628b6c23dee8f9aa30bbc01401db03016efbd745da6",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.057581,
+        0.104854
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 76.8013,
+      "recomputed_mcnemar_p": 3.3589380537835216e-139,
+      "recomputed_e_value": 2.8760835956029e+105,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3.5-4b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3.5-4B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.078,
+        "cand_accuracy": 1.0,
+        "delta_pts": 92.2,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.082396,
+        "kl_vs_base": 0.398684,
+        "malleability_per_tv": 1118.9829,
+        "pinsker_looseness_x": 5.419,
+        "base_tokens_per_s": 144.65,
+        "cand_tokens_per_s": 129.57,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 76.80127536334179,
+          "mcnemar_p": 3.3589380537835216e-139,
+          "e_value": 2.8760835956029e+105,
+          "discordant_gain": 461,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 4.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "a1efb4a2f81cd7821b096ae8738582dc7c3ba3927c6f6f4c8bafd1aaeb039f50",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.022891,
+        0.056184
+      ],
+      "cand_ci95": [
+        0.480208,
+        0.567426
+      ],
+      "recomputed_z": 21.8085,
+      "recomputed_mcnemar_p": 7.074749280333368e-74,
+      "recomputed_e_value": 2.8273890122310994e+55,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "microsoft/Phi-4-mini-instruct",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.036,
+        "cand_accuracy": 0.524,
+        "delta_pts": 48.8,
+        "error_reduction_ratio": 0.506224,
+        "tv_vs_base": 0.055044,
+        "kl_vs_base": 0.24269,
+        "malleability_per_tv": 886.5636,
+        "pinsker_looseness_x": 6.329,
+        "base_tokens_per_s": 376.63,
+        "cand_tokens_per_s": 262.54,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 21.80847025813583,
+          "mcnemar_p": 7.074749280333368e-74,
+          "e_value": 2.827389012231099e+55,
+          "discordant_gain": 244,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 3.8,
+        "license": "MIT",
+        "region": "US",
+        "lab": "Microsoft",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
       "digest_blake3": "e7067c4868bc84a14f1a27c133b75b3b86cc621806005bd207dd32d1a17da257",
       "tier": "sealed_paired",
@@ -611,7 +842,7 @@
       "recomputed_mcnemar_p": 1.1006568214638153e-134,
       "recomputed_e_value": 1.00477237076676e+102,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3-1.7b_tpl1-sft_v2-compound.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -709,6 +940,64 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "hybrid",
         "track": "open-v1"
+      }
+    },
+    {
+      "id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "0bb001ad734623f7634e666e5adf5ef4c67490e3e48a4446ab5b56e979ab2708",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.061019,
+        0.109355
+      ],
+      "cand_ci95": [
+        0.385342,
+        0.471756
+      ],
+      "recomputed_z": 16.248,
+      "recomputed_mcnemar_p": 1.6704779438076297e-52,
+      "recomputed_e_value": 1.2288875609476452e+39,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "smollm3-3b-base_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "HuggingFaceTB/SmolLM3-3B-Base",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.082,
+        "cand_accuracy": 0.428,
+        "delta_pts": 34.6,
+        "error_reduction_ratio": 0.376906,
+        "tv_vs_base": 0.076355,
+        "kl_vs_base": 0.109789,
+        "malleability_per_tv": 453.1475,
+        "pinsker_looseness_x": 3.069,
+        "base_tokens_per_s": 446.98,
+        "cand_tokens_per_s": 105.8,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 16.247982702354957,
+          "mcnemar_p": 1.6704779438076297e-52,
+          "e_value": 1.2288875609476452e+39,
+          "discordant_gain": 173,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 3.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Hugging Face",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
       }
     },
     {
@@ -849,6 +1138,122 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
         "track": "open-v1"
+      }
+    },
+    {
+      "id": "smollm3-3b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "4688235183073c10a476db293a82e3de014afe42249990e78b8fd9cc88683e32",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "smollm3-3b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "HuggingFaceTB/SmolLM3-3B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.073941,
+        "kl_vs_base": 0.293233,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 5.179,
+        "base_tokens_per_s": 364.43,
+        "cand_tokens_per_s": 185.93,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "smollm3-3b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 3.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Hugging Face",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "ministral-3-3b-instruct-2512_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "fd4ca151963bfb2022b44fe5a9fae260023531801df288c5ad7a1286deb3b0ed",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.202759,
+        0.277236
+      ],
+      "cand_ci95": [
+        0.026041,
+        0.060974
+      ],
+      "recomputed_z": -11.0993,
+      "recomputed_mcnemar_p": 3.155443620884048e-30,
+      "recomputed_e_value": 0.0010436081569107259,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "ministral-3-3b-instruct-2512_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "mistralai/Ministral-3-3B-Instruct-2512",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.238,
+        "cand_accuracy": 0.04,
+        "delta_pts": -19.8,
+        "error_reduction_ratio": -0.259843,
+        "tv_vs_base": 0.095442,
+        "kl_vs_base": 0.12818,
+        "malleability_per_tv": -207.4555,
+        "pinsker_looseness_x": 2.652,
+        "base_tokens_per_s": 79.49,
+        "cand_tokens_per_s": 82.11,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": -11.099302397705529,
+          "mcnemar_p": 3.155443620884048e-30,
+          "e_value": 0.001043608156910726,
+          "discordant_gain": 0,
+          "discordant_loss": 99,
+          "promote": false
+        },
+        "run_id": "ministral-3-3b-instruct-2512_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 3.0,
+        "license": "Apache-2.0",
+        "region": "EU",
+        "lab": "Mistral AI",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
       }
     },
     {

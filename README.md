@@ -23,19 +23,25 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 9 runs)
+## Live Verified Highlights (`runs/suite-v1`, 15 runs, 2 Crystallization Gaps)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
+| **`Qwen/Qwen3.5-4B-Base`** | `CN` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | **`1221.3*`** (`500/0`, `z=22.36`) | **`A+`** |
+| **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`) | `A+` |
+| **`microsoft/Phi-4-mini-instruct`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | **`886.6*`** (`244/0`, `z=21.81`) | **`A+`** |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`R2 SDPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0527` | `788.7` (KL gate rejected) | `A+` |
-| **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`SFT`, `500`) | `10.80% → 100.00%` | **`+89.20`** | **`100.0%`** | `0.1329` | **`671.0*`** (`446/0`, `z=64.20`, RLVR KL veto) | **`A+`** |
+| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1329` | `671.0` (`446/0`, `z=64.20`, RLVR KL veto) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT+SDPO`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1360` | `655.8` (TV early stop, RLVR KL veto) | `A+` |
+| **`HuggingFaceTB/SmolLM3-3B-Base`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `8.20% → 42.80%` | `+34.60` | `37.7%` | `0.0764` | `453.1` (`173/0`, `z=16.25`) | `A+` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`test`, `1,750`) | `43.03% → 53.49%` | `+10.46` | `18.4%` | `0.0450` | `232.6*` | `C` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`3-round dev`, `2,000`) | `43.20% → 57.95%` | `+14.75` | `26.0%` | `0.0743` | `198.5` | `A+` |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`text2sql_heldout`** (`SDPO R3 test`, `1,750`) | `59.89% → 64.63%` | `+4.74` | `11.8%` | **`0.0418`** | **`113.6*`** (`158/75`, `z=5.48`) | **`A`** |
-| **`Qwen/Qwen3-1.7B`** | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
+| `Qwen/Qwen3-1.7B` | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
+| `HuggingFaceTB/SmolLM3-3B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0739` | `0.0` (`+37.7%` gap vs Base) | `D` |
+| `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
 
 *\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`).*
 
