@@ -29,13 +29,14 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 31 runs, 3 Pareto Frontier, 7 Crystallization Gaps)
+## Live Verified Highlights (`runs/suite-v1`, 32 runs, 3 Pareto Frontier, 7 Crystallization Gaps — `23/23` Complete)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
 | **`Qwen/Qwen3-8B`** | `CN` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `23.00% → 100.00%` | **`+77.00`** | **`100.0%`** | **`0.0370`** | **`2079.8*`** (`385/0`, `z=40.87`, KL veto) | **`A+`** |
 | **`google/gemma-4-12B-it`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `48.40% → 100.00%` | **`+51.60`** | **`100.0%`** | **`0.0356`** | **`1448.9*`** (`258/0`, `z=23.06`, KL veto) | **`A+`** |
-| **`Qwen/Qwen3.5-4B-Base`** | `CN` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | **`1221.3*`** (`500/0`, `z=22.36`) | **`A+`** |
+| **`mistralai/Ministral-3-8B-Instruct-2512`** | `EU` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0714` | **`1399.8*`** (`500/0`, `z=22.36`, `promote`) | **`A+`** |
+| **`Qwen/Qwen3.5-4B-Base`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | `1221.3` (`500/0`, `z=22.36`) | **`A+`** |
 | **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`) | `A+` |
 | **`swiss-ai/Apertus-8B-Instruct-2509`** | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `52.60% → 88.00%` | `+35.40` | `74.7%` | **`0.0390`** | **`907.6`** (`177/0`, `z=16.54`, `promote`) | **`A+`** |
 | **`microsoft/Phi-4-mini-instruct`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | `886.6` (`244/0`, `z=21.81`) | `A+` |

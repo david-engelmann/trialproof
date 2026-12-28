@@ -100,8 +100,8 @@
 <circle cx="617.0" cy="116.0" r="3.5" fill="#2dd4bf"/>
 <text x="626.0" y="119.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-3B-Instruct-2512</text>
 <text x="836.0" y="119.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T1 · 3.0B</text>
-<rect x="606.0" y="133.0" width="236.0" height="24" rx="5" fill="#101622" stroke="#2b374b" stroke-width="1" stroke-dasharray="3 3"/>
-<circle cx="617.0" cy="145.0" r="3.5" fill="#4b5563"/>
+<rect x="606.0" y="133.0" width="236.0" height="24" rx="5" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1" />
+<circle cx="617.0" cy="145.0" r="3.5" fill="#2dd4bf"/>
 <text x="626.0" y="148.5" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Ministral-3-8B-Instruct-2512</text>
 <text x="836.0" y="148.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">T2 · 8.0B</text>
 <rect x="606.0" y="162.0" width="236.0" height="24" rx="5" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1" />

@@ -1,14 +1,14 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 31,
+  "record_count": 32,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 28,
+  "sealed_paired_count": 29,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
     "qwen3-8b_tpl1_novel_dsl_standard-v1",
-    "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1"
+    "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1"
   ],
   "crystallization_gaps": [
     {
@@ -85,8 +85,8 @@
   "launch_matrix": {
     "suite": "suite-v1",
     "total_models": 23,
-    "covered_models": 22,
-    "queued_models": 1,
+    "covered_models": 23,
+    "queued_models": 0,
     "regions": {
       "CN": 7,
       "EU": 4,
@@ -478,9 +478,15 @@
           "quant_format": "bf16",
           "notes": "Flagship European workstation checkpoint."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 100.0,
+        "best_malleability": 1399.7683,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -935,6 +941,63 @@
       }
     },
     {
+      "id": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "d9b2a2c385e5ce091fe3de8f8c8e204cc9ea72d72706e054723d9cc997d9bcc9",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_mcnemar_p": 6.109872726999418e-151,
+      "recomputed_e_value": 2.7945342630389293e+114,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 1.0,
+        "delta_pts": 100.0,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.07144,
+        "kl_vs_base": 0.29837,
+        "malleability_per_tv": 1399.7683,
+        "pinsker_looseness_x": 5.407,
+        "base_tokens_per_s": 230.67,
+        "cand_tokens_per_s": 130.0,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 22.360679774997894,
+          "mcnemar_p": 6.109872726999418e-151,
+          "e_value": 2.7945342630389293e+114,
+          "discordant_gain": 500,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "EU",
+        "lab": "Mistral AI",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "967868200e0e326b05dc88bf0eeee0c82f850d59a0f103c0f7479c9cba6d8538",
       "tier": "sealed_paired",
@@ -949,7 +1012,7 @@
       "recomputed_mcnemar_p": 6.109872726999418e-151,
       "recomputed_e_value": 2.7945342630389293e+114,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
