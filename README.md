@@ -23,13 +23,14 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 20 runs, 7 Pareto Frontier, 3 Crystallization Gaps)
+## Live Verified Highlights (`runs/suite-v1`, 23 runs, 6 Pareto Frontier, 4 Crystallization Gaps)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
 | **`Qwen/Qwen3.5-4B-Base`** | `CN` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | **`1221.3*`** (`500/0`, `z=22.36`) | **`A+`** |
 | **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`) | `A+` |
 | **`microsoft/Phi-4-mini-instruct`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | **`886.6*`** (`244/0`, `z=21.81`) | **`A+`** |
+| **`google/gemma-4-12B`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `4.80% → 100.00%` | **`+95.20`** | **`100.0%`** | `0.1087` | `875.7` (`476/0`, `z=99.48`, KL veto) | **`A+`** |
 | **`Qwen/Qwen3-1.7B`** | `CN` | **`tpl1_novel_dsl`** (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | **`868.5*`** (`208/0`, `z=18.85`) | **`A+`** |
 | **`google/gemma-4-E4B-it`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | **`52.40% → 100.00%`** | `+47.60` | **`100.0%`** | `0.0548` | **`867.9*`** (`238/0`, `z=21.29`, `-95.5%` gap) | **`A+`** |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`R2 SDPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0527` | `788.7` (KL gate rejected) | `A+` |
@@ -43,7 +44,9 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
 | `google/gemma-4-E4B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.20% → 7.60%` | `+4.40` | `4.5%` | `0.0863` | `51.0` (`34/12`, `z=3.28`) | `C` |
-| `thinkingmachines/Inkling-2-Mini-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0206` | `0.0*` (`10.88 tok/s`, Tier 3) | `D` |
+| `openai/gpt-oss-20b` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0433` | `0.0` (`61.63 tok/s`, Tier 3) | `D` |
+| `thinkingmachines/Inkling-2-Mini-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0206` | `0.0` (`10.88 tok/s`, Tier 3) | `D` |
+| `thinkingmachines/Inkling-2-Mini` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0324` | `0.0` (`18.77 tok/s`, Tier 3) | `D` |
 | `Qwen/Qwen3-0.6B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0671` | `0.0` | `D` |
 | `HuggingFaceTB/SmolLM3-3B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0739` | `0.0` (`+37.7%` gap vs Base) | `D` |
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |

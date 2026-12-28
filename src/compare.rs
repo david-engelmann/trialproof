@@ -58,12 +58,15 @@ pub fn compare_twins(a: &EnrichedRecord, b: &EnrichedRecord) -> TwinComparison {
 
 /// Compute the Pareto frontier maximizing `delta_pts` and minimizing `tv_vs_base`.
 ///
-/// Only records with measured finite `tv_vs_base` participate. Returns record IDs
-/// ordered by ascending `tv_vs_base`.
+/// Only strictly positive-gain records with measured finite `tv_vs_base` participate.
+/// Returns record IDs ordered by ascending `tv_vs_base`.
 pub fn compute_pareto_frontier(records: &[EnrichedRecord]) -> Vec<String> {
     let mut candidates: Vec<&EnrichedRecord> = records
         .iter()
-        .filter(|r| matches!(r.record.tv_vs_base, Some(tv) if tv.is_finite() && tv >= 0.0))
+        .filter(|r| {
+            r.record.delta_pts > 0.0
+                && matches!(r.record.tv_vs_base, Some(tv) if tv.is_finite() && tv >= 0.0)
+        })
         .collect();
 
     candidates.sort_by(|a, b| {
@@ -288,5 +291,25 @@ mod tests {
         assert!((inkling.base_err - 0.6).abs() < 1e-6);
         assert!((inkling.instruct_err - 0.875).abs() < 1e-6);
         assert!((inkling.crystallization_gap - (-0.275)).abs() < 1e-6);
+    }
+
+    #[test]
+    fn pareto_frontier_excludes_non_positive_gain_low_tv_runs() {
+        let mut flat = make_record(
+            "thinkingmachines/Inkling-2-Mini-Base",
+            Some("base"),
+            0.0,
+            0.0,
+        );
+        flat.record.tv_vs_base = Some(0.0206);
+        let mut neg = make_record("mistralai/Ministral-3-3B-Instruct-2512", None, 0.24, 0.04);
+        neg.record.tv_vs_base = Some(0.01);
+        let mut pos_low = make_record("microsoft/Phi-4-mini-instruct", None, 0.04, 0.52);
+        pos_low.record.tv_vs_base = Some(0.055);
+        let mut pos_high = make_record("Qwen/Qwen3.5-4B-Base", Some("base"), 0.0, 1.0);
+        pos_high.record.tv_vs_base = Some(0.082);
+
+        let frontier = compute_pareto_frontier(&[flat, neg, pos_low.clone(), pos_high.clone()]);
+        assert_eq!(frontier, vec![pos_low.id, pos_high.id]);
     }
 }

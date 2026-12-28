@@ -34,10 +34,10 @@
 <text x="506" y="174.0" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">US</text>
 <text x="530" y="174.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.2">SmolLM3-3B (Base vs Inst)</text>
 <text x="824" y="174.0" fill="#f87171" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2" font-weight="700">Gap +37.7%</text>
-<rect x="496" y="188.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
+<rect x="496" y="188.0" width="338" height="25" rx="5" fill="#101622" stroke="#1f4b44" stroke-width="1"/>
 <text x="506" y="204.0" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">US</text>
 <text x="530" y="204.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.2">Inkling-2-Mini (Base vs Inst)</text>
-<text x="824" y="204.0" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 3 · A100</text>
+<text x="824" y="204.0" fill="#f59e0b" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2" font-weight="700">Gap 0.0%</text>
 <rect x="496" y="218.0" width="338" height="25" rx="5" fill="#101622" stroke="#263347" stroke-width="1"/>
 <text x="506" y="234.0" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="700">US</text>
 <text x="530" y="234.0" fill="#e5e7eb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.2">Gemma 4 12B (Base vs it)</text>

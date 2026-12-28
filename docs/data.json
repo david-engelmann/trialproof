@@ -1,12 +1,11 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 20,
+  "record_count": 23,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 17,
+  "sealed_paired_count": 20,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
-    "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
     "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
     "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
     "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
@@ -44,13 +43,23 @@
       "base_err": 1.0,
       "instruct_err": 1.0,
       "crystallization_gap": 0.0
+    },
+    {
+      "model_family": "thinkingmachines/inkling-2-mini",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "inkling-2-mini_tpl1_novel_dsl_standard-v1",
+      "base_err": 0.0,
+      "instruct_err": 0.0,
+      "crystallization_gap": 0.0
     }
   ],
   "launch_matrix": {
     "suite": "suite-v1",
     "total_models": 23,
-    "covered_models": 11,
-    "queued_models": 12,
+    "covered_models": 14,
+    "queued_models": 9,
     "regions": {
       "CN": 7,
       "EU": 4,
@@ -414,9 +423,15 @@
           "paired_counterpart": "google/gemma-4-12B-it",
           "notes": "Tier 2 US Gemma 4 Base half of Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 95.2,
+        "best_malleability": 875.7358,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -510,9 +525,15 @@
           "paired_counterpart": "thinkingmachines/Inkling-2-Mini-Base",
           "notes": "Tier 3 US looped-MoE Instruct half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 0.0,
+        "best_malleability": 0.0,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -527,9 +548,15 @@
           "variant": "instruct",
           "notes": "Tier 3 US OpenAI open-weight checkpoint (mxfp4 quantized)."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 0.0,
+        "best_malleability": 0.0,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       }
     ],
     "reference_ceilings": [
@@ -862,6 +889,64 @@
         "region": "US",
         "lab": "Microsoft",
         "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "gemma-4-12b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "2d2fad643b4e750c82311212520a4b020dd2fa724f8035e83afbac82c3e12cd1",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.032465,
+        0.070427
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 99.4828,
+      "recomputed_mcnemar_p": 1.0250665447337704e-143,
+      "recomputed_e_value": 8.232567982123091e+108,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "gemma-4-12b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-12B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.048,
+        "cand_accuracy": 1.0,
+        "delta_pts": 95.2,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.108709,
+        "kl_vs_base": 0.463958,
+        "malleability_per_tv": 875.7358,
+        "pinsker_looseness_x": 4.431,
+        "base_tokens_per_s": 119.39,
+        "cand_tokens_per_s": 72.66,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 99.4828293392049,
+          "mcnemar_p": 1.0250665447337704e-143,
+          "e_value": 8.232567982123092e+108,
+          "discordant_gain": 476,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "gemma-4-12b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 12.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
         "track": "standard-v1"
       }
@@ -1471,6 +1556,64 @@
       }
     },
     {
+      "id": "gpt-oss-20b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "0bd5523968d6198b327aae00e433239c2a4eb966a2bfa6c73b07ed3b390c57df",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "gpt-oss-20b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "openai/gpt-oss-20b",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.043334,
+        "kl_vs_base": 0.023619,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 2.508,
+        "base_tokens_per_s": 72.41,
+        "cand_tokens_per_s": 61.63,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "gpt-oss-20b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 20.9,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "OpenAI",
+        "tier_class": "tier3_flagship_20_26b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "93d1a8d30652ef8fe30411990bf5fc62dc5841d3dc66464bb583f409883ae28b",
       "tier": "sealed_paired",
@@ -1486,7 +1629,7 @@
       "recomputed_mcnemar_p": 1.0,
       "recomputed_e_value": 1.0,
       "malleability_grade": "D",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1519,6 +1662,64 @@
         "run_id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
         "model_variant": "base",
+        "params_b": 26.4,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Thinking Machines Lab",
+        "tier_class": "tier3_flagship_20_26b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "inkling-2-mini_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "366aeb6c1ea296b158cc255343f73bf2096a72ebea03000a7f3af47ad935c334",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "inkling-2-mini_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "thinkingmachines/Inkling-2-Mini",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.032383,
+        "kl_vs_base": 0.01655,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 2.809,
+        "base_tokens_per_s": 22.5,
+        "cand_tokens_per_s": 18.77,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "inkling-2-mini_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
         "params_b": 26.4,
         "license": "Apache-2.0",
         "region": "US",
