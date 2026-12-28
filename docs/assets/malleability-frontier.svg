@@ -37,70 +37,80 @@
 <polyline fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" points="226.3,203.0 232.4,147.5 379.6,97.3"/>
 <text x="459.0" y="412.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV, 512 anchors)</text>
 <text x="22" y="213.0" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 213.0)" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Paired Gain (percentage points)</text>
-<g><title>[CN] Qwen3-1.7B (test, +5.41 pts): TV=0.0483, gain=+5.41 pts, grade=A, n=2330</title><circle cx="280.7" cy="303.8" r="8.8" fill="#f59e0b" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="296.5" y="307.8" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +5.41 pts)</text>
-<g><title>[CN] Qwen3-8B (test, +77.00 pts): TV=0.0370, gain=+77.00 pts, grade=A+, n=500</title><circle cx="232.4" cy="147.5" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
-<text x="245.4" y="151.5" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-8B (test, +77.00 pts)</text>
-<g><title>[US] gemma-4-12B-it (test, +51.60 pts): TV=0.0356, gain=+51.60 pts, grade=A+, n=500</title><circle cx="226.3" cy="203.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
-<text x="239.3" y="207.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] gemma-4-12B-it (test, +51.60 pts)</text>
+<line x1="312.5" y1="205.3" x2="318.9" y2="194.8" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="400.5" y1="291.6" x2="417.5" y2="322.6" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="385.3" y1="295.5" x2="368.2" y2="263.5" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="252.6" y1="314.4" x2="252.6" y2="330.5" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="264.3" y1="297.5" x2="251.7" y2="274.3" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="212.5" y1="323.1" x2="212.5" y2="348.4" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="263.0" y1="322.2" x2="280.0" y2="353.1" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="319.8" y1="308.9" x2="385.1" y2="176.2" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="364.5" y1="322.2" x2="381.5" y2="353.1" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
+<line x1="397.5" y1="313.3" x2="498.0" y2="281.5" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
 <g><title>[EU] Ministral-3-8B-Instruct-2512 (test, +100.00 pts): TV=0.0714, gain=+100.00 pts, grade=A+, n=500</title><circle cx="379.6" cy="97.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
-<text x="392.6" y="101.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[EU] Ministral-3-8B-Instruct-2512 (test, +100.00 pts)</text>
+<g><title>[CN] Qwen3-8B (test, +77.00 pts): TV=0.0370, gain=+77.00 pts, grade=A+, n=500</title><circle cx="232.4" cy="147.5" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
+<g><title>[US] gemma-4-12B-it (test, +51.60 pts): TV=0.0356, gain=+51.60 pts, grade=A+, n=500</title><circle cx="226.3" cy="203.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/></g>
 <g><title>[CN] Qwen3.5-4B-Base (test, +100.00 pts): TV=0.0819, gain=+100.00 pts, grade=A+, n=500</title><circle cx="424.3" cy="97.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="437.3" y="117.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3.5-4B-Base (test, +100.00 pts)</text>
-<g><title>[CN] Qwen3.5-4B (test, +92.20 pts): TV=0.0824, gain=+92.20 pts, grade=A+, n=500</title><circle cx="426.5" cy="114.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="439.5" y="133.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3.5-4B (test, +92.20 pts)</text>
-<g><title>[EU] Apertus-8B-Instruct-2509 (test, +35.40 pts): TV=0.0390, gain=+35.40 pts, grade=A+, n=500</title><circle cx="240.9" cy="238.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="253.9" y="242.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[EU] Apertus-8B-Instruct-2509 (test, +35.40 pts)</text>
-<g><title>[US] Phi-4-mini-instruct (test, +48.80 pts): TV=0.0550, gain=+48.80 pts, grade=A+, n=500</title><circle cx="309.5" cy="209.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="322.5" y="223.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] Phi-4-mini-instruct (test, +48.80 pts)</text>
 <g><title>[US] gemma-4-12B (test, +95.20 pts): TV=0.1087, gain=+95.20 pts, grade=A+, n=500</title><circle cx="539.0" cy="107.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="552.0" y="149.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] gemma-4-12B (test, +95.20 pts)</text>
-<g><title>[CN] Qwen3-1.7B (test, +41.60 pts): TV=0.0479, gain=+41.60 pts, grade=A+, n=500</title><circle cx="278.9" cy="224.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="291.9" y="258.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +41.60 pts)</text>
-<g><title>[US] gemma-4-E4B-it (test, +47.60 pts): TV=0.0548, gain=+47.60 pts, grade=A+, n=500</title><circle cx="308.6" cy="211.7" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="321.6" y="239.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] gemma-4-E4B-it (test, +47.60 pts)</text>
-<g><title>[CN] Qwen3-1.7B (test, +41.60 pts): TV=0.0527, gain=+41.60 pts, grade=A+, n=500</title><circle cx="299.6" cy="224.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="312.6" y="274.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +41.60 pts)</text>
+<g><title>[CN] Qwen3.5-4B (test, +92.20 pts): TV=0.0824, gain=+92.20 pts, grade=A+, n=500</title><circle cx="426.5" cy="114.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
 <g><title>[CN] Qwen3-1.7B (test, +89.20 pts): TV=0.1329, gain=+89.20 pts, grade=A+, n=500</title><circle cx="642.7" cy="120.9" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="629.7" y="124.9" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +89.20 pts)</text>
 <g><title>[CN] Qwen3-1.7B (test, +89.20 pts): TV=0.1360, gain=+89.20 pts, grade=A+, n=500</title><circle cx="655.8" cy="120.9" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="642.8" y="140.9" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +89.20 pts)</text>
+<g><title>[US] Phi-4-mini-instruct (test, +48.80 pts): TV=0.0550, gain=+48.80 pts, grade=A+, n=500</title><circle cx="309.5" cy="209.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] gemma-4-E4B-it (test, +47.60 pts): TV=0.0548, gain=+47.60 pts, grade=A+, n=500</title><circle cx="308.6" cy="211.7" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-1.7B (test, +41.60 pts): TV=0.0479, gain=+41.60 pts, grade=A+, n=500</title><circle cx="278.9" cy="224.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-1.7B (test, +41.60 pts): TV=0.0527, gain=+41.60 pts, grade=A+, n=500</title><circle cx="299.6" cy="224.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[EU] Apertus-8B-Instruct-2509 (test, +35.40 pts): TV=0.0390, gain=+35.40 pts, grade=A+, n=500</title><circle cx="240.9" cy="238.3" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
 <g><title>[US] SmolLM3-3B-Base (test, +34.60 pts): TV=0.0764, gain=+34.60 pts, grade=A+, n=500</title><circle cx="400.6" cy="240.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="413.6" y="290.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] SmolLM3-3B-Base (test, +34.60 pts)</text>
-<g><title>[CN] Qwen3-1.7B (test, +18.80 pts): TV=0.0479, gain=+18.80 pts, grade=A+, n=500</title><circle cx="278.9" cy="274.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="291.9" y="306.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +18.80 pts)</text>
 <g><title>[CN] Qwen3.5-9B (test, +24.80 pts): TV=0.0838, gain=+24.80 pts, grade=A+, n=500</title><circle cx="432.6" cy="261.5" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="445.6" y="322.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3.5-9B (test, +24.80 pts)</text>
-<g><title>[CN] Qwen3-0.6B (test, +10.46 pts): TV=0.0450, gain=+10.46 pts, grade=C, n=1750</title><circle cx="266.3" cy="292.8" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="280.9" y="338.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (test, +10.46 pts)</text>
-<g><title>[CN] Qwen3.5-9B-Base (test, +14.00 pts): TV=0.0755, gain=+14.00 pts, grade=A+, n=500</title><circle cx="396.9" cy="285.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="409.9" y="354.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3.5-9B-Base (test, +14.00 pts)</text>
-<g><title>[CN] Qwen3-1.7B (test, +4.74 pts): TV=0.0418, gain=+4.74 pts, grade=A, n=1750</title><circle cx="252.6" cy="305.3" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="267.2" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (test, +4.74 pts)</text>
-<g><title>[US] granite-4.2-8b (test, +6.20 pts): TV=0.0736, gain=+6.20 pts, grade=B, n=500</title><circle cx="388.8" cy="302.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="401.8" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] granite-4.2-8b (test, +6.20 pts)</text>
-<g><title>[US] gemma-4-E4B (test, +4.40 pts): TV=0.0863, gain=+4.40 pts, grade=C, n=500</title><circle cx="443.4" cy="306.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="456.4" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] gemma-4-E4B (test, +4.40 pts)</text>
-<g><title>[EU] Apertus-8B-2509 (test, +0.00 pts): TV=0.0567, gain=+0.00 pts, grade=D, n=500</title><circle cx="316.5" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="329.5" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[EU] Apertus-8B-2509 (test, +0.00 pts)</text>
-<g><title>[US] gpt-oss-20b (test, +0.00 pts): TV=0.0433, gain=+0.00 pts, grade=D, n=500</title><circle cx="259.4" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="272.4" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] gpt-oss-20b (test, +0.00 pts)</text>
-<g><title>[US] Inkling-2-Mini-Base (test, +0.00 pts): TV=0.0206, gain=+0.00 pts, grade=D, n=500</title><circle cx="162.3" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="175.3" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] Inkling-2-Mini-Base (test, +0.00 pts)</text>
-<g><title>[US] Inkling-2-Mini (test, +0.00 pts): TV=0.0324, gain=+0.00 pts, grade=D, n=500</title><circle cx="212.5" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="225.5" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] Inkling-2-Mini (test, +0.00 pts)</text>
-<g><title>[CN] Qwen3-0.6B (test, +0.00 pts): TV=0.0671, gain=+0.00 pts, grade=D, n=500</title><circle cx="360.9" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="373.9" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (test, +0.00 pts)</text>
-<g><title>[US] SmolLM3-3B (test, +0.00 pts): TV=0.0739, gain=+0.00 pts, grade=D, n=500</title><circle cx="390.3" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="403.3" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] SmolLM3-3B (test, +0.00 pts)</text>
-<g><title>[US] Olmo-3-1025-7B (test, -12.60 pts): TV=0.0634, gain=-12.60 pts, grade=D, n=500</title><circle cx="345.0" cy="343.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="358.0" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[US] Olmo-3-1025-7B (test, -12.60 pts)</text>
 <g><title>[EU] Ministral-3-3B-Instruct-2512 (test, -19.80 pts): TV=0.0954, gain=-19.80 pts, grade=D, n=500</title><circle cx="482.3" cy="358.8" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="495.3" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[EU] Ministral-3-3B-Instruct-2512 (test, -19.80 pts)</text>
+<g><title>[CN] Qwen3-1.7B (test, +18.80 pts): TV=0.0479, gain=+18.80 pts, grade=A+, n=500</title><circle cx="278.9" cy="274.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
 <g><title>[CN] Qwen3-0.6B (dev, +14.75 pts): TV=0.0743, gain=+14.75 pts, grade=A+, n=2000</title><circle cx="391.9" cy="283.4" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="407.0" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-0.6B (dev, +14.75 pts)</text>
+<g><title>[CN] Qwen3.5-9B-Base (test, +14.00 pts): TV=0.0755, gain=+14.00 pts, grade=A+, n=500</title><circle cx="396.9" cy="285.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] Olmo-3-1025-7B (test, -12.60 pts): TV=0.0634, gain=-12.60 pts, grade=D, n=500</title><circle cx="345.0" cy="343.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-0.6B (test, +10.46 pts): TV=0.0450, gain=+10.46 pts, grade=C, n=1750</title><circle cx="266.3" cy="292.8" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] granite-4.2-8b (test, +6.20 pts): TV=0.0736, gain=+6.20 pts, grade=B, n=500</title><circle cx="388.8" cy="302.1" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-1.7B (test, +5.41 pts): TV=0.0483, gain=+5.41 pts, grade=A, n=2330</title><circle cx="280.7" cy="303.8" r="8.8" fill="#f59e0b" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-1.7B (test, +4.74 pts): TV=0.0418, gain=+4.74 pts, grade=A, n=1750</title><circle cx="252.6" cy="305.3" r="7.6" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
 <g><title>[CN] Qwen3-1.7B (dev, +4.40 pts): TV=0.0456, gain=+4.40 pts, grade=B, n=2000</title><circle cx="269.0" cy="306.0" r="8.1" fill="#60a5fa" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
-<text x="284.1" y="362.0" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">[CN] Qwen3-1.7B (dev, +4.40 pts)</text>
+<g><title>[US] gemma-4-E4B (test, +4.40 pts): TV=0.0863, gain=+4.40 pts, grade=C, n=500</title><circle cx="443.4" cy="306.0" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] Inkling-2-Mini-Base (test, +0.00 pts): TV=0.0206, gain=+0.00 pts, grade=D, n=500</title><circle cx="162.3" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] Inkling-2-Mini (test, +0.00 pts): TV=0.0324, gain=+0.00 pts, grade=D, n=500</title><circle cx="212.5" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] gpt-oss-20b (test, +0.00 pts): TV=0.0433, gain=+0.00 pts, grade=D, n=500</title><circle cx="259.4" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[EU] Apertus-8B-2509 (test, +0.00 pts): TV=0.0567, gain=+0.00 pts, grade=D, n=500</title><circle cx="316.5" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[CN] Qwen3-0.6B (test, +0.00 pts): TV=0.0671, gain=+0.00 pts, grade=D, n=500</title><circle cx="360.9" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<g><title>[US] SmolLM3-3B (test, +0.00 pts): TV=0.0739, gain=+0.00 pts, grade=D, n=500</title><circle cx="390.3" cy="315.6" r="6.0" fill="#2dd4bf" fill-opacity="0.88" stroke="#0d1117" stroke-width="1.5"/></g>
+<text class="pt-label" x="366.6" y="100.1" fill="#fef3c7" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Ministral-3-8B-Inst +100.0</text>
+<text class="pt-label" x="245.4" y="150.3" fill="#fef3c7" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-8B +77.0</text>
+<text class="pt-label" x="213.3" y="205.8" fill="#fef3c7" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">gemma-4-12B-it +51.6</text>
+<text class="pt-label" x="424.3" y="83.3" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3.5-4B-Base +100.0</text>
+<text class="pt-label" x="539.0" y="93.8" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">gemma-4-12B +95.2</text>
+<text class="pt-label" x="439.5" y="117.1" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3.5-4B +92.2</text>
+<text class="pt-label" x="642.7" y="106.9" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +89.2</text>
+<text class="pt-label" x="668.8" y="123.7" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +89.2</text>
+<text class="pt-label" x="322.5" y="211.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Phi-4-mini-inst +48.8</text>
+<text class="pt-label" x="318.9" y="192.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">gemma-4-E4B-it +47.6</text>
+<text class="pt-label" x="266.9" y="222.6" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +41.6</text>
+<text class="pt-label" x="299.6" y="245.3" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +41.6</text>
+<text class="pt-label" x="227.9" y="241.1" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Apertus-8B-Inst +35.4</text>
+<text class="pt-label" x="413.6" y="242.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">SmolLM3-3B-Base +34.6</text>
+<text class="pt-label" x="445.6" y="264.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3.5-9B +24.8</text>
+<text class="pt-label" x="495.3" y="361.6" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Ministral-3-3B-Inst -19.8</text>
+<text class="pt-label" x="291.9" y="277.4" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +18.8</text>
+<text class="pt-label" x="407.0" y="286.2" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-0.6B +14.8</text>
+<text class="pt-label" x="417.5" y="331.1" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3.5-9B-Base +14.0</text>
+<text class="pt-label" x="358.0" y="345.9" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Olmo-3-7B -12.6</text>
+<text class="pt-label" x="252.8" y="290.0" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-0.6B +10.5</text>
+<text class="pt-label" x="368.2" y="261.6" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">granite-4.2-8b +6.2</text>
+<text class="pt-label" x="295.3" y="300.6" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +5.4</text>
+<text class="pt-label" x="252.6" y="339.0" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +4.7</text>
+<text class="pt-label" x="251.7" y="272.5" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-1.7B +4.4</text>
+<text class="pt-label" x="456.4" y="308.8" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">gemma-4-E4B +4.4</text>
+<text class="pt-label" x="187.0" y="340.0" fill="#e5e7eb" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Inkling-2-Mini-B +0.0</text>
+<text class="pt-label" x="212.5" y="356.9" fill="#e5e7eb" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Inkling-2-Mini +0.0</text>
+<text class="pt-label" x="280.0" y="361.7" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">gpt-oss-20b +0.0</text>
+<text class="pt-label" x="385.1" y="174.3" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Apertus-8B-2509 +0.0</text>
+<text class="pt-label" x="381.5" y="361.7" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">Qwen3-0.6B +0.0</text>
+<text class="pt-label" x="498.0" y="279.6" fill="#e5e7eb" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="8.8" font-weight="600">SmolLM3-3B +0.0</text>
 <circle cx="536.0" cy="23.0" r="4.5" fill="#f59e0b"/><text x="545.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Verified Receipt</text>
 <circle cx="644.0" cy="23.0" r="4.5" fill="#2dd4bf"/><text x="653.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Sealed Paired</text>
 <circle cx="752.0" cy="23.0" r="4.5" fill="#60a5fa"/><text x="761.0" y="26.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10">Dev Screening</text>

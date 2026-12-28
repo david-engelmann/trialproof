@@ -7,7 +7,8 @@ use trialproof::compare::{compare_twins, compute_crystallization_gaps, compute_p
 use trialproof::dsl::{TplValue, eval_tpl1_program, generate_tpl1_dataset};
 use trialproof::render::build_site;
 use trialproof::schema::{
-    CompoundingRound, LrBandwidth, PairedStats, PreRlHeadroom, ReceiptRef, TrialproofRecord,
+    CompoundingRound, LrBandwidth, PairedStats, PreRlHeadroom, ReceiptRef, SchlierenDiff,
+    TrialproofRecord,
 };
 use trialproof::stats::{
     compute_axes, enrich_record, mcnemar_exact_p, paired_e_value, paired_z, wilson_ci,
@@ -49,7 +50,7 @@ fn sample_valid_record() -> TrialproofRecord {
             e_value: Some(paired_e_value(242, 116)),
             discordant_gain: Some(242),
             discordant_loss: Some(116),
-            promote: true,
+            promote: Some(true),
         }),
         reference_model: None,
         retention: None,
@@ -244,6 +245,52 @@ fn adversarial_validation_rejects_tampering() {
         ring0_signature_hex: Some("ab".repeat(64)),
     });
     assert!(!validate_record(&bad_hex, false).valid);
+
+    // Optional promote stays None when omitted and is not written as false.
+    let ps_no_promote: PairedStats =
+        serde_json::from_str(r#"{"discordant_gain": 10, "discordant_loss": 2}"#)
+            .expect("parse PairedStats without promote");
+    assert_eq!(ps_no_promote.promote, None);
+    let ps_json = serde_json::to_string(&ps_no_promote).expect("serialize PairedStats");
+    assert!(
+        !ps_json.contains("promote"),
+        "expected omitted promote on re-serialize, got {ps_json}"
+    );
+
+    // schlieren_diff.diff_card_url must be https:// when present.
+    let mut ok_sd = base.clone();
+    ok_sd.schlieren_diff = Some(SchlierenDiff {
+        stable_rank: Some(4.2),
+        intruder_dims: Some(1),
+        max_singular_ratio: Some(1.15),
+        diff_card_url: Some("https://example.com/schlieren/card.html".to_string()),
+    });
+    assert!(validate_record(&ok_sd, false).valid);
+
+    for bad_url in [
+        "/home/runner/card.html",
+        "./card.html",
+        "../card.html",
+        "http://example.com/card.html",
+        "javascript:alert(1)",
+        "file:///etc/passwd",
+        "https://",
+        "https://example.com/has space.html",
+    ] {
+        let mut bad_sd = base.clone();
+        bad_sd.schlieren_diff = Some(SchlierenDiff {
+            stable_rank: None,
+            intruder_dims: None,
+            max_singular_ratio: None,
+            diff_card_url: Some(bad_url.to_string()),
+        });
+        let rep = validate_record(&bad_sd, false);
+        assert!(
+            !rep.valid && rep.errors.iter().any(|e| e.contains("diff_card_url")),
+            "expected diff_card_url rejection for '{bad_url}', got {:?}",
+            rep.errors
+        );
+    }
 }
 
 #[test]
@@ -408,8 +455,112 @@ fn build_site_produces_six_zero_cdn_svgs() {
         "Crystallization Gaps",
         "modelopt",
         "mxfp4",
+        "verdict-badge",
+        "KL vs. Base",
+        "Promoted",
+        "Gate Veto",
+        "matrixVramByModel",
     ] {
         assert!(html.contains(needle), "index.html missing '{needle}'");
+    }
+}
+
+fn svg_attr<'a>(attrs: &'a str, name: &str) -> Option<&'a str> {
+    let needle = format!(r#"{name}=""#);
+    let start = attrs.find(&needle)? + needle.len();
+    let rest = &attrs[start..];
+    let end = rest.find('"')?;
+    Some(&rest[..end])
+}
+
+fn xml_unescape_basic(s: &str) -> String {
+    s.replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+}
+
+fn parse_pt_label_boxes(svg: &str) -> Vec<(String, f64, f64, f64, f64)> {
+    let mut out = Vec::new();
+    let mut rest = svg;
+    while let Some(pos) = rest.find("<text ") {
+        rest = &rest[pos + 6..];
+        let Some(tag_end) = rest.find('>') else {
+            break;
+        };
+        let attrs = &rest[..tag_end];
+        rest = &rest[tag_end + 1..];
+        let Some(close) = rest.find("</text>") else {
+            break;
+        };
+        let raw_text = &rest[..close];
+        rest = &rest[close + 7..];
+        if !attrs.contains(r#"class="pt-label""#) {
+            continue;
+        }
+        let tx: f64 = svg_attr(attrs, "x").expect("x").parse().expect("x f64");
+        let ty: f64 = svg_attr(attrs, "y").expect("y").parse().expect("y f64");
+        let fs: f64 = svg_attr(attrs, "font-size")
+            .expect("font-size")
+            .parse()
+            .expect("fs f64");
+        let anchor = svg_attr(attrs, "text-anchor").unwrap_or("start");
+        let text = xml_unescape_basic(raw_text);
+        let w = text.chars().count() as f64 * fs * 0.59 + 2.0;
+        let h = fs * 1.18;
+        let (x0, x1) = match anchor {
+            "end" => (tx - w, tx),
+            "middle" => (tx - w / 2.0, tx + w / 2.0),
+            _ => (tx, tx + w),
+        };
+        let y0 = ty - h * 0.82;
+        let y1 = ty + h * 0.18;
+        out.push((text, x0, y0, x1, y1));
+    }
+    out
+}
+
+#[test]
+fn rendered_svg_point_labels_have_zero_overlaps() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    build_site(
+        &root.join("runs/suite-v1"),
+        tmp.path(),
+        Some(&root.join("suites/suite-v1-launch.json")),
+    )
+    .expect("build_site");
+
+    for (rel, min_labels) in [
+        ("assets/malleability-frontier.svg", 30),
+        ("assets/scaling-curve.svg", 20),
+    ] {
+        let svg = fs::read_to_string(tmp.path().join(rel)).expect("read svg");
+        let boxes = parse_pt_label_boxes(&svg);
+        assert!(
+            boxes.len() >= min_labels,
+            "{rel}: expected >= {min_labels} point labels, got {}",
+            boxes.len()
+        );
+        let mut overlaps = Vec::new();
+        for i in 0..boxes.len() {
+            for j in (i + 1)..boxes.len() {
+                let a = &boxes[i];
+                let b = &boxes[j];
+                let ox = a.3.min(b.3) - a.1.max(b.1);
+                let oy = a.4.min(b.4) - a.2.max(b.2);
+                if ox > 0.0 && oy > 0.0 {
+                    overlaps.push(format!("'{}' vs '{}' ({ox:.1}x{oy:.1})", a.0, b.0));
+                }
+            }
+        }
+        assert!(
+            overlaps.is_empty(),
+            "{rel}: found {} overlapping label pair(s): {}",
+            overlaps.len(),
+            overlaps.join("; ")
+        );
     }
 }
 

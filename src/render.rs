@@ -120,6 +120,199 @@ fn nice_ceil(v: f64, step: f64) -> f64 {
     (v / step).ceil() * step
 }
 
+fn short_frontier_label(model: &str, delta_pts: f64) -> String {
+    let name = short_model(model)
+        .replace("-Instruct-2512", "-Inst")
+        .replace("-Instruct-2509", "-Inst")
+        .replace("-instruct", "-inst")
+        .replace("-1025-", "-")
+        .replace("Inkling-2-Mini-Base", "Inkling-2-Mini-B");
+    format!("{name} {delta_pts:+.1}")
+}
+
+fn estimate_text_box(
+    tx: f64,
+    ty: f64,
+    anchor: &str,
+    text: &str,
+    font_size: f64,
+) -> (f64, f64, f64, f64) {
+    let w = text.chars().count() as f64 * font_size * 0.59 + 2.0;
+    let h = font_size * 1.18;
+    let (x0, x1) = match anchor {
+        "end" => (tx - w, tx),
+        "middle" => (tx - w / 2.0, tx + w / 2.0),
+        _ => (tx, tx + w),
+    };
+    let y0 = ty - h * 0.82;
+    let y1 = ty + h * 0.18;
+    (x0, y0, x1, y1)
+}
+
+fn rects_overlap_area(a: (f64, f64, f64, f64), b: (f64, f64, f64, f64), pad: f64) -> f64 {
+    let ox = ((a.2 + pad).min(b.2 + pad) - (a.0 - pad).max(b.0 - pad)).max(0.0);
+    let oy = ((a.3 + pad).min(b.3 + pad) - (a.1 - pad).max(b.1 - pad)).max(0.0);
+    ox * oy
+}
+
+fn clamp_label_into_bounds(
+    tx: f64,
+    ty: f64,
+    anchor: &str,
+    text: &str,
+    font_size: f64,
+    bounds: (f64, f64, f64, f64),
+) -> (f64, f64, (f64, f64, f64, f64)) {
+    let mut rect = estimate_text_box(tx, ty, anchor, text, font_size);
+    let mut shift_x = 0.0_f64;
+    let mut shift_y = 0.0_f64;
+    if rect.0 < bounds.0 {
+        shift_x += bounds.0 - rect.0;
+    } else if rect.2 > bounds.2 {
+        shift_x -= rect.2 - bounds.2;
+    }
+    if rect.1 < bounds.1 {
+        shift_y += bounds.1 - rect.1;
+    } else if rect.3 > bounds.3 {
+        shift_y -= rect.3 - bounds.3;
+    }
+    rect = (
+        rect.0 + shift_x,
+        rect.1 + shift_y,
+        rect.2 + shift_x,
+        rect.3 + shift_y,
+    );
+    (tx + shift_x, ty + shift_y, rect)
+}
+
+struct PlacedLabel {
+    tx: f64,
+    ty: f64,
+    anchor: &'static str,
+    rect: (f64, f64, f64, f64),
+    nx: f64,
+    ny: f64,
+    edge_dist: f64,
+}
+
+struct LabelContext<'a> {
+    bounds: (f64, f64, f64, f64),
+    obstacles: &'a [(f64, f64, f64, f64)],
+    dot_obstacles: &'a [(f64, f64, f64, f64)],
+}
+
+fn place_label_collision_free(
+    cx: f64,
+    cy: f64,
+    base_r: f64,
+    text: &str,
+    font_size: f64,
+    ctx: &LabelContext<'_>,
+) -> PlacedLabel {
+    let bounds = ctx.bounds;
+    let obstacles = ctx.obstacles;
+    let dot_obstacles = ctx.dot_obstacles;
+    // 16 angles around the full circle, starting with cardinal/diagonal slots.
+    const ANGLES_DEG: [f64; 16] = [
+        0.0, 180.0, -90.0, 90.0, -45.0, -135.0, 45.0, 135.0, -22.5, -157.5, 22.5, 157.5, -67.5,
+        -112.5, 67.5, 112.5,
+    ];
+    const RAD_MULTS: [f64; 9] = [1.0, 1.8, 2.6, 3.6, 4.8, 6.2, 7.8, 9.6, 12.0];
+    let pad = 1.6_f64;
+
+    let score_candidate = |tx: f64, ty: f64, anchor: &'static str| -> (f64, PlacedLabel) {
+        let (ctx, cty, rect) = clamp_label_into_bounds(tx, ty, anchor, text, font_size, bounds);
+        let nx = cx.clamp(rect.0, rect.2);
+        let ny = cy.clamp(rect.1, rect.3);
+        let edge_dist = (nx - cx).hypot(ny - cy);
+        let mut penalty = edge_dist * 0.15;
+        // Slight penalty for heavy clamping movement.
+        penalty += (ctx - tx).hypot(cty - ty) * 0.5;
+        for &ob in obstacles {
+            let area = rects_overlap_area(rect, ob, pad);
+            if area > 0.0 {
+                penalty += 10_000.0 + area * 10.0;
+            }
+        }
+        for &db in dot_obstacles {
+            let area = rects_overlap_area(rect, db, 1.0);
+            if area > 0.0 {
+                penalty += 2_000.0 + area * 5.0;
+            }
+        }
+        (
+            penalty,
+            PlacedLabel {
+                tx: ctx,
+                ty: cty,
+                anchor,
+                rect,
+                nx,
+                ny,
+                edge_dist,
+            },
+        )
+    };
+
+    let mut best_score = f64::INFINITY;
+    let mut best: Option<PlacedLabel> = None;
+
+    for mult in RAD_MULTS {
+        let rad = base_r * mult;
+        for deg in ANGLES_DEG {
+            let theta = deg.to_radians();
+            let dx = rad * theta.cos() * if mult > 1.0 { 1.15 } else { 1.0 };
+            let dy = rad * theta.sin();
+            let anchor: &'static str = if theta.cos() > 0.25 {
+                "start"
+            } else if theta.cos() < -0.25 {
+                "end"
+            } else {
+                "middle"
+            };
+            let ty = if anchor == "middle" {
+                cy + dy + if dy < 0.0 { -1.0 } else { font_size * 0.85 }
+            } else {
+                cy + dy + font_size * 0.32
+            };
+            let tx = cx + dx;
+            let (score, cand) = score_candidate(tx, ty, anchor);
+            if score < best_score {
+                if score < 1_000.0 && mult <= 1.0 {
+                    return cand;
+                }
+                best_score = score;
+                best = Some(cand);
+            }
+        }
+        if best_score < 1_000.0 {
+            return best.expect("best set");
+        }
+    }
+
+    // Deterministic plot-wide fallback grid scan if dense rings still collide.
+    let w = estimate_text_box(0.0, 0.0, "start", text, font_size).2;
+    let step_x = 18.0_f64;
+    let step_y = 13.0_f64;
+    let mut gy = bounds.1 + font_size;
+    while gy <= bounds.3 - 2.0 {
+        let mut gx = bounds.0;
+        while gx + w <= bounds.2 {
+            let (score, cand) = score_candidate(gx, gy, "start");
+            if score < best_score {
+                best_score = score;
+                best = Some(cand);
+                if score < 1_000.0 {
+                    break;
+                }
+            }
+            gx += step_x;
+        }
+        gy += step_y;
+    }
+    best.expect("at least one label candidate evaluated")
+}
+
 /// 1. Standalone SVG: TV Drift (x) vs Paired Gain pts (y) with iso-malleability rays,
 ///    Pareto frontier, and CN/US/EU region tags.
 pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
@@ -161,7 +354,7 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
     let sx = |tv: f64| pad_l + (tv / x_max) * plot_w;
     let sy = |gain: f64| pad_t + plot_h - ((gain - y_min) / (y_max - y_min)) * plot_h;
 
-    let mut s = String::with_capacity(8192);
+    let mut s = String::with_capacity(12288);
     let _ = writeln!(
         s,
         r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Malleability Frontier: TV Drift vs Paired Gain">"#
@@ -215,9 +408,14 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
         );
     }
 
+    let mut label_obstacles: Vec<(f64, f64, f64, f64)> = Vec::new();
     for slope in [50.0_f64, 100.0, 200.0] {
         let end_tv = (y_max / slope).min(x_max);
         let end_gain = end_tv * slope;
+        let rx = (sx(end_tv) - 4.0).max(pad_l + 48.0);
+        let ry = (sy(end_gain) + 11.0).min(pad_t + plot_h - 6.0);
+        let ray_txt = format!("{slope:.0} pts/TV");
+        label_obstacles.push(estimate_text_box(rx, ry, "end", &ray_txt, 9.5));
         let _ = writeln!(
             s,
             r##"<line x1="{:.1}" y1="{:.1}" x2="{:.1}" y2="{:.1}" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>"##,
@@ -228,9 +426,7 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
         );
         let _ = writeln!(
             s,
-            r##"<text x="{:.1}" y="{:.1}" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">{slope:.0} pts/TV</text>"##,
-            (sx(end_tv) - 4.0).max(pad_l + 48.0),
-            (sy(end_gain) + 11.0).min(pad_t + plot_h - 6.0)
+            r##"<text x="{rx:.1}" y="{ry:.1}" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">{ray_txt}</text>"##
         );
     }
 
@@ -276,56 +472,145 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
         pad_t + plot_h / 2.0
     );
 
-    let mut placed_labels: Vec<(f64, f64)> = Vec::new();
-    for er in &plotted {
-        let tv = er.record.tv_vs_base.unwrap_or(0.0);
-        let gain = er.record.delta_pts;
-        let cx = sx(tv);
-        let cy = sy(gain);
-        let r = ((er.record.n as f64).sqrt() / 5.5).clamp(6.0, 12.5);
-        let color = tier_color(er.tier);
-        let ring = if er.on_pareto_frontier {
+    // Precompute geometry & dot obstacle boxes so labels never cover any plotted dot.
+    struct FrontierDot<'a> {
+        er: &'a EnrichedRecord,
+        tv: f64,
+        cx: f64,
+        cy: f64,
+        r: f64,
+        short_lbl: String,
+        title: String,
+    }
+    let mut dots: Vec<FrontierDot<'_>> = plotted
+        .iter()
+        .map(|er| {
+            let tv = er.record.tv_vs_base.unwrap_or(0.0);
+            let gain = er.record.delta_pts;
+            let cx = sx(tv);
+            let cy = sy(gain);
+            let r = ((er.record.n as f64).sqrt() / 5.5).clamp(6.0, 12.5);
+            let reg = er.record.region.as_deref().unwrap_or("--");
+            let title = format!(
+                "[{}] {} ({}, {:+.2} pts): TV={tv:.4}, gain={:+.2} pts, grade={}, n={}",
+                reg,
+                short_model(&er.record.model),
+                er.record.split,
+                gain,
+                gain,
+                er.malleability_grade,
+                er.record.n
+            );
+            FrontierDot {
+                er,
+                tv,
+                cx,
+                cy,
+                r,
+                short_lbl: short_frontier_label(&er.record.model, gain),
+                title,
+            }
+        })
+        .collect();
+
+    let dot_obstacles: Vec<(f64, f64, f64, f64)> = dots
+        .iter()
+        .map(|d| {
+            (
+                d.cx - d.r - 2.0,
+                d.cy - d.r - 2.0,
+                d.cx + d.r + 2.0,
+                d.cy + d.r + 2.0,
+            )
+        })
+        .collect();
+
+    // Place Pareto frontier and high-magnitude points first so key labels stay close.
+    dots.sort_by(|a, b| {
+        b.er.on_pareto_frontier
+            .cmp(&a.er.on_pareto_frontier)
+            .then_with(|| {
+                b.er.record
+                    .delta_pts
+                    .abs()
+                    .total_cmp(&a.er.record.delta_pts.abs())
+            })
+            .then_with(|| a.tv.total_cmp(&b.tv))
+            .then_with(|| a.er.record.model.cmp(&b.er.record.model))
+    });
+
+    let bounds = (
+        pad_l + 2.0,
+        pad_t + 2.0,
+        pad_l + plot_w - 2.0,
+        pad_t + plot_h - 2.0,
+    );
+    let label_fs = 8.8_f64;
+    let mut leaders_svg = String::new();
+    let mut labels_svg = String::new();
+    let mut circles_svg = String::new();
+
+    for d in &dots {
+        let color = tier_color(d.er.tier);
+        let ring = if d.er.on_pareto_frontier {
             r##"stroke="#fef3c7" stroke-width="2""##
         } else {
             r##"stroke="#0d1117" stroke-width="1.5""##
         };
-        let reg = er.record.region.as_deref().unwrap_or("--");
-        let label = format!(
-            "[{}] {} ({}, {:+.2} pts)",
-            reg,
-            short_model(&er.record.model),
-            er.record.split,
-            er.record.delta_pts
-        );
         let _ = writeln!(
-            s,
-            r##"<g><title>{}: TV={tv:.4}, gain={:+.2} pts, grade={}, n={}</title><circle cx="{cx:.1}" cy="{cy:.1}" r="{r:.1}" fill="{color}" fill-opacity="0.88" {ring}/></g>"##,
-            xml_escape(&label),
-            er.record.delta_pts,
-            er.malleability_grade,
-            er.record.n
+            circles_svg,
+            r##"<g><title>{}</title><circle cx="{:.1}" cy="{:.1}" r="{:.1}" fill="{color}" fill-opacity="0.88" {ring}/></g>"##,
+            xml_escape(&d.title),
+            d.cx,
+            d.cy,
+            d.r
         );
-        let anchor_right = cx > pad_l + plot_w * 0.62;
-        let tx = if anchor_right {
-            cx - r - 7.0
-        } else {
-            cx + r + 7.0
-        };
-        let mut ty = cy + 4.0;
-        for &(px, py) in &placed_labels {
-            if (px - tx).abs() < 185.0 && (py - ty).abs() < 16.0 {
-                ty = py + 16.0;
+        let base_r = d.r + 7.0;
+        let placed = place_label_collision_free(
+            d.cx,
+            d.cy,
+            base_r,
+            &d.short_lbl,
+            label_fs,
+            &LabelContext {
+                bounds,
+                obstacles: &label_obstacles,
+                dot_obstacles: &dot_obstacles,
+            },
+        );
+        label_obstacles.push(placed.rect);
+        if placed.edge_dist > 1.4 * base_r {
+            let vx = placed.nx - d.cx;
+            let vy = placed.ny - d.cy;
+            let vlen = vx.hypot(vy);
+            if vlen > d.r + 2.0 {
+                let lx0 = d.cx + (vx / vlen) * (d.r + 1.5);
+                let ly0 = d.cy + (vy / vlen) * (d.r + 1.5);
+                let _ = writeln!(
+                    leaders_svg,
+                    r##"<line x1="{lx0:.1}" y1="{ly0:.1}" x2="{:.1}" y2="{:.1}" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>"##,
+                    placed.nx, placed.ny
+                );
             }
         }
-        ty = ty.clamp(pad_t + 14.0, pad_t + plot_h - 6.0);
-        placed_labels.push((tx, ty));
-        let anchor = if anchor_right { "end" } else { "start" };
+        let fill = if d.er.on_pareto_frontier {
+            "#fef3c7"
+        } else {
+            "#e5e7eb"
+        };
         let _ = writeln!(
-            s,
-            r##"<text x="{tx:.1}" y="{ty:.1}" fill="#e5e7eb" text-anchor="{anchor}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600">{}</text>"##,
-            xml_escape(&label)
+            labels_svg,
+            r##"<text class="pt-label" x="{:.1}" y="{:.1}" fill="{fill}" text-anchor="{}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="{label_fs:.1}" font-weight="600">{}</text>"##,
+            placed.tx,
+            placed.ty,
+            placed.anchor,
+            xml_escape(&d.short_lbl)
         );
     }
+
+    s.push_str(&leaders_svg);
+    s.push_str(&circles_svg);
+    s.push_str(&labels_svg);
 
     let lx = pad_l + plot_w - 308.0;
     let ly = 26.0;
@@ -1131,15 +1416,31 @@ pub fn render_scaling_curve_svg(
         }
     }
 
-    // Collision-avoiding label placement for all plotted points.
-    let mut boxes: Vec<(f64, f64, f64, f64)> = Vec::with_capacity(points.len());
-    // Seed obstacle boxes around markers so labels don't sit directly on dots.
-    for pt in &points {
-        boxes.push((pt.cx - 8.0, pt.cy - 8.0, pt.cx + 8.0, pt.cy + 8.0));
-    }
+    // Collision-free multi-radius label placement for all plotted points.
+    let dot_obstacles: Vec<(f64, f64, f64, f64)> = points
+        .iter()
+        .map(|pt| (pt.cx - 8.5, pt.cy - 8.5, pt.cx + 8.5, pt.cy + 8.5))
+        .collect();
+    let mut label_obstacles: Vec<(f64, f64, f64, f64)> = vec![estimate_text_box(
+        pad_l + plot_w - 6.0,
+        pad_t + 12.0,
+        "end",
+        "Tier 3 pre-quantized zone",
+        9.0,
+    )];
+    let bounds = (
+        pad_l + 2.0,
+        pad_t + 2.0,
+        pad_l + plot_w - 2.0,
+        pad_t + plot_h - 2.0,
+    );
+    let label_fs = 9.5_f64;
+    let mut leaders_svg = String::new();
+    let mut labels_svg = String::new();
     for pt in &points {
         let short = short_model(&pt.er.record.model)
             .replace("-Instruct-2512", "-Inst")
+            .replace("-Instruct-2509", "-Inst")
             .replace("-instruct", "-inst")
             .replace("Inkling-2-Mini-Base", "Inkling-2-Mini-B");
         let label = if pt.quant != "bf16" {
@@ -1147,71 +1448,50 @@ pub fn render_scaling_curve_svg(
         } else {
             short
         };
-        let approx_w = label.chars().count() as f64 * 5.6 + 6.0;
-        let lbl_h = 12.0_f64;
-        let candidates: [(f64, f64, &str); 10] = [
-            (10.0, -4.0, "start"),
-            (-10.0, -4.0, "end"),
-            (0.0, -14.0, "middle"),
-            (0.0, 18.0, "middle"),
-            (10.0, -16.0, "start"),
-            (-10.0, -16.0, "end"),
-            (10.0, 16.0, "start"),
-            (-10.0, 16.0, "end"),
-            (-12.0, -28.0, "end"),
-            (-12.0, 28.0, "end"),
-        ];
-        let mut best = (pt.cx + 10.0, pt.cy + 4.0, "start", f64::INFINITY);
-        let mut best_rect = (0.0, 0.0, 0.0, 0.0);
-        for (dx, dy, anchor) in candidates {
-            let tx = pt.cx + dx;
-            let ty = pt.cy + dy;
-            let (x0, x1) = match anchor {
-                "end" => (tx - approx_w, tx),
-                "middle" => (tx - approx_w / 2.0, tx + approx_w / 2.0),
-                _ => (tx, tx + approx_w),
-            };
-            let y0 = ty - lbl_h + 2.0;
-            let y1 = ty + 2.0;
-            let mut penalty = 0.0_f64;
-            if x0 < pad_l + 2.0 {
-                penalty += (pad_l + 2.0 - x0) * 8.0;
-            }
-            if x1 > pad_l + plot_w - 2.0 {
-                penalty += (x1 - (pad_l + plot_w - 2.0)) * 8.0;
-            }
-            if y0 < pad_t + 2.0 {
-                penalty += (pad_t + 2.0 - y0) * 8.0;
-            }
-            if y1 > pad_t + plot_h - 2.0 {
-                penalty += (y1 - (pad_t + plot_h - 2.0)) * 8.0;
-            }
-            for &(bx0, by0, bx1, by1) in &boxes {
-                let ox = (x1.min(bx1) - x0.max(bx0)).max(0.0);
-                let oy = (y1.min(by1) - y0.max(by0)).max(0.0);
-                if ox > 0.0 && oy > 0.0 {
-                    penalty += 250.0 + ox * oy;
-                }
-            }
-            penalty += dx.hypot(dy) * 0.1;
-            if penalty < best.3 {
-                best = (tx, ty, anchor, penalty);
-                best_rect = (x0, y0, x1, y1);
+        let base_r = 10.0_f64;
+        let placed = place_label_collision_free(
+            pt.cx,
+            pt.cy,
+            base_r,
+            &label,
+            label_fs,
+            &LabelContext {
+                bounds,
+                obstacles: &label_obstacles,
+                dot_obstacles: &dot_obstacles,
+            },
+        );
+        label_obstacles.push(placed.rect);
+        if placed.edge_dist > 1.4 * base_r {
+            let vx = placed.nx - pt.cx;
+            let vy = placed.ny - pt.cy;
+            let vlen = vx.hypot(vy);
+            if vlen > 8.5 {
+                let lx0 = pt.cx + (vx / vlen) * 7.5;
+                let ly0 = pt.cy + (vy / vlen) * 7.5;
+                let _ = writeln!(
+                    leaders_svg,
+                    r##"<line x1="{lx0:.1}" y1="{ly0:.1}" x2="{:.1}" y2="{:.1}" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>"##,
+                    placed.nx, placed.ny
+                );
             }
         }
-        let (tx, ty, anchor, _) = best;
-        boxes.push(best_rect);
         let fill = if pt.er.on_pareto_frontier {
             "#fef3c7"
         } else {
             "#d1d5db"
         };
         let _ = writeln!(
-            s,
-            r##"<text x="{tx:.1}" y="{ty:.1}" fill="{fill}" text-anchor="{anchor}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">{}</text>"##,
+            labels_svg,
+            r##"<text class="pt-label" x="{:.1}" y="{:.1}" fill="{fill}" text-anchor="{}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="{label_fs:.1}" font-weight="600">{}</text>"##,
+            placed.tx,
+            placed.ty,
+            placed.anchor,
             xml_escape(&label)
         );
     }
+    s.push_str(&leaders_svg);
+    s.push_str(&labels_svg);
 
     s.push_str("</svg>\n");
     s
@@ -1549,6 +1829,10 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
   .regime-parity { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); }
   .regime-flat { color: var(--muted); border-color: var(--line); background: #0c1118; }
   .grade { display: inline-block; min-width: 28px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); }
+  .verdict-badge { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 999px; border: 1px solid; white-space: nowrap; margin-left: 4px; }
+  .verdict-promoted { color: var(--green); border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.1); }
+  .verdict-veto { color: var(--red); border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); }
+  .verdict-none { color: var(--muted); border-color: var(--line); background: #0c1118; }
   .picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 12px; }
   .picker-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
   .picker-grid select { width: 100%; }
@@ -1615,7 +1899,7 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
 
   <section class="card">
     <h2>Interactive Fine-Tune Model Picker</h2>
-    <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Select your hardware, region, and forgetting tolerance to identify the strongest open-weight checkpoint to post-train (ranks measured runs first, then matching queued roster candidates).</p>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:12.5px;">Select your hardware, region, and forgetting tolerance to identify the strongest positive-gain open-weight checkpoint to post-train (reads <code>min_vram_gb</code> from the launch matrix, prefers <code>Promoted</code> runs first, and keeps runs without measured retention data labeled as unmeasured).</p>
     <div class="picker-grid">
       <div><label for="pk-vram">Max GPU VRAM</label><select id="pk-vram"><option value="999">Any VRAM</option><option value="8">8 GB (edge)</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24" selected>24 GB (L4 / 4090)</option><option value="40">40 GB (A100-40)</option><option value="80">80 GB (A100-80)</option></select></div>
       <div><label for="pk-region">Region</label><select id="pk-region"><option value="all">All (CN / US / EU)</option><option value="CN">China (CN)</option><option value="US">United States (US)</option><option value="EU">Europe (EU)</option></select></div>
@@ -1650,7 +1934,7 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
           <th data-sort="err" style="text-align:right">ERR</th>
           <th data-sort="tv" style="text-align:right">TV</th>
           <th data-sort="malleability" style="text-align:right">Mal (d/TV)</th>
-          <th>Grade</th>
+          <th>Grade / Gate</th>
           <th>Evidence Tier</th>
         </tr>
       </thead>
@@ -1730,14 +2014,33 @@ ELSE =&gt; CLAMP 20 250</div>
   const fmt = (v, d=2) => (v === null || v === undefined || !Number.isFinite(v)) ? "-" : v.toFixed(d);
   const tierLabel = (t) => ({ verified_receipt: "Verified Receipt", sealed_paired: "Sealed Paired", dev_screening: "Dev Screening", queued: "Queued" }[t] || t);
   const matrixQuantByModel = {};
+  const matrixVramByModel = {};
   if (DATA.launch_matrix && Array.isArray(DATA.launch_matrix.rows)) {
     for (const row of DATA.launch_matrix.rows) {
-      if (row.spec && row.spec.model && row.spec.quant_format) {
-        matrixQuantByModel[row.spec.model.toLowerCase()] = row.spec.quant_format;
+      if (row.spec && row.spec.model) {
+        const key = row.spec.model.toLowerCase();
+        if (row.spec.quant_format) matrixQuantByModel[key] = row.spec.quant_format;
+        if (row.spec.min_vram_gb != null) matrixVramByModel[key] = row.spec.min_vram_gb;
       }
     }
   }
   const resolveQuant = (model, explicit) => explicit || matrixQuantByModel[(model || "").toLowerCase()] || null;
+  const resolveVramGb = (r) => {
+    const key = (r.model || "").toLowerCase();
+    if (matrixVramByModel[key] != null) return matrixVramByModel[key];
+    const p = r.params_b || 1.7;
+    return p <= 1.8 ? 8 : (p <= 4.5 ? 16 : 24);
+  };
+  const gateVerdict = (r) => {
+    const p = r.paired_stats ? r.paired_stats.promote : null;
+    if (p === true) return { text: "Promoted", cls: "verdict-promoted", rank: 2 };
+    if (p === false) return { text: "Gate Veto", cls: "verdict-veto", rank: 0 };
+    return { text: "—", cls: "verdict-none", rank: 1 };
+  };
+  const verdictBadge = (r) => {
+    const v = gateVerdict(r);
+    return `<span class="verdict-badge ${v.cls}">${esc(v.text)}</span>`;
+  };
   const quantBadge = (q) => {
     if (!q) return "";
     const low = String(q).toLowerCase();
@@ -1802,7 +2105,7 @@ ELSE =&gt; CLAMP 20 250</div>
         <td class="num">${fmt(r.error_reduction_ratio * 100, 1)}%</td>
         <td class="num">${r.tv_vs_base != null ? fmt(r.tv_vs_base, 4) : "-"}</td>
         <td class="num">${r.malleability_per_tv != null ? fmt(r.malleability_per_tv, 1) : "-"}</td>
-        <td><span class="grade">${esc(er.malleability_grade)}</span></td>
+        <td><span class="grade">${esc(er.malleability_grade)}</span>${verdictBadge(r)}</td>
         <td><span class="tier tier-${esc(er.tier)}">${esc(tierLabel(er.tier))}</span></td>
       </tr>`;
       if (expandedId !== er.id) return row;
@@ -1810,6 +2113,8 @@ ELSE =&gt; CLAMP 20 250</div>
         <div class="drawer-grid">
           <div class="drawer-kv"><div class="k">Canonical BLAKE3</div><div class="v">${esc(er.digest_blake3)}</div></div>
           <div class="drawer-kv"><div class="k">Manifest SHA-256</div><div class="v">${esc(r.manifest_sha256 || "null")}</div></div>
+          <div class="drawer-kv"><div class="k">KL vs. Base</div><div class="v">${r.kl_vs_base != null ? fmt(r.kl_vs_base, 4) : "-"}</div></div>
+          <div class="drawer-kv"><div class="k">Gate Verdict</div><div class="v">${verdictBadge(r)}</div></div>
           <div class="drawer-kv"><div class="k">Retention</div><div class="v">${retSummary}</div></div>
           <div class="drawer-kv"><div class="k">Reference Tier</div><div class="v">${refLine}</div></div>
           <div class="drawer-kv"><div class="k">Retention Elasticity</div><div class="v">${er.retention_elasticity != null ? fmt(er.retention_elasticity, 3) + " pts/+1 gain" : "-"}</div></div>
@@ -1902,26 +2207,58 @@ ELSE =&gt; CLAMP 20 250</div>
     const maxForget = Number(document.getElementById("pk-forget").value);
     const out = document.getElementById("picker-out");
 
-    const measured = index.records.filter((er) => {
+    const matching = index.records.filter((er) => {
       const r = er.record;
       if (reg !== "all" && (r.region || "") !== reg) return false;
       if (tier !== "all" && (r.tier_class || "") !== tier) return false;
       if (er.min_retention_delta_pts != null && er.min_retention_delta_pts < -maxForget) return false;
-      const vram = (r.params_b || 1.7) <= 1.8 ? 8 : ((r.params_b || 4) <= 4.5 ? 16 : 24);
-      return vram <= maxVram;
-    }).sort((a, b) => (b.record.malleability_per_tv ?? 0) - (a.record.malleability_per_tv ?? 0));
+      return resolveVramGb(r) <= maxVram;
+    });
+    const positive = matching
+      .filter((er) => er.record.delta_pts > 0)
+      .sort((a, b) => {
+        const va = gateVerdict(a.record).rank;
+        const vb = gateVerdict(b.record).rank;
+        if (vb !== va) return vb - va;
+        const ma = a.record.malleability_per_tv ?? -Infinity;
+        const mb = b.record.malleability_per_tv ?? -Infinity;
+        if (mb !== ma) return mb - ma;
+        return b.record.delta_pts - a.record.delta_pts;
+      });
+    const nonPositive = matching.filter((er) => er.record.delta_pts <= 0);
 
-    if (measured.length > 0) {
-      const top = measured[0];
-      out.innerHTML = `<strong style="color:var(--amber)">Recommended (measured):</strong> <span class="mono">${esc(top.record.model)}</span> (${esc(top.record.task)}, ${esc(top.record.split)}) — <strong>Grade ${esc(top.malleability_grade)}</strong>, <strong>${fmt(top.record.malleability_per_tv, 1)} pts/TV</strong>, gain <strong>${top.record.delta_pts >= 0 ? "+" : ""}${fmt(top.record.delta_pts, 2)} pts</strong>, worst retention delta ${top.min_retention_delta_pts != null ? fmt(top.min_retention_delta_pts, 1) + " pts" : "n/a"}.`;
-      return;
-    }
     const ms = index.launch_matrix;
     const queued = ms ? ms.rows.filter((row) =>
+      row.status === "queued" &&
       row.spec.min_vram_gb <= maxVram &&
       (reg === "all" || row.spec.region === reg) &&
       (tier === "all" || row.spec.tier_class === tier)
     ) : [];
+
+    if (positive.length > 0) {
+      const top = positive[0];
+      const r = top.record;
+      const retTxt = top.min_retention_delta_pts != null
+        ? `${fmt(top.min_retention_delta_pts, 1)} pts`
+        : (maxForget < 999
+          ? `unmeasured (not excluded by &lt;= ${fmt(maxForget, 1)} pt filter)`
+          : "unmeasured");
+      const klTxt = r.kl_vs_base != null ? fmt(r.kl_vs_base, 4) : "n/a";
+      const vramGb = resolveVramGb(r);
+      const isVeto = r.paired_stats && r.paired_stats.promote === false;
+      const lead = isVeto
+        ? `<strong style="color:var(--red)">Best positive-gain run (Gate Veto — no promoted run matches):</strong>`
+        : `<strong style="color:var(--amber)">Recommended (measured):</strong>`;
+      out.innerHTML = `${lead} <span class="mono">${esc(r.model)}</span> (${esc(r.task)}, ${esc(r.split)}) — <strong>Grade ${esc(top.malleability_grade)}</strong>${verdictBadge(r)}, <strong>${fmt(r.malleability_per_tv, 1)} pts/TV</strong>, gain <strong>+${fmt(r.delta_pts, 2)} pts</strong>, KL <strong>${klTxt}</strong>, min VRAM <strong>${vramGb} GB</strong>, worst retention delta ${retTxt}.`;
+      return;
+    }
+    if (nonPositive.length > 0) {
+      const queuedNote = queued.length > 0
+        ? ` Queued candidates: ${queued.slice(0, 3).map((q) => `<span class="mono">${esc(q.spec.model)}</span>`).join(", ")}.`
+        : "";
+      out.innerHTML = `<strong style="color:var(--muted)">No positive-gain model matches these constraints.</strong> ${nonPositive.length} matching measured run(s) had <code>delta_pts &lt;= 0</code> and are not recommended.${queuedNote}`;
+      return;
+    }
     if (queued.length > 0) {
       out.innerHTML = `<strong style="color:var(--blue)">Queued in launch matrix (awaiting full sweep):</strong> ${queued.slice(0, 3).map((q) => `<span class="mono">${esc(q.spec.model)}</span>`).join(", ")}`;
     } else {

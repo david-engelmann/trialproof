@@ -35,38 +35,38 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
 | **`Qwen/Qwen3-8B`** | `CN` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `23.00% → 100.00%` | **`+77.00`** | **`100.0%`** | **`0.0370`** | **`2079.8*`** (`385/0`, `z=40.87`, KL veto) | **`A+`** |
 | **`google/gemma-4-12B-it`** | `US` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `48.40% → 100.00%` | **`+51.60`** | **`100.0%`** | **`0.0356`** | **`1448.9*`** (`258/0`, `z=23.06`, KL veto) | **`A+`** |
-| **`mistralai/Ministral-3-8B-Instruct-2512`** | `EU` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0714` | **`1399.8*`** (`500/0`, `z=22.36`, `promote`) | **`A+`** |
-| **`Qwen/Qwen3.5-4B-Base`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | `1221.3` (`500/0`, `z=22.36`) | **`A+`** |
-| **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`) | `A+` |
+| **`mistralai/Ministral-3-8B-Instruct-2512`** | `EU` | **`tpl1_novel_dsl`** (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0714` | **`1399.8*`** (`500/0`, `z=22.36`, TV veto) | **`A+`** |
+| **`Qwen/Qwen3.5-4B-Base`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 100.00%` | **`+100.00`** | **`100.0%`** | `0.0819` | `1221.3` (`500/0`, `z=22.36`, TV veto) | **`A+`** |
+| **`Qwen/Qwen3.5-4B`** | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `7.80% → 100.00%` | `+92.20` | `100.0%` | `0.0824` | `1119.0` (`461/0`, `z=76.80`, TV veto) | `A+` |
 | **`swiss-ai/Apertus-8B-Instruct-2509`** | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `52.60% → 88.00%` | `+35.40` | `74.7%` | **`0.0390`** | **`907.6`** (`177/0`, `z=16.54`, `promote`) | **`A+`** |
-| **`microsoft/Phi-4-mini-instruct`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | `886.6` (`244/0`, `z=21.81`) | `A+` |
+| **`microsoft/Phi-4-mini-instruct`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.60% → 52.40%` | `+48.80` | `50.6%` | `0.0550` | `886.6` (`244/0`, `z=21.81`, `promote`) | `A+` |
 | **`google/gemma-4-12B`** | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `4.80% → 100.00%` | **`+95.20`** | **`100.0%`** | `0.1087` | `875.7` (`476/0`, `z=99.48`, KL veto) | **`A+`** |
-| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | `868.5` (`208/0`, `z=18.85`) | `A+` |
-| `google/gemma-4-E4B-it` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `52.40% → 100.00%` | `+47.60` | `100.0%` | `0.0548` | `867.9` (`238/0`, `z=21.29`, `-95.5%` gap) | `A+` |
+| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`CISPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0479` | `868.5` (`208/0`, `z=18.85`, `promote`) | `A+` |
+| `google/gemma-4-E4B-it` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `52.40% → 100.00%` | `+47.60` | `100.0%` | `0.0548` | `867.9` (`238/0`, `z=21.29`, KL veto, `-95.5%` gap) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`R2 SDPO`, `500`) | `10.80% → 52.40%` | `+41.60` | `46.6%` | `0.0527` | `788.7` (KL gate rejected) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1329` | `671.0` (`446/0`, `z=64.20`, RLVR KL veto) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SFT+SDPO`, `500`) | `10.80% → 100.00%` | `+89.20` | `100.0%` | `0.1360` | `655.8` (TV early stop, RLVR KL veto) | `A+` |
-| `HuggingFaceTB/SmolLM3-3B-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `8.20% → 42.80%` | `+34.60` | `37.7%` | `0.0764` | `453.1` (`173/0`, `z=16.25`) | `A+` |
-| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `10.80% → 29.60%` | `+18.80` | `21.1%` | `0.0479` | `392.5` (`127/33`, `z=7.87`) | `A+` |
+| `HuggingFaceTB/SmolLM3-3B-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `8.20% → 42.80%` | `+34.60` | `37.7%` | `0.0764` | `453.1` (`173/0`, `z=16.25`, TV veto) | `A+` |
+| `Qwen/Qwen3-1.7B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `10.80% → 29.60%` | `+18.80` | `21.1%` | `0.0479` | `392.5` (`127/33`, `z=7.87`, `promote`) | `A+` |
 | `Qwen/Qwen3.5-9B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `75.20% → 100.00%` | `+24.80` | `100.0%` | `0.0838` | `295.9` (`124/0`, `z=12.83`, KL veto) | `A+` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`test`, `1,750`) | `43.03% → 53.49%` | `+10.46` | `18.4%` | `0.0450` | `232.6` | `C` |
 | `Qwen/Qwen3-0.6B` | `CN` | `text2sql_heldout` (`3-round dev`, `2,000`) | `43.20% → 57.95%` | `+14.75` | `26.0%` | `0.0743` | `198.5` | `A+` |
-| `Qwen/Qwen3.5-9B-Base` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `86.00% → 100.00%` | `+14.00` | `100.0%` | `0.0755` | `185.4` (`70/0`, `z=9.01`, `promote`) | `A+` |
+| `Qwen/Qwen3.5-9B-Base` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `86.00% → 100.00%` | `+14.00` | `100.0%` | `0.0755` | `185.4` (`70/0`, `z=9.01`, TV veto) | `A+` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`SDPO R3 test`, `1,750`) | `59.89% → 64.63%` | `+4.74` | `11.8%` | `0.0418` | `113.6` (`158/75`, `z=5.48`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_final_exam` (`test`, `2,330`) | `59.14% → 64.55%` | `+5.41` | `13.2%` | `0.0483` | `111.9` (`242/116`, `z=6.72`) | `A` |
 | `Qwen/Qwen3-1.7B` | `CN` | `text2sql_heldout` (`dev`, `2,000`) | `60.75% → 65.15%` | `+4.40` | `11.2%` | `0.0456` | `96.5` | `B` |
 | `ibm-granite/granite-4.2-8b` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `93.80% → 100.00%` | `+6.20` | `100.0%` | `0.0736` | `84.2` (`31/0`, `z=5.74`, KL veto) | `B` |
-| `google/gemma-4-E4B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.20% → 7.60%` | `+4.40` | `4.5%` | `0.0863` | `51.0` (`34/12`, `z=3.28`) | `C` |
+| `google/gemma-4-E4B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `3.20% → 7.60%` | `+4.40` | `4.5%` | `0.0863` | `51.0` (`34/12`, `z=3.28`, TV veto) | `C` |
 | `swiss-ai/Apertus-8B-2509` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0567` | `0.0` (`-74.7%` gap vs Instruct) | `D` |
-| `openai/gpt-oss-20b` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0433` | `0.0` (`61.63 tok/s`, Tier 3) | `D` |
-| `thinkingmachines/Inkling-2-Mini-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0206` | `0.0` (`10.88 tok/s`, Tier 3) | `D` |
-| `thinkingmachines/Inkling-2-Mini` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0324` | `0.0` (`18.77 tok/s`, Tier 3) | `D` |
+| `openai/gpt-oss-20b` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`)† | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0433` | `0.0` (`61.63 tok/s`, Tier 3) | `D` |
+| `thinkingmachines/Inkling-2-Mini-Base` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`)† | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0206` | `0.0` (`10.88 tok/s`, Tier 3) | `D` |
+| `thinkingmachines/Inkling-2-Mini` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`)† | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0324` | `0.0` (`18.77 tok/s`, Tier 3) | `D` |
 | `Qwen/Qwen3-0.6B` | `CN` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0671` | `0.0` | `D` |
 | `HuggingFaceTB/SmolLM3-3B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `0.00% → 0.00%` | `+0.00` | `0.0%` | `0.0739` | `0.0` (`+37.7%` gap vs Base) | `D` |
 | `allenai/Olmo-3-1025-7B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `12.60% → 0.00%` | `-12.60` | `-14.4%` | `0.0634` | `-198.9` (`0/63`, rejected) | `D` |
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
 
-*\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`).*
+*\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`). On `standard-v1` `tpl1_novel_dsl`, only `microsoft/Phi-4-mini-instruct`, `Qwen/Qwen3-1.7B`, and `swiss-ai/Apertus-8B-Instruct-2509` pass both KL and `TV <= 0.068` promotion gates (`promote: true`). The 6 runs marked `TV veto` have `tv_vs_base > 0.068` (`durer#23`). † `openai/gpt-oss-20b` and `thinkingmachines/Inkling-2-Mini` (`-Base` and instruct) reflect pre-Harmony `tpl1-v1` runs and should be interpreted with that harness caveat.*
 
 ## Six Orthogonal Axes (`suite-v1`)
 

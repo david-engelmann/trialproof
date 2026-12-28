@@ -315,7 +315,7 @@ fn run() -> Result<(), String> {
                 );
             } else {
                 println!(
-                    "{:<22} {:<4} {:<19} {:<5} {:>5} {:>16} {:>8} {:>7} {:>7} {:>9} {:>3}  {:<16}",
+                    "{:<22} {:<4} {:<19} {:<5} {:>5} {:>16} {:>8} {:>7} {:>7} {:>9} {:>3} {:<9}  {:<16}",
                     "MODEL",
                     "REG",
                     "TASK",
@@ -327,9 +327,10 @@ fn run() -> Result<(), String> {
                     "TV",
                     "MAL(d/TV)",
                     "GRD",
+                    "GATE",
                     "TIER"
                 );
-                println!("{}", "-".repeat(134));
+                println!("{}", "-".repeat(144));
                 for er in &index.records {
                     let r = &er.record;
                     let tv_s = r
@@ -340,9 +341,14 @@ fn run() -> Result<(), String> {
                         .malleability_per_tv
                         .map(|v| format!("{v:.1}"))
                         .unwrap_or_else(|| "-".to_string());
+                    let gate_s = match r.paired_stats.as_ref().and_then(|ps| ps.promote) {
+                        Some(true) => "Promoted",
+                        Some(false) => "Gate Veto",
+                        None => "—",
+                    };
                     let star = if er.on_pareto_frontier { "*" } else { " " };
                     println!(
-                        "{:<22} {:<4} {:<19} {:<5} {:>5} {:>6.2}%->{:>6.2}% {:>+7.2} {:>6.1}% {:>7} {:>8}{star} {:>3}  {:<16}",
+                        "{:<22} {:<4} {:<19} {:<5} {:>5} {:>6.2}%->{:>6.2}% {:>+7.2} {:>6.1}% {:>7} {:>8}{star} {:>3} {:<9}  {:<16}",
                         truncate(&r.model, 22),
                         r.region.as_deref().unwrap_or("-"),
                         truncate(&r.task, 19),
@@ -355,6 +361,7 @@ fn run() -> Result<(), String> {
                         tv_s,
                         mal_s,
                         er.malleability_grade,
+                        gate_s,
                         er.tier.display_label()
                     );
                 }

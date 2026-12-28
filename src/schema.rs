@@ -169,8 +169,8 @@ pub struct PairedStats {
     pub discordant_gain: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub discordant_loss: Option<u64>,
-    #[serde(default)]
-    pub promote: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub promote: Option<bool>,
 }
 
 /// Reference larger untrained checkpoint for effective size multiplier comparison.

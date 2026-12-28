@@ -19,14 +19,14 @@
 ### Optional Measurement, Roster & Provenance Fields
 - `manifest_sha256`, `tv_vs_base`, `kl_vs_base` (Pinsker `TV <= sqrt(KL/2) + 1e-4` enforced), `malleability_per_tv`, `pinsker_looseness_x`
 - `base_tokens_per_s`, `cand_tokens_per_s`, `repair_turns`, `vote_n`
-- `paired_stats`: `{ z, mcnemar_p, e_value, discordant_gain, discordant_loss, promote }`
+- `paired_stats`: `{ z, mcnemar_p, e_value, discordant_gain, discordant_loss, promote? }` (`promote` is optional: `true` = `Promoted`, `false` = `Gate Veto`, omitted/`null` = unrecorded `—`; never inferred from `kl_vs_base`)
 - `reference_model`, `retention`, `receipt` (Ed25519 curve point validated)
 - `region` (`CN` | `US` | `EU` | `GLOBAL`), `lab`, `tier_class` (`tier1_edge_1_4b` | `tier2_workstation_7_9b` | `tier3_flagship_20_26b`), `regime` (`rlvr` | `sft` | `hybrid`), `track` (`standard-v1` | `open-v1`)
 - `quant_format`: Optional checkpoint weight precision / quantization identifier (non-empty ASCII alphanumeric, `-`, or `_`; e.g., `bf16`, `modelopt`, `mxfp4`) — supported on both `trialproof-run-v1` records and `trialproof-suite-v1` launch matrix model specs
 - `pre_rl_headroom`: `{ pass_at_1, pass_at_k, k >= 2, headroom_gap_pts, mean_token_entropy, n }`
 - `lr_bandwidth`: `{ lrs_tested, lrs_improved, lrs_diverged, selected_lr, survival_rate }`
 - `compounding_curve`: Strictly increasing rounds with `{ round, cand_accuracy, delta_pts, tv_vs_base, kl_vs_base, promoted, mean_abs_cosine_interference }`
-- `schlieren_diff`: `{ stable_rank, intruder_dims, max_singular_ratio, diff_card_url }`
+- `schlieren_diff`: `{ stable_rank, intruder_dims, max_singular_ratio, diff_card_url }` (`diff_card_url`, when present, must be a valid `https://` URL)
 - `quantization_fidelity`: `{ quant_format, quant_accuracy, retention_frac }`
 
 ## 3. Transparent Malleability Grades (`A+`–`D`)

@@ -942,7 +942,7 @@
     },
     {
       "id": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "d9b2a2c385e5ce091fe3de8f8c8e204cc9ea72d72706e054723d9cc997d9bcc9",
+      "digest_blake3": "48003982e585f5a051991d29aa260e98d87bd165cdbf1efaeb3c0ba9f02f6482",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -983,7 +983,7 @@
           "e_value": 2.7945342630389293e+114,
           "discordant_gain": 500,
           "discordant_loss": 0,
-          "promote": true
+          "promote": false
         },
         "run_id": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
@@ -999,7 +999,7 @@
     },
     {
       "id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "967868200e0e326b05dc88bf0eeee0c82f850d59a0f103c0f7479c9cba6d8538",
+      "digest_blake3": "4e92c2c35caffcf0a6b71c2997d23e729382de4c27db9c8bdf44424e091fc337",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -1040,7 +1040,7 @@
           "e_value": 2.7945342630389293e+114,
           "discordant_gain": 500,
           "discordant_loss": 0,
-          "promote": true
+          "promote": false
         },
         "run_id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
@@ -1056,7 +1056,7 @@
     },
     {
       "id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "529d500e47c1272b76ab5628b6c23dee8f9aa30bbc01401db03016efbd745da6",
+      "digest_blake3": "b75ab1f59168849e225becf3719d772500774d5b39bbbbd6a3aaf5608cdf968b",
       "tier": "sealed_paired",
       "base_ci95": [
         0.057581,
@@ -1098,7 +1098,7 @@
           "e_value": 2.8760835956029e+105,
           "discordant_gain": 461,
           "discordant_loss": 0,
-          "promote": true
+          "promote": false
         },
         "run_id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
@@ -1578,7 +1578,7 @@
     },
     {
       "id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "0bb001ad734623f7634e666e5adf5ef4c67490e3e48a4446ab5b56e979ab2708",
+      "digest_blake3": "5c66adbd0a57cfb3a82e45929629f6b8a0a3ce6b436111a55d9eeded8919a6bd",
       "tier": "sealed_paired",
       "base_ci95": [
         0.061019,
@@ -1620,7 +1620,7 @@
           "e_value": 1.2288875609476452e+39,
           "discordant_gain": 173,
           "discordant_loss": 0,
-          "promote": true
+          "promote": false
         },
         "run_id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
@@ -1834,7 +1834,7 @@
     },
     {
       "id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "03de39c00252af881a1c9ca22efd826044ad1062f71495267f2ca180db372bff",
+      "digest_blake3": "7e6aba36b0faac61bf393edd50e7c695bf719c203ed7788976854e1cc1297be0",
       "tier": "sealed_paired",
       "base_ci95": [
         0.826833,
@@ -1876,7 +1876,7 @@
           "e_value": 2256011560829825.5,
           "discordant_gain": 70,
           "discordant_loss": 0,
-          "promote": true
+          "promote": false
         },
         "run_id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
         "framework": "durer",
@@ -2008,7 +2008,7 @@
     },
     {
       "id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "d3b1d1f660faf404bf60340c866f6ac4d88ba73801951cd2f18ba9c50d73cf87",
+      "digest_blake3": "e1161f9e022d5df7ef4a4d017cf8292929e09d1cd4f1eb470b902711ed47f1c0",
       "tier": "sealed_paired",
       "base_ci95": [
         0.019792,
@@ -2050,7 +2050,7 @@
           "e_value": 78.46918241432356,
           "discordant_gain": 34,
           "discordant_loss": 12,
-          "promote": true
+          "promote": false
         },
         "run_id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
         "framework": "durer",

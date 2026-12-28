@@ -331,6 +331,18 @@ pub fn validate_record(rec: &TrialproofRecord, strict: bool) -> ValidationReport
         }
     }
 
+    // White-box weight-diff card link checks (HTTPS only).
+    if let Some(ref sd) = rec.schlieren_diff
+        && let Some(ref url) = sd.diff_card_url
+        && (!url.starts_with("https://")
+            || url.len() <= "https://".len()
+            || url.chars().any(char::is_whitespace))
+    {
+        errors.push(format!(
+            "schlieren_diff.diff_card_url='{url}' must be a valid https:// URL"
+        ));
+    }
+
     // Throughput positivity checks.
     if let Some(tps) = rec.base_tokens_per_s
         && (!tps.is_finite() || tps <= 0.0)
