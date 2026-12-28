@@ -21,8 +21,8 @@
 <text x="803" y="30.5" fill="#2dd4bf" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">zero-CDN live</text>
 <rect x="24.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="38.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">VERIFIED RUNS</text>
-<text x="38.0" y="97" fill="#f3f4f6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">36</text>
-<text x="38.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">1 rec · 33 seal · 2 dev</text>
+<text x="38.0" y="97" fill="#f3f4f6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">38</text>
+<text x="38.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">1 rec · 35 seal · 2 dev</text>
 <rect x="235.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="249.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">LAUNCH MATRIX</text>
 <text x="249.0" y="97" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">23/23</text>

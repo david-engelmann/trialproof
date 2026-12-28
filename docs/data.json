@@ -1,9 +1,9 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 36,
+  "record_count": 38,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 33,
+  "sealed_paired_count": 35,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
@@ -503,12 +503,12 @@
           "notes": "Tier 2 US Gemma 4 Base half of Crystallization Gap pair."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
         "best_gain_pts": 95.2,
-        "best_malleability": 875.7358,
+        "best_malleability": 1417.1703,
         "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
@@ -528,12 +528,12 @@
           "notes": "Tier 2 US Gemma 4 Instruct half of Crystallization Gap pair."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
         "best_gain_pts": 51.6,
-        "best_malleability": 1448.9417,
+        "best_malleability": 1465.7611,
         "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
@@ -940,6 +940,64 @@
       }
     },
     {
+      "id": "gemma-4-12b-it-klguard_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "9808823ec9bfe4423b5022aa7875a318f607990aed3ac5179a2f0f37021325e9",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.452373,
+        0.539688
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 22.5177,
+      "recomputed_mcnemar_p": 2.763573937630259e-76,
+      "recomputed_e_value": 1.972317994067243e+57,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "gemma-4-12b-it-klguard_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-12B-it",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.496,
+        "cand_accuracy": 1.0,
+        "delta_pts": 50.4,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.034385,
+        "kl_vs_base": 0.347151,
+        "malleability_per_tv": 1465.7611,
+        "pinsker_looseness_x": 12.116,
+        "base_tokens_per_s": 119.94,
+        "cand_tokens_per_s": 74.13,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 22.517734945965877,
+          "mcnemar_p": 2.7635739376302585e-76,
+          "e_value": 1.972317994067243e+57,
+          "discordant_gain": 252,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "gemma-4-12b-it-klguard_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 12.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
       "id": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "023905bf5f0d5a772680f57293b86c0016008636a4eb94048923874ca35ed3ce",
       "tier": "sealed_paired",
@@ -995,6 +1053,64 @@
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
         "track": "standard-v1"
+      }
+    },
+    {
+      "id": "gemma-4-12b-klguard_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "559fc008664f64f93f309b1430780bf7889ff3520d3ba7192a8321d9219ef0d8",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.212164,
+        0.287678
+      ],
+      "cand_ci95": [
+        0.98251,
+        0.997957
+      ],
+      "recomputed_z": 37.8849,
+      "recomputed_mcnemar_p": 9.771685179704576e-111,
+      "recomputed_e_value": 7.706667106423238e+84,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "gemma-4-12b-klguard_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-12B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.248,
+        "cand_accuracy": 0.994,
+        "delta_pts": 74.6,
+        "error_reduction_ratio": 0.992021,
+        "tv_vs_base": 0.05264,
+        "kl_vs_base": 0.142396,
+        "malleability_per_tv": 1417.1703,
+        "pinsker_looseness_x": 5.069,
+        "base_tokens_per_s": 123.74,
+        "cand_tokens_per_s": 89.06,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 37.88493719993797,
+          "mcnemar_p": 9.771685179704577e-111,
+          "e_value": 7.706667106423238e+84,
+          "discordant_gain": 374,
+          "discordant_loss": 1,
+          "promote": true
+        },
+        "run_id": "gemma-4-12b-klguard_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 12.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "open-v1"
       }
     },
     {
