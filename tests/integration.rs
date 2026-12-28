@@ -104,6 +104,7 @@ fn sample_valid_record() -> TrialproofRecord {
         ]),
         schlieren_diff: None,
         quantization_fidelity: None,
+        quant_format: Some("bf16".to_string()),
     }
 }
 
@@ -181,6 +182,23 @@ fn adversarial_validation_rejects_tampering() {
     let mut bad_region = base.clone();
     bad_region.region = Some("MARS".to_string());
     assert!(!validate_record(&bad_region, false).valid);
+
+    for good_q in ["bf16", "modelopt", "mxfp4", "fp8_e4m3", "awq-4bit"] {
+        let mut ok_q = base.clone();
+        ok_q.quant_format = Some(good_q.to_string());
+        assert!(
+            validate_record(&ok_q, false).valid,
+            "expected valid quant_format '{good_q}'"
+        );
+    }
+    for bad_q in ["", "bf 16", "mxfp4!", "fp8/e4m3"] {
+        let mut inv_q = base.clone();
+        inv_q.quant_format = Some(bad_q.to_string());
+        assert!(
+            !validate_record(&inv_q, false).valid,
+            "expected invalid quant_format '{bad_q}'"
+        );
+    }
 
     let mut bad_headroom = base.clone();
     if let Some(ref mut h) = bad_headroom.pre_rl_headroom {
@@ -315,7 +333,7 @@ fn launch_matrix_status_and_pareto_gap() {
 }
 
 #[test]
-fn build_site_produces_four_zero_cdn_svgs() {
+fn build_site_produces_six_zero_cdn_svgs() {
     let tmp = tempfile::tempdir().expect("tempdir");
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let summary = build_site(
@@ -331,9 +349,11 @@ fn build_site_produces_four_zero_cdn_svgs() {
         "index.html",
         "data.json",
         "assets/malleability-frontier.svg",
+        "assets/scaling-curve.svg",
         "assets/gain-ladder.svg",
         "assets/region-matrix.svg",
         "assets/crystallization-headroom.svg",
+        "assets/profile-card.svg",
     ] {
         let p = tmp.path().join(rel);
         assert!(p.is_file(), "missing {}", p.display());
@@ -352,6 +372,44 @@ fn build_site_produces_four_zero_cdn_svgs() {
                 "found external CDN reference '{forbidden}' in {rel}"
             );
         }
+    }
+
+    let scaling = fs::read_to_string(tmp.path().join("assets/scaling-curve.svg"))
+        .expect("read scaling-curve.svg");
+    for needle in [
+        "bf16",
+        "modelopt",
+        "mxfp4",
+        "Qwen3/3.5",
+        "Gemma 4",
+        "polygon",
+    ] {
+        assert!(
+            scaling.contains(needle),
+            "scaling-curve.svg missing '{needle}'"
+        );
+    }
+
+    let card = fs::read_to_string(tmp.path().join("assets/profile-card.svg"))
+        .expect("read profile-card.svg");
+    for needle in [
+        "viewBox=\"0 0 880 236\"",
+        "14/23",
+        "GEMMA 4 4B → 12B",
+        "+95.5 pp",
+    ] {
+        assert!(card.contains(needle), "profile-card.svg missing '{needle}'");
+    }
+
+    let html = fs::read_to_string(tmp.path().join("index.html")).expect("read index.html");
+    for needle in [
+        "regime-filter",
+        "gap-rows",
+        "Crystallization Gaps",
+        "modelopt",
+        "mxfp4",
+    ] {
+        assert!(html.contains(needle), "index.html missing '{needle}'");
     }
 }
 

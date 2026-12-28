@@ -1,7 +1,7 @@
 {
   "schema": "trialproof-suite-v1",
   "suite": "suite-v1",
-  "description": "Opening launch matrix spanning Tier 1 (0.6B-4B, single L4), Tier 2 (7B-12B, single A100-40), and Tier 3 (20B-26B, single A100-80) across China, US, and Europe — permissive Apache-2.0 / MIT checkpoints only.",
+  "description": "Opening launch matrix spanning Tier 1 (0.6B-4B, single L4), Tier 2 (7B-12B, single A100-40), and Tier 3 (20B-26B, single A100-80) across China, US, and Europe \u2014 permissive Apache-2.0 / MIT checkpoints only.",
   "models": [
     {
       "model": "Qwen/Qwen3-0.6B",
@@ -14,6 +14,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Tiny sub-1B anchor and 3-round compounding proof baseline."
     },
     {
@@ -27,6 +28,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Seeded sealed 2,330-row final-exam winner (71.6% of 1.7B->8B gap closed)."
     },
     {
@@ -40,6 +42,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "Qwen/Qwen3.5-4B",
+      "quant_format": "bf16",
       "notes": "Base half of CN Crystallization Gap pair."
     },
     {
@@ -53,6 +56,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "Qwen/Qwen3.5-4B-Base",
+      "quant_format": "bf16",
       "notes": "Post-trained half of CN Crystallization Gap pair."
     },
     {
@@ -66,6 +70,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "google/gemma-4-E4B-it",
+      "quant_format": "bf16",
       "notes": "Base half of US Gemma 4 Crystallization Gap pair (sandwich norms)."
     },
     {
@@ -79,6 +84,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "google/gemma-4-E4B",
+      "quant_format": "bf16",
       "notes": "Instruct half of US Gemma 4 Crystallization Gap pair."
     },
     {
@@ -92,6 +98,7 @@
       "license": "MIT",
       "variant": "instruct",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Synthetic-textbook control testing whether heavy distillation reduces RL plasticity."
     },
     {
@@ -105,6 +112,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "HuggingFaceTB/SmolLM3-3B",
+      "quant_format": "bf16",
       "notes": "Open-data base checkpoint for auditable Crystallization Gap."
     },
     {
@@ -118,6 +126,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "HuggingFaceTB/SmolLM3-3B-Base",
+      "quant_format": "bf16",
       "notes": "Open-data instruct counterpart for auditable Crystallization Gap."
     },
     {
@@ -131,6 +140,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Flagship European edge checkpoint built for tight VRAM and speed."
     },
     {
@@ -144,6 +154,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
     },
     {
@@ -157,6 +168,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "Qwen/Qwen3.5-9B",
+      "quant_format": "bf16",
       "notes": "Tier 2 CN Base half of Crystallization Gap pair."
     },
     {
@@ -170,6 +182,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "Qwen/Qwen3.5-9B-Base",
+      "quant_format": "bf16",
       "notes": "Tier 2 CN Instruct half of Crystallization Gap pair."
     },
     {
@@ -183,6 +196,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Fully open pretraining and midtraining science baseline."
     },
     {
@@ -196,6 +210,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Enterprise governance-oriented workstation baseline."
     },
     {
@@ -209,6 +224,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": null,
+      "quant_format": "bf16",
       "notes": "Flagship European workstation checkpoint."
     },
     {
@@ -222,6 +238,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "google/gemma-4-12B-it",
+      "quant_format": "bf16",
       "notes": "Tier 2 US Gemma 4 Base half of Crystallization Gap pair."
     },
     {
@@ -235,6 +252,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "google/gemma-4-12B",
+      "quant_format": "bf16",
       "notes": "Tier 2 US Gemma 4 Instruct half of Crystallization Gap pair."
     },
     {
@@ -248,6 +266,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "swiss-ai/Apertus-8B-Instruct-2509",
+      "quant_format": "bf16",
       "notes": "Tier 2 EU Base half of Swiss AI Crystallization Gap pair."
     },
     {
@@ -261,6 +280,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "swiss-ai/Apertus-8B-2509",
+      "quant_format": "bf16",
       "notes": "Tier 2 EU Instruct half of Swiss AI Crystallization Gap pair."
     },
     {
@@ -274,6 +294,7 @@
       "license": "Apache-2.0",
       "variant": "base",
       "paired_counterpart": "thinkingmachines/Inkling-2-Mini",
+      "quant_format": "modelopt",
       "notes": "Tier 3 US looped-MoE Base half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
     },
     {
@@ -287,6 +308,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": "thinkingmachines/Inkling-2-Mini-Base",
+      "quant_format": "modelopt",
       "notes": "Tier 3 US looped-MoE Instruct half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
     },
     {
@@ -300,6 +322,7 @@
       "license": "Apache-2.0",
       "variant": "instruct",
       "paired_counterpart": null,
+      "quant_format": "mxfp4",
       "notes": "Tier 3 US OpenAI open-weight checkpoint (mxfp4 quantized)."
     }
   ],
@@ -330,21 +353,28 @@
     {
       "id": "text2sql_final_exam",
       "title": "Structured SQL Grounding",
-      "regimes": ["rlvr"],
+      "regimes": [
+        "rlvr"
+      ],
       "verifier": "SQLite multi-row execution equality",
       "zero_contamination": false
     },
     {
       "id": "code_mbpp",
       "title": "Algorithmic Code & Repair",
-      "regimes": ["rlvr"],
+      "regimes": [
+        "rlvr"
+      ],
       "verifier": "Isolated Python pytest execution",
       "zero_contamination": false
     },
     {
       "id": "tpl1_novel_dsl",
       "title": "TPL-1 Novel Policy DSL",
-      "regimes": ["sft", "rlvr"],
+      "regimes": [
+        "sft",
+        "rlvr"
+      ],
       "verifier": "Deterministic TPL-1 parser & evaluator (5 test cases/item)",
       "zero_contamination": true
     }

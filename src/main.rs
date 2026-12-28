@@ -550,7 +550,7 @@ fn run() -> Result<(), String> {
                     "license", "provenance_url", "attestation_digest_blake3", "notes",
                     "region", "lab", "tier_class", "regime", "track",
                     "pre_rl_headroom", "lr_bandwidth", "compounding_curve",
-                    "schlieren_diff", "quantization_fidelity"
+                    "schlieren_diff", "quantization_fidelity", "quant_format"
                 ],
                 "evidence_tiers": ["verified_receipt", "sealed_paired", "dev_screening"],
                 "regions": trialproof::validate::VALID_REGIONS,
@@ -590,6 +590,8 @@ fn run() -> Result<(), String> {
                 "assets/gain-ladder.svg",
                 "assets/region-matrix.svg",
                 "assets/crystallization-headroom.svg",
+                "assets/scaling-curve.svg",
+                "assets/profile-card.svg",
             ];
             let forbidden_cdns = [
                 "https://cdn",

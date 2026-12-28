@@ -49,6 +49,14 @@ impl ValidationReport {
     }
 }
 
+/// Returns `true` when `fmt` is a non-empty ASCII alphanumeric/`-`/`_` quantization identifier.
+pub fn is_valid_quant_format(fmt: &str) -> bool {
+    !fmt.is_empty()
+        && fmt
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+}
+
 fn check_hex(label: &str, value: &str, expected_bytes: usize, errors: &mut Vec<String>) {
     if value.len() != expected_bytes * 2 {
         errors.push(format!(
@@ -208,6 +216,13 @@ pub fn validate_record(rec: &TrialproofRecord, strict: bool) -> ValidationReport
         errors.push(format!(
             "tier_class='{tier_class}' invalid; expected one of {}",
             VALID_TIER_CLASSES.join(", ")
+        ));
+    }
+    if let Some(ref qfmt) = rec.quant_format
+        && !is_valid_quant_format(qfmt)
+    {
+        errors.push(format!(
+            "quant_format='{qfmt}' invalid; expected non-empty ASCII alphanumeric/'-'/'_'"
         ));
     }
 

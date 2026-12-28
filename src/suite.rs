@@ -21,6 +21,16 @@ pub fn load_launch_matrix(path: &Path) -> Result<LaunchMatrix, String> {
     if matrix.models.is_empty() {
         return Err("launch matrix must contain at least one model".to_string());
     }
+    for spec in &matrix.models {
+        if let Some(ref qfmt) = spec.quant_format
+            && !crate::validate::is_valid_quant_format(qfmt)
+        {
+            return Err(format!(
+                "launch matrix model '{}' has invalid quant_format='{qfmt}'",
+                spec.model
+            ));
+        }
+    }
     Ok(matrix)
 }
 

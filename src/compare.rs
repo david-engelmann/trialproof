@@ -250,6 +250,7 @@ mod tests {
             compounding_curve: None,
             schlieren_diff: None,
             quantization_fidelity: None,
+            quant_format: None,
         };
         enrich_record(rec, Some(model.to_string()))
     }

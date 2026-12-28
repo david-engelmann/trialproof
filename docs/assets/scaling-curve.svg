@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="Scaling Curve: Parameter Count vs Error Reduction Ratio on tpl1_novel_dsl">
+<defs>
+  <linearGradient id="scBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#scBg)" stroke="#243041" stroke-width="1"/>
+<text x="74" y="28" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Scaling Curve — Error Reduction Ratio vs. Model Size (tpl1_novel_dsl)</text>
+<text x="74" y="45" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">standard-v1 track · log-scale params (0.5B–30B) · connected lines show same-family base scaling ladders</text>
+<circle cx="79" cy="61" r="4.5" fill="#9ca3af"/><text x="89" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">bf16 dense</text>
+<polygon points="159,56 164,61 159,66 154,61" fill="#9ca3af" stroke="#f3f4f6" stroke-width="1"/><text x="169" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">pre-quant (modelopt/mxfp4)</text>
+<circle cx="322" cy="61" r="4" fill="#f59e0b"/><text x="330" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">CN</text>
+<circle cx="358" cy="61" r="4" fill="#60a5fa"/><text x="366" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">US</text>
+<circle cx="394" cy="61" r="4" fill="#a78bfa"/><text x="402" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">EU</text>
+<line x1="432" y1="61" x2="452" y2="61" stroke="#f59e0b" stroke-width="2"/><text x="457" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Qwen3/3.5 ladder</text>
+<line x1="560" y1="61" x2="580" y2="61" stroke="#60a5fa" stroke-width="2"/><text x="585" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Gemma 4 ladder</text>
+<circle cx="680" cy="61" r="4.5" fill="#9ca3af"/><circle cx="680" cy="61" r="1.9" fill="#0d1117"/><text x="689" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">instruct (ringed)</text>
+<rect x="722.4" y="76.0" width="117.6" height="292.0" fill="#a78bfa" fill-opacity="0.04"/>
+<text x="834.0" y="88.0" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 3 pre-quantized zone</text>
+<line x1="74.0" y1="76.0" x2="74.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="74.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.5B</text>
+<line x1="203.7" y1="76.0" x2="203.7" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="203.7" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">1B</text>
+<line x1="333.4" y1="76.0" x2="333.4" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="333.4" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">2B</text>
+<line x1="463.0" y1="76.0" x2="463.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="463.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">4B</text>
+<line x1="592.7" y1="76.0" x2="592.7" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="592.7" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">8B</text>
+<line x1="722.4" y1="76.0" x2="722.4" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="722.4" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">16B</text>
+<line x1="840.0" y1="76.0" x2="840.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
+<text x="840.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">30B</text>
+<line x1="74.0" y1="368.0" x2="840.0" y2="368.0" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="371.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">-50%</text>
+<line x1="74.0" y1="326.3" x2="840.0" y2="326.3" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="329.8" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">-25%</text>
+<line x1="74.0" y1="284.6" x2="840.0" y2="284.6" stroke="#4b5563" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="64.0" y="288.1" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0%</text>
+<line x1="74.0" y1="242.9" x2="840.0" y2="242.9" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="246.4" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">25%</text>
+<line x1="74.0" y1="201.1" x2="840.0" y2="201.1" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="204.6" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">50%</text>
+<line x1="74.0" y1="159.4" x2="840.0" y2="159.4" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="162.9" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">75%</text>
+<line x1="74.0" y1="117.7" x2="840.0" y2="117.7" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="121.2" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">100%</text>
+<line x1="74.0" y1="76.0" x2="840.0" y2="76.0" stroke="#1f2937" stroke-width="1" />
+<text x="64.0" y="79.5" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">125%</text>
+<polyline fill="none" stroke="#f59e0b" stroke-opacity="0.78" stroke-width="2.2" stroke-linejoin="round" points="108.1,284.6 303.0,249.4 477.5,117.7"/>
+<polyline fill="none" stroke="#60a5fa" stroke-opacity="0.78" stroke-width="2.2" stroke-linejoin="round" points="463.0,277.0 668.6,117.7"/>
+<text x="457.0" y="413.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Parameter Count (Billions, log scale)</text>
+<text x="22" y="222.0" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 222.0)" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Error Reduction Ratio (ERR %)</text>
+<g><title>[CN] Qwen3-0.6B (0.6B, bf16, base): ERR=0.0%, delta=+0.00 pts, grade=D</title><circle cx="108.1" cy="284.6" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
+<g><title>[CN] Qwen3-1.7B (1.7B, bf16, base): ERR=21.1%, delta=+18.80 pts, grade=A+</title><circle cx="303.0" cy="249.4" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
+<g><title>[US] SmolLM3-3B-Base (3.0B, bf16, base): ERR=37.7%, delta=+34.60 pts, grade=A+</title><circle cx="409.2" cy="221.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
+<g><title>[US] SmolLM3-3B (3.0B, bf16, instruct): ERR=0.0%, delta=+0.00 pts, grade=D</title><circle cx="409.2" cy="284.6" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="409.2" cy="284.6" r="2.3" fill="#0d1117"/></g>
+<g><title>[EU] Ministral-3-3B-Instruct-2512 (3.0B, bf16, instruct): ERR=-26.0%, delta=-19.80 pts, grade=D</title><circle cx="409.2" cy="327.9" r="6.2" fill="#a78bfa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="409.2" cy="327.9" r="2.3" fill="#0d1117"/></g>
+<g><title>[US] Phi-4-mini-instruct (3.8B, bf16, instruct): ERR=50.6%, delta=+48.80 pts, grade=A+</title><circle cx="453.4" cy="200.1" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/><circle cx="453.4" cy="200.1" r="2.3" fill="#0d1117"/></g>
+<g><title>[CN] Qwen3.5-4B (4.0B, bf16, instruct): ERR=100.0%, delta=+92.20 pts, grade=A+</title><circle cx="463.0" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="463.0" cy="117.7" r="2.3" fill="#0d1117"/></g>
+<g><title>[CN] Qwen3.5-4B-Base (4.0B, bf16, base): ERR=100.0%, delta=+100.00 pts, grade=A+</title><circle cx="477.5" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/></g>
+<g><title>[US] gemma-4-E4B-it (4.0B, bf16, instruct): ERR=100.0%, delta=+47.60 pts, grade=A+</title><circle cx="448.5" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/><circle cx="448.5" cy="117.7" r="2.3" fill="#0d1117"/></g>
+<g><title>[US] gemma-4-E4B (4.0B, bf16, base): ERR=4.5%, delta=+4.40 pts, grade=C</title><circle cx="463.0" cy="277.0" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
+<g><title>[US] gemma-4-12B (12.0B, bf16, base): ERR=100.0%, delta=+95.20 pts, grade=A+</title><circle cx="668.6" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
+<g><title>[US] gpt-oss-20b (20.9B, mxfp4, instruct): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="772.4,277.1 779.9,284.6 772.4,292.1 764.9,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
+<g><title>[US] Inkling-2-Mini (26.4B, modelopt, instruct): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="816.1,277.1 823.6,284.6 816.1,292.1 808.6,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
+<g><title>[US] Inkling-2-Mini-Base (26.4B, modelopt, base): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="830.6,277.1 838.1,284.6 830.6,292.1 823.1,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
+<text x="118.1" y="280.6" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3-0.6B</text>
+<text x="313.0" y="245.4" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3-1.7B</text>
+<text x="399.2" y="217.7" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">SmolLM3-3B-Base</text>
+<text x="399.2" y="280.6" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">SmolLM3-3B</text>
+<text x="419.2" y="323.9" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Ministral-3-3B-Inst</text>
+<text x="463.4" y="196.1" fill="#fef3c7" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Phi-4-mini-inst</text>
+<text x="463.0" y="103.7" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3.5-4B</text>
+<text x="477.5" y="135.7" fill="#fef3c7" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3.5-4B-Base</text>
+<text x="436.5" y="89.7" fill="#fef3c7" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-E4B-it</text>
+<text x="473.0" y="273.0" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-E4B</text>
+<text x="678.6" y="113.7" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-12B</text>
+<text x="762.4" y="280.6" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gpt-oss-20b (mxfp4)</text>
+<text x="806.1" y="268.6" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Inkling-2-Mini (modelopt)</text>
+<text x="818.6" y="256.6" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Inkling-2-Mini-B (modelopt)</text>
+</svg>

@@ -19,6 +19,12 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 
 <p align="center">
   <a href="https://david-engelmann.github.io/trialproof/">
+    <img src="docs/assets/scaling-curve.svg" alt="trialproof Scaling Curve plotting parameter count vs Error Reduction Ratio on tpl1_novel_dsl" width="100%"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://david-engelmann.github.io/trialproof/">
     <img src="docs/assets/region-matrix.svg" alt="trialproof Three-Tier CN US EU Launch Matrix across 23 Apache-2.0 and MIT checkpoints" width="100%"/>
   </a>
 </p>
@@ -87,7 +93,7 @@ cargo run -- leaderboard runs/suite-v1 --sort malleability
 # Generate a deterministic zero-contamination TPL-1 DSL dataset + SHA-256 manifest
 cargo run -- dsl generate --seed 42 --count 200 --out /tmp/tpl1.jsonl --manifest /tmp/tpl1_manifest.json
 
-# Build the self-contained zero-CDN site (4 SVGs + interactive Model Picker + Matrix + Validator)
+# Build the self-contained zero-CDN site (6 SVGs + interactive Model Picker + Crystallization Gaps + Matrix + Validator)
 cargo run -- build-site --runs runs/suite-v1 --out docs --suite suites/suite-v1-launch.json
 ```
 

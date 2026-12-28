@@ -36,6 +36,8 @@ jobs:
           test -f docs/index.html
           test -f docs/data.json
           test -f docs/assets/malleability-frontier.svg
+          test -f docs/assets/scaling-curve.svg
           test -f docs/assets/gain-ladder.svg
           test -f docs/assets/region-matrix.svg
           test -f docs/assets/crystallization-headroom.svg
+          test -f docs/assets/profile-card.svg

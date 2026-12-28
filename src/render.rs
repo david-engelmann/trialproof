@@ -1,4 +1,4 @@
-//! Zero-CDN static leaderboard site and 4-SVG chart renderer for `trialproof`.
+//! Zero-CDN static leaderboard site and 6-SVG chart renderer for `trialproof`.
 
 use std::fmt::Write as _;
 use std::fs;
@@ -59,6 +59,58 @@ fn region_color(region: &str) -> &'static str {
 
 fn short_model(model: &str) -> String {
     model.rsplit('/').next().unwrap_or(model).to_string()
+}
+
+fn short_family(family: &str) -> String {
+    family.rsplit('/').next().unwrap_or(family).to_string()
+}
+
+fn is_base_variant(er: &EnrichedRecord) -> bool {
+    if let Some(ref v) = er.record.model_variant {
+        return v.eq_ignore_ascii_case("base");
+    }
+    let lower = er.record.model.to_ascii_lowercase();
+    !(lower.ends_with("-instruct")
+        || lower.ends_with("-it")
+        || lower.ends_with("-chat")
+        || lower.contains("-instruct-")
+        || lower.contains("-it-")
+        || lower.contains("-chat-"))
+}
+
+fn resolve_quant_format<'a>(
+    er: &'a EnrichedRecord,
+    matrix: Option<&'a SuiteMatrixStatus>,
+) -> &'a str {
+    if let Some(ref q) = er.record.quant_format {
+        return q.as_str();
+    }
+    if let Some(ms) = matrix
+        && let Some(row) = ms
+            .rows
+            .iter()
+            .find(|r| r.spec.model.eq_ignore_ascii_case(&er.record.model))
+        && let Some(ref q) = row.spec.quant_format
+    {
+        return q.as_str();
+    }
+    "bf16"
+}
+
+fn resolve_params_b(er: &EnrichedRecord, matrix: Option<&SuiteMatrixStatus>) -> Option<f64> {
+    if let Some(p) = er.record.params_b
+        && p.is_finite()
+        && p > 0.0
+    {
+        return Some(p);
+    }
+    matrix.and_then(|ms| {
+        ms.rows
+            .iter()
+            .find(|r| r.spec.model.eq_ignore_ascii_case(&er.record.model))
+            .map(|r| r.spec.params_b)
+            .filter(|&p| p.is_finite() && p > 0.0)
+    })
 }
 
 fn nice_ceil(v: f64, step: f64) -> f64 {
@@ -785,15 +837,628 @@ pub fn render_crystallization_headroom_svg(records: &[EnrichedRecord]) -> String
     s
 }
 
+/// 5. Standalone SVG: Parameter scaling curve (log-scale 0.5B–30B vs ERR%) on
+///    `tpl1_novel_dsl` (`standard-v1`), connecting same-family ladders and
+///    distinguishing dense `bf16` circles from pre-quantized diamond markers.
+pub fn render_scaling_curve_svg(
+    records: &[EnrichedRecord],
+    matrix: Option<&SuiteMatrixStatus>,
+) -> String {
+    let width = 880.0_f64;
+    let height = 430.0_f64;
+    let pad_l = 74.0_f64;
+    let pad_r = 40.0_f64;
+    let pad_t = 76.0_f64;
+    let pad_b = 62.0_f64;
+    let plot_w = width - pad_l - pad_r;
+    let plot_h = height - pad_t - pad_b;
+
+    struct ScalingPoint<'a> {
+        er: &'a EnrichedRecord,
+        params_b: f64,
+        err_pct: f64,
+        quant: &'a str,
+        is_base: bool,
+        cx: f64,
+        cy: f64,
+    }
+
+    let mut raw: Vec<(&EnrichedRecord, f64, f64, &str, bool)> = records
+        .iter()
+        .filter(|r| {
+            r.record.task == "tpl1_novel_dsl" && r.record.track.as_deref() == Some("standard-v1")
+        })
+        .filter_map(|r| {
+            let p = resolve_params_b(r, matrix)?;
+            let err_pct = r.record.error_reduction_ratio * 100.0;
+            if !err_pct.is_finite() {
+                return None;
+            }
+            let quant = resolve_quant_format(r, matrix);
+            Some((r, p, err_pct, quant, is_base_variant(r)))
+        })
+        .collect();
+
+    raw.sort_by(|a, b| {
+        a.1.total_cmp(&b.1)
+            .then_with(|| b.2.total_cmp(&a.2))
+            .then_with(|| a.0.record.model.cmp(&b.0.record.model))
+    });
+
+    let x_min_b = 0.5_f64;
+    let x_max_b = 30.0_f64;
+    let ln_min = x_min_b.ln();
+    let ln_span = x_max_b.ln() - ln_min;
+    let sx = |p: f64| pad_l + ((p.clamp(x_min_b, x_max_b).ln() - ln_min) / ln_span) * plot_w;
+
+    let min_err = raw.iter().map(|t| t.2).fold(-25.0_f64, f64::min);
+    let max_err = raw.iter().map(|t| t.2).fold(100.0_f64, f64::max);
+    let y_min = ((min_err - 8.0) / 25.0).floor() * 25.0;
+    let y_max = ((max_err + 10.0) / 25.0).ceil() * 25.0;
+    let y_span = (y_max - y_min).max(50.0);
+    let sy = |e: f64| pad_t + plot_h - ((e - y_min) / y_span) * plot_h;
+
+    let mut points: Vec<ScalingPoint<'_>> = raw
+        .into_iter()
+        .map(|(er, params_b, err_pct, quant, is_base)| ScalingPoint {
+            er,
+            params_b,
+            err_pct,
+            quant,
+            is_base,
+            cx: sx(params_b),
+            cy: sy(err_pct),
+        })
+        .collect();
+
+    // Deterministic slight horizontal jitter only when markers overlap closely.
+    let mut placed_pts: Vec<(f64, f64)> = Vec::with_capacity(points.len());
+    for pt in &mut points {
+        let base_x = pt.cx;
+        let base_y = pt.cy;
+        let mut nudge = 0.0_f64;
+        for step in 0..6 {
+            let candidate = if step == 0 {
+                0.0
+            } else if step % 2 == 1 {
+                ((step + 1) / 2) as f64 * 14.5
+            } else {
+                -((step / 2) as f64 * 14.5)
+            };
+            let tx = (base_x + candidate).clamp(pad_l + 8.0, pad_l + plot_w - 8.0);
+            if placed_pts
+                .iter()
+                .all(|&(ox, oy)| (ox - tx).hypot(oy - base_y) >= 13.5)
+            {
+                nudge = tx - base_x;
+                break;
+            }
+        }
+        pt.cx = base_x + nudge;
+        placed_pts.push((pt.cx, pt.cy));
+    }
+
+    let mut s = String::with_capacity(12288);
+    let _ = writeln!(
+        s,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Scaling Curve: Parameter Count vs Error Reduction Ratio on tpl1_novel_dsl">"#
+    );
+    s.push_str(
+        r##"<defs>
+  <linearGradient id="scBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="url(#scBg)" stroke="#243041" stroke-width="1"/>
+"##,
+    );
+    let _ = writeln!(
+        s,
+        r##"<text x="{pad_l}" y="28" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Scaling Curve — Error Reduction Ratio vs. Model Size (tpl1_novel_dsl)</text>"##
+    );
+    let _ = writeln!(
+        s,
+        r##"<text x="{pad_l}" y="45" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">standard-v1 track · log-scale params (0.5B–30B) · connected lines show same-family base scaling ladders</text>"##
+    );
+
+    // Compact legend bar.
+    s.push_str(
+        r##"<circle cx="79" cy="61" r="4.5" fill="#9ca3af"/><text x="89" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">bf16 dense</text>
+<polygon points="159,56 164,61 159,66 154,61" fill="#9ca3af" stroke="#f3f4f6" stroke-width="1"/><text x="169" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">pre-quant (modelopt/mxfp4)</text>
+<circle cx="322" cy="61" r="4" fill="#f59e0b"/><text x="330" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">CN</text>
+<circle cx="358" cy="61" r="4" fill="#60a5fa"/><text x="366" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">US</text>
+<circle cx="394" cy="61" r="4" fill="#a78bfa"/><text x="402" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">EU</text>
+<line x1="432" y1="61" x2="452" y2="61" stroke="#f59e0b" stroke-width="2"/><text x="457" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Qwen3/3.5 ladder</text>
+<line x1="560" y1="61" x2="580" y2="61" stroke="#60a5fa" stroke-width="2"/><text x="585" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">Gemma 4 ladder</text>
+<circle cx="680" cy="61" r="4.5" fill="#9ca3af"/><circle cx="680" cy="61" r="1.9" fill="#0d1117"/><text x="689" y="64.5" fill="#d1d5db" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10">instruct (ringed)</text>
+"##,
+    );
+
+    // Subtle shaded zone for pre-quantized Tier 3 models (>=16B).
+    let t3_x = sx(16.0);
+    let _ = writeln!(
+        s,
+        r##"<rect x="{t3_x:.1}" y="{pad_t:.1}" width="{:.1}" height="{plot_h:.1}" fill="#a78bfa" fill-opacity="0.04"/>"##,
+        pad_l + plot_w - t3_x
+    );
+    let _ = writeln!(
+        s,
+        r##"<text x="{:.1}" y="{:.1}" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">Tier 3 pre-quantized zone</text>"##,
+        pad_l + plot_w - 6.0,
+        pad_t + 12.0
+    );
+
+    // Log-scale vertical gridlines.
+    for tick in [0.5_f64, 1.0, 2.0, 4.0, 8.0, 16.0, 30.0] {
+        let x = sx(tick);
+        let _ = writeln!(
+            s,
+            r##"<line x1="{x:.1}" y1="{pad_t:.1}" x2="{x:.1}" y2="{:.1}" stroke="#1f2937" stroke-width="1"/>"##,
+            pad_t + plot_h
+        );
+        let lbl = if tick < 1.0 {
+            format!("{tick:.1}B")
+        } else {
+            format!("{tick:.0}B")
+        };
+        let _ = writeln!(
+            s,
+            r##"<text x="{x:.1}" y="{:.1}" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{lbl}</text>"##,
+            pad_t + plot_h + 18.0
+        );
+    }
+
+    // Horizontal gridlines in 25% ERR steps.
+    let mut y_tick = y_min;
+    while y_tick <= y_max + 0.1 {
+        let y = sy(y_tick);
+        let is_zero = y_tick.abs() < 0.1;
+        let stroke = if is_zero { "#4b5563" } else { "#1f2937" };
+        let dash = if is_zero {
+            r#"stroke-dasharray="5 4""#
+        } else {
+            ""
+        };
+        let _ = writeln!(
+            s,
+            r##"<line x1="{pad_l:.1}" y1="{y:.1}" x2="{:.1}" y2="{y:.1}" stroke="{stroke}" stroke-width="1" {dash}/>"##,
+            pad_l + plot_w
+        );
+        let _ = writeln!(
+            s,
+            r##"<text x="{:.1}" y="{:.1}" fill="#9ca3af" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{y_tick:.0}%</text>"##,
+            pad_l - 10.0,
+            y + 3.5
+        );
+        y_tick += 25.0;
+    }
+
+    // Connect same-family base scaling ladders (Qwen3/3.5 and Gemma 4).
+    let ladders: [(&str, &str, &str); 2] = [
+        ("qwen/qwen3", "Qwen3/3.5", "#f59e0b"),
+        ("google/gemma-4", "Gemma 4", "#60a5fa"),
+    ];
+    for (prefix, _name, color) in ladders {
+        let mut ladder_pts: Vec<(f64, f64, f64)> = points
+            .iter()
+            .filter(|pt| pt.is_base && pt.er.record.model.to_ascii_lowercase().starts_with(prefix))
+            .map(|pt| (pt.params_b, pt.cx, pt.cy))
+            .collect();
+        ladder_pts.sort_by(|a, b| a.0.total_cmp(&b.0));
+        if ladder_pts.len() >= 2 {
+            let poly: Vec<String> = ladder_pts
+                .iter()
+                .map(|(_, x, y)| format!("{x:.1},{y:.1}"))
+                .collect();
+            let _ = writeln!(
+                s,
+                r##"<polyline fill="none" stroke="{color}" stroke-opacity="0.78" stroke-width="2.2" stroke-linejoin="round" points="{}"/>"##,
+                poly.join(" ")
+            );
+        }
+    }
+
+    // Axis titles.
+    let _ = writeln!(
+        s,
+        r##"<text x="{:.1}" y="{:.1}" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Parameter Count (Billions, log scale)</text>"##,
+        pad_l + plot_w / 2.0,
+        height - 17.0
+    );
+    let _ = writeln!(
+        s,
+        r##"<text x="22" y="{:.1}" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 {:.1})" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Error Reduction Ratio (ERR %)</text>"##,
+        pad_t + plot_h / 2.0,
+        pad_t + plot_h / 2.0
+    );
+
+    // Draw markers.
+    for pt in &points {
+        let reg = pt.er.record.region.as_deref().unwrap_or("--");
+        let color = region_color(reg);
+        let title = format!(
+            "[{}] {} ({:.1}B, {}, {}): ERR={:.1}%, delta={:+.2} pts, grade={}",
+            reg,
+            short_model(&pt.er.record.model),
+            pt.params_b,
+            pt.quant,
+            if pt.is_base { "base" } else { "instruct" },
+            pt.err_pct,
+            pt.er.record.delta_pts,
+            pt.er.malleability_grade
+        );
+        let stroke = if pt.er.on_pareto_frontier {
+            "#fef3c7"
+        } else if pt.quant != "bf16" {
+            "#f3f4f6"
+        } else {
+            "#0d1117"
+        };
+        let sw = if pt.er.on_pareto_frontier { 2.0 } else { 1.4 };
+        if pt.quant != "bf16" {
+            let r = 7.5_f64;
+            let _ = writeln!(
+                s,
+                r##"<g><title>{}</title><polygon points="{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} {:.1},{:.1}" fill="{color}" fill-opacity="0.92" stroke="{stroke}" stroke-width="{sw:.1}"/></g>"##,
+                xml_escape(&title),
+                pt.cx,
+                pt.cy - r,
+                pt.cx + r,
+                pt.cy,
+                pt.cx,
+                pt.cy + r,
+                pt.cx - r,
+                pt.cy
+            );
+        } else {
+            let r = 6.2_f64;
+            let inner = if !pt.is_base {
+                format!(
+                    r##"<circle cx="{:.1}" cy="{:.1}" r="2.3" fill="#0d1117"/>"##,
+                    pt.cx, pt.cy
+                )
+            } else {
+                String::new()
+            };
+            let _ = writeln!(
+                s,
+                r##"<g><title>{}</title><circle cx="{:.1}" cy="{:.1}" r="{r:.1}" fill="{color}" fill-opacity="0.92" stroke="{stroke}" stroke-width="{sw:.1}"/>{inner}</g>"##,
+                xml_escape(&title),
+                pt.cx,
+                pt.cy
+            );
+        }
+    }
+
+    // Collision-avoiding label placement for all plotted points.
+    let mut boxes: Vec<(f64, f64, f64, f64)> = Vec::with_capacity(points.len());
+    // Seed obstacle boxes around markers so labels don't sit directly on dots.
+    for pt in &points {
+        boxes.push((pt.cx - 8.0, pt.cy - 8.0, pt.cx + 8.0, pt.cy + 8.0));
+    }
+    for pt in &points {
+        let short = short_model(&pt.er.record.model)
+            .replace("-Instruct-2512", "-Inst")
+            .replace("-instruct", "-inst")
+            .replace("Inkling-2-Mini-Base", "Inkling-2-Mini-B");
+        let label = if pt.quant != "bf16" {
+            format!("{short} ({})", pt.quant)
+        } else {
+            short
+        };
+        let approx_w = label.chars().count() as f64 * 5.6 + 6.0;
+        let lbl_h = 12.0_f64;
+        let candidates: [(f64, f64, &str); 10] = [
+            (10.0, -4.0, "start"),
+            (-10.0, -4.0, "end"),
+            (0.0, -14.0, "middle"),
+            (0.0, 18.0, "middle"),
+            (10.0, -16.0, "start"),
+            (-10.0, -16.0, "end"),
+            (10.0, 16.0, "start"),
+            (-10.0, 16.0, "end"),
+            (-12.0, -28.0, "end"),
+            (-12.0, 28.0, "end"),
+        ];
+        let mut best = (pt.cx + 10.0, pt.cy + 4.0, "start", f64::INFINITY);
+        let mut best_rect = (0.0, 0.0, 0.0, 0.0);
+        for (dx, dy, anchor) in candidates {
+            let tx = pt.cx + dx;
+            let ty = pt.cy + dy;
+            let (x0, x1) = match anchor {
+                "end" => (tx - approx_w, tx),
+                "middle" => (tx - approx_w / 2.0, tx + approx_w / 2.0),
+                _ => (tx, tx + approx_w),
+            };
+            let y0 = ty - lbl_h + 2.0;
+            let y1 = ty + 2.0;
+            let mut penalty = 0.0_f64;
+            if x0 < pad_l + 2.0 {
+                penalty += (pad_l + 2.0 - x0) * 8.0;
+            }
+            if x1 > pad_l + plot_w - 2.0 {
+                penalty += (x1 - (pad_l + plot_w - 2.0)) * 8.0;
+            }
+            if y0 < pad_t + 2.0 {
+                penalty += (pad_t + 2.0 - y0) * 8.0;
+            }
+            if y1 > pad_t + plot_h - 2.0 {
+                penalty += (y1 - (pad_t + plot_h - 2.0)) * 8.0;
+            }
+            for &(bx0, by0, bx1, by1) in &boxes {
+                let ox = (x1.min(bx1) - x0.max(bx0)).max(0.0);
+                let oy = (y1.min(by1) - y0.max(by0)).max(0.0);
+                if ox > 0.0 && oy > 0.0 {
+                    penalty += 250.0 + ox * oy;
+                }
+            }
+            penalty += dx.hypot(dy) * 0.1;
+            if penalty < best.3 {
+                best = (tx, ty, anchor, penalty);
+                best_rect = (x0, y0, x1, y1);
+            }
+        }
+        let (tx, ty, anchor, _) = best;
+        boxes.push(best_rect);
+        let fill = if pt.er.on_pareto_frontier {
+            "#fef3c7"
+        } else {
+            "#d1d5db"
+        };
+        let _ = writeln!(
+            s,
+            r##"<text x="{tx:.1}" y="{ty:.1}" fill="{fill}" text-anchor="{anchor}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">{}</text>"##,
+            xml_escape(&label)
+        );
+    }
+
+    s.push_str("</svg>\n");
+    s
+}
+
+/// 6. Standalone compact `880×236` dark-theme GitHub profile summary hero card.
+pub fn render_profile_card_svg(index: &LeaderboardIndex) -> String {
+    let width = 880_u32;
+    let height = 236_u32;
+
+    let matrix_label = match index.launch_matrix {
+        Some(ref ms) => format!("{}/{}", ms.covered_models, ms.total_models),
+        None => "-".to_string(),
+    };
+    let top_mal_rec = index
+        .records
+        .iter()
+        .filter_map(|r| r.record.malleability_per_tv.map(|m| (m, r)))
+        .max_by(|a, b| a.0.total_cmp(&b.0));
+    let (best_mal, top_mal_model) = match top_mal_rec {
+        Some((m, r)) => (m, short_model(&r.record.model)),
+        None => (0.0, "-".to_string()),
+    };
+
+    // Derive Gemma 4 4B -> 12B jump dynamically from records.
+    let gemma_4b = index
+        .records
+        .iter()
+        .filter(|r| {
+            r.record.model.eq_ignore_ascii_case("google/gemma-4-E4B")
+                && r.record.task == "tpl1_novel_dsl"
+                && r.record.track.as_deref() == Some("standard-v1")
+        })
+        .max_by(|a, b| {
+            a.record
+                .error_reduction_ratio
+                .total_cmp(&b.record.error_reduction_ratio)
+        });
+    let gemma_12b = index
+        .records
+        .iter()
+        .filter(|r| {
+            r.record.model.eq_ignore_ascii_case("google/gemma-4-12B")
+                && r.record.task == "tpl1_novel_dsl"
+                && r.record.track.as_deref() == Some("standard-v1")
+        })
+        .max_by(|a, b| {
+            a.record
+                .error_reduction_ratio
+                .total_cmp(&b.record.error_reduction_ratio)
+        });
+    let (gemma_val, gemma_sub) = match (gemma_4b, gemma_12b) {
+        (Some(r4), Some(r12)) => {
+            let e4 = r4.record.error_reduction_ratio * 100.0;
+            let e12 = r12.record.error_reduction_ratio * 100.0;
+            (
+                format!("{:+.1} pp", e12 - e4),
+                format!("ERR {e4:.1}% → {e12:.1}%"),
+            )
+        }
+        _ => ("pending".to_string(), "tpl1 base scaling".to_string()),
+    };
+
+    let mut pareto_recs: Vec<&EnrichedRecord> = index
+        .records
+        .iter()
+        .filter(|r| r.on_pareto_frontier)
+        .collect();
+    pareto_recs.sort_by(|a, b| {
+        b.record
+            .malleability_per_tv
+            .unwrap_or(f64::NEG_INFINITY)
+            .total_cmp(&a.record.malleability_per_tv.unwrap_or(f64::NEG_INFINITY))
+    });
+
+    let mut s = String::with_capacity(8192);
+    let _ = writeln!(
+        s,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="trialproof live benchmark summary card">"#
+    );
+    s.push_str(
+        r##"<defs>
+  <linearGradient id="pcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0b0f17"/>
+    <stop offset="55%" stop-color="#0f1520"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+  <linearGradient id="pcAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#f59e0b"/>
+    <stop offset="50%" stop-color="#2dd4bf"/>
+    <stop offset="100%" stop-color="#60a5fa"/>
+  </linearGradient>
+</defs>
+<rect width="880" height="236" rx="14" fill="url(#pcBg)" stroke="#243041" stroke-width="1"/>
+<rect x="0" y="0" width="880" height="4" rx="2" fill="url(#pcAccent)"/>
+<text x="24" y="34" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.02em">trial<tspan fill="#f59e0b">proof</tspan></text>
+<text x="140" y="32" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Open-Weight Model Malleability Benchmark · CN / US / EU</text>
+<rect x="652" y="16" width="90" height="22" rx="11" fill="#131b28" stroke="#283549" stroke-width="1"/>
+<text x="697" y="30.5" fill="#d1d5db" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">TPL-1 DSL</text>
+<rect x="750" y="16" width="106" height="22" rx="11" fill="#131b28" stroke="#283549" stroke-width="1"/>
+<text x="803" y="30.5" fill="#2dd4bf" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">zero-CDN live</text>
+"##,
+    );
+
+    let runs_sub = if index.verified_receipt_count > 0 {
+        format!(
+            "{} rec · {} seal · {} dev",
+            index.verified_receipt_count, index.sealed_paired_count, index.dev_screening_count
+        )
+    } else {
+        format!(
+            "{} sealed · {} dev",
+            index.sealed_paired_count, index.dev_screening_count
+        )
+    };
+    let kpis: [(&str, String, String, &str); 4] = [
+        (
+            "VERIFIED RUNS",
+            index.record_count.to_string(),
+            runs_sub,
+            "#f3f4f6",
+        ),
+        (
+            "LAUNCH MATRIX",
+            matrix_label,
+            "3 tiers · Apache / MIT".to_string(),
+            "#2dd4bf",
+        ),
+        (
+            "PEAK MALLEABILITY",
+            format!("{best_mal:.1}"),
+            format!("pts/TV · {top_mal_model}"),
+            "#f59e0b",
+        ),
+        ("GEMMA 4 4B → 12B", gemma_val, gemma_sub, "#60a5fa"),
+    ];
+    for (i, (label, val, sub, color)) in kpis.iter().enumerate() {
+        let x = 24.0 + i as f64 * 211.0;
+        let _ = writeln!(
+            s,
+            r##"<rect x="{x:.1}" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>"##
+        );
+        let _ = writeln!(
+            s,
+            r##"<text x="{:.1}" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">{label}</text>"##,
+            x + 14.0
+        );
+        let _ = writeln!(
+            s,
+            r##"<text x="{:.1}" y="97" fill="{color}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">{val}</text>"##,
+            x + 14.0
+        );
+        let _ = writeln!(
+            s,
+            r##"<text x="{:.1}" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">{sub}</text>"##,
+            x + 14.0
+        );
+    }
+
+    // Bottom left: Top Pareto Winners.
+    let _ = writeln!(
+        s,
+        r##"<rect x="24" y="130" width="410" height="78" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
+<text x="38" y="148" fill="#f59e0b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">TOP PARETO WINNERS ({} FRONTIER RUNS)</text>"##,
+        index.pareto_frontier_ids.len()
+    );
+    for (idx, er) in pareto_recs.iter().take(3).enumerate() {
+        let y = 166.0 + idx as f64 * 17.0;
+        let model = short_model(&er.record.model);
+        let task = er
+            .record
+            .task
+            .replace("tpl1_novel_dsl", "tpl1")
+            .replace("text2sql_heldout", "sql-ho");
+        let mal = er.record.malleability_per_tv.unwrap_or(0.0);
+        let _ = writeln!(
+            s,
+            r##"<circle cx="42" cy="{:.1}" r="2.6" fill="#f59e0b"/><text x="51" y="{y:.1}" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{}</text><text x="278" y="{y:.1}" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">{}</text><text x="420" y="{y:.1}" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">{mal:.1} pts/TV</text>"##,
+            y - 3.0,
+            xml_escape(&model),
+            xml_escape(&task)
+        );
+    }
+
+    // Bottom right: Live Crystallization Gaps.
+    let _ = writeln!(
+        s,
+        r##"<rect x="446" y="130" width="410" height="78" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
+<text x="460" y="148" fill="#60a5fa" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">CRYSTALLIZATION GAPS ({} PAIRS · BASE - INST ERR)</text>"##,
+        index.crystallization_gaps.len()
+    );
+    for (idx, gap) in index.crystallization_gaps.iter().take(4).enumerate() {
+        let col = idx % 2;
+        let row = idx / 2;
+        let gx = 460.0 + col as f64 * 194.0;
+        let gy = 158.0 + row as f64 * 22.0;
+        let gap_pct = gap.crystallization_gap * 100.0;
+        let gap_color = if gap_pct > 5.0 {
+            "#f87171"
+        } else if gap_pct < -5.0 {
+            "#2dd4bf"
+        } else {
+            "#f59e0b"
+        };
+        let gap_str = if gap_pct.abs() < 0.05 {
+            "0.0%".to_string()
+        } else {
+            format!("{gap_pct:+.1}%")
+        };
+        let fam = short_family(&gap.model_family);
+        let _ = writeln!(
+            s,
+            r##"<rect x="{gx:.1}" y="{gy:.1}" width="184" height="18" rx="4" fill="#121a28" stroke="#233044" stroke-width="0.8"/>
+<text x="{:.1}" y="{:.1}" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2">{}</text>
+<text x="{:.1}" y="{:.1}" fill="{gap_color}" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2" font-weight="700">{gap_str}</text>"##,
+            gx + 7.0,
+            gy + 12.2,
+            xml_escape(&fam),
+            gx + 177.0,
+            gy + 12.2
+        );
+    }
+
+    s.push_str(
+        r##"<text x="24" y="224" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">david-engelmann.github.io/trialproof · trialproof-run-v1</text>
+<text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 512-anchor TV drift</text>
+</svg>
+"##,
+    );
+    s
+}
 /// Render the self-contained, zero-CDN interactive HTML5 leaderboard page.
 pub fn render_index_html(index: &LeaderboardIndex) -> String {
     let data_json = serde_json::to_string(index)
         .expect("serialize index")
         .replace("</", "<\\/");
     let frontier_svg = render_malleability_svg(&index.records);
+    let scaling_svg = render_scaling_curve_svg(&index.records, index.launch_matrix.as_ref());
     let ladder_svg = render_gain_ladder_svg(&index.records);
     let matrix_svg = render_region_matrix_svg(index.launch_matrix.as_ref());
     let ch_svg = render_crystallization_headroom_svg(&index.records);
+    let profile_svg = render_profile_card_svg(index);
+    let matrix_total = index
+        .launch_matrix
+        .as_ref()
+        .map(|ms| ms.total_models)
+        .unwrap_or(0);
 
     let best_mal = index
         .records
@@ -867,6 +1532,15 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
   .reg-CN { color: var(--amber); border-color: rgba(245,158,11,0.35); }
   .reg-US { color: var(--blue); border-color: rgba(96,165,250,0.35); }
   .reg-EU { color: var(--purple); border-color: rgba(167,139,250,0.35); }
+  .quant-badge { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel-2); }
+  .quant-bf16 { color: #94a3b8; border-color: rgba(148,163,184,0.35); background: rgba(148,163,184,0.08); }
+  .quant-modelopt { color: var(--amber); border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+  .quant-mxfp4 { color: var(--purple); border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.12); }
+  .regime-badge { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
+  .regime-freeze { color: var(--red); border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); }
+  .regime-instruct { color: var(--teal); border-color: rgba(45,212,191,0.45); background: rgba(45,212,191,0.1); }
+  .regime-parity { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); }
+  .regime-flat { color: var(--muted); border-color: var(--line); background: #0c1118; }
   .grade { display: inline-block; min-width: 28px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); }
   .picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 12px; }
   .picker-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -921,11 +1595,15 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
     html.push_str(r##"  <section class="charts"><div class="card">"##);
     html.push_str(&frontier_svg);
     html.push_str(r##"</div><div class="card">"##);
+    html.push_str(&scaling_svg);
+    html.push_str(r##"</div><div class="card">"##);
     html.push_str(&ladder_svg);
     html.push_str(r##"</div><div class="card">"##);
     html.push_str(&matrix_svg);
     html.push_str(r##"</div><div class="card">"##);
     html.push_str(&ch_svg);
+    html.push_str(r##"</div><div class="card"><h2>Shareable Profile Summary Card (<code>assets/profile-card.svg</code>)</h2>"##);
+    html.push_str(&profile_svg);
     html.push_str(r##"</div></section>
 
   <section class="card">
@@ -950,6 +1628,7 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <select id="region-filter" aria-label="Filter by region"><option value="all">All Regions</option><option value="CN">CN</option><option value="US">US</option><option value="EU">EU</option></select>
+        <select id="regime-filter" aria-label="Filter by regime"><option value="all">All Regimes</option><option value="rlvr">rlvr</option><option value="sft">sft</option><option value="hybrid">hybrid</option></select>
         <select id="split-filter" aria-label="Filter by split"><option value="all">All Splits</option><option value="test">Sealed test only</option><option value="dev">Dev screening only</option></select>
         <select id="sort-key" aria-label="Sort runs"><option value="malleability">Sort: Malleability (d/TV)</option><option value="gain">Sort: Paired Gain (pts)</option><option value="err">Sort: ERR</option><option value="tv">Sort: Lowest TV</option><option value="speed">Sort: tok/s</option></select>
         <input type="search" id="search-box" placeholder="Search model, task..."/>
@@ -973,11 +1652,32 @@ pub fn render_index_html(index: &LeaderboardIndex) -> String {
   </section>
 
   <section class="card">
-    <h2>Opening Launch Roster Coverage (Tier 1 &amp; Tier 2 · CN / US / EU)</h2>
-    <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px;">All 16 permissive open-weight checkpoints scheduled for the two-tier launch benchmark across <code>text2sql</code>, <code>code_mbpp</code>, and zero-contamination <code>tpl1_novel_dsl</code>.</p>
+    <h2>Crystallization Gaps (Base vs. Instruct Pairs)</h2>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px;">Measures post-training plasticity retention on identical <code>(task, split)</code> evaluations: <code>Gap = ERR(Base) - ERR(Instruct)</code>. Positive values indicate RL freezing in the instruct checkpoint; negative values indicate instruct advantage.</p>
     <table>
       <thead>
-        <tr><th>Model</th><th>Region / Lab</th><th>Tier</th><th>Variant</th><th>License</th><th style="text-align:right">VRAM</th><th>Status</th></tr>
+        <tr>
+          <th>Model Family</th>
+          <th>Task</th>
+          <th style="text-align:right">Base ERR</th>
+          <th style="text-align:right">Instruct ERR</th>
+          <th style="text-align:right">Gap (Base - Inst)</th>
+          <th>Regime Classification</th>
+        </tr>
+      </thead>
+      <tbody id="gap-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Opening Launch Roster Coverage (Three-Tier · CN / US / EU)</h2>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px;">All <span id="matrix-total-count">"##);
+    let _ = write!(html, "{matrix_total}");
+    html.push_str(
+        r##"</span> permissive open-weight checkpoints scheduled for the three-tier launch benchmark across <code>text2sql</code>, <code>code_mbpp</code>, and zero-contamination <code>tpl1_novel_dsl</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Region / Lab</th><th>Tier</th><th>Variant</th><th>Quant</th><th>License</th><th style="text-align:right">VRAM</th><th>Status</th></tr>
       </thead>
       <tbody id="matrix-rows"></tbody>
     </table>
@@ -1015,12 +1715,28 @@ ELSE =&gt; CLAMP 20 250</div>
 <script>
 (() => {
   const index = JSON.parse(document.getElementById("trialproof-data").textContent);
+  const DATA = index;
   let activeTier = "all";
   let expandedId = null;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const fmt = (v, d=2) => (v === null || v === undefined || !Number.isFinite(v)) ? "-" : v.toFixed(d);
   const tierLabel = (t) => ({ verified_receipt: "Verified Receipt", sealed_paired: "Sealed Paired", dev_screening: "Dev Screening", queued: "Queued" }[t] || t);
+  const matrixQuantByModel = {};
+  if (DATA.launch_matrix && Array.isArray(DATA.launch_matrix.rows)) {
+    for (const row of DATA.launch_matrix.rows) {
+      if (row.spec && row.spec.model && row.spec.quant_format) {
+        matrixQuantByModel[row.spec.model.toLowerCase()] = row.spec.quant_format;
+      }
+    }
+  }
+  const resolveQuant = (model, explicit) => explicit || matrixQuantByModel[(model || "").toLowerCase()] || null;
+  const quantBadge = (q) => {
+    if (!q) return "";
+    const low = String(q).toLowerCase();
+    const cls = (low === "modelopt" || low === "mxfp4" || low === "bf16") ? `quant-${low}` : "quant-bf16";
+    return `<span class="quant-badge ${cls}">${esc(q)}</span>`;
+  };
 
   function sortRecords(list, key) {
     const copy = list.slice();
@@ -1042,6 +1758,7 @@ ELSE =&gt; CLAMP 20 250</div>
   function render() {
     const split = document.getElementById("split-filter").value;
     const region = document.getElementById("region-filter").value;
+    const regime = document.getElementById("regime-filter").value;
     const sortKey = document.getElementById("sort-key").value;
     const q = document.getElementById("search-box").value.trim().toLowerCase();
 
@@ -1049,8 +1766,10 @@ ELSE =&gt; CLAMP 20 250</div>
       if (activeTier !== "all" && er.tier !== activeTier) return false;
       if (split !== "all" && er.record.split !== split) return false;
       if (region !== "all" && (er.record.region || "") !== region) return false;
+      if (regime !== "all" && (er.record.regime || "rlvr") !== regime) return false;
       if (q) {
-        const hay = [er.record.model, er.record.task, er.record.framework, er.record.lab, er.id].join(" ").toLowerCase();
+        const qfmt = resolveQuant(er.record.model, er.record.quant_format) || "";
+        const hay = [er.record.model, er.record.task, er.record.framework, er.record.lab, er.id, qfmt].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1062,6 +1781,7 @@ ELSE =&gt; CLAMP 20 250</div>
       const r = er.record;
       const star = er.on_pareto_frontier ? ' <span style="color:var(--amber)" title="Pareto frontier">★</span>' : "";
       const regBadge = r.region ? `<span class="reg-badge reg-${esc(r.region)}">${esc(r.region)}</span> ` : "";
+      const qBadge = quantBadge(resolveQuant(r.model, r.quant_format));
       const retSummary = r.retention
         ? Object.entries(r.retention).map(([k, v]) => `${esc(k)}: ${v.delta_pts >= 0 ? "+" : ""}${fmt(v.delta_pts, 1)} pts`).join(" · ")
         : "none";
@@ -1069,7 +1789,7 @@ ELSE =&gt; CLAMP 20 250</div>
         ? `${esc(r.reference_model.model)} (${fmt(r.reference_model.accuracy * 100, 2)}%, ${fmt((r.reference_model.gap_closed_frac ?? 0) * 100, 1)}% gap closed)`
         : "none";
       const row = `<tr class="data-row" data-id="${esc(er.id)}">
-        <td><strong>${esc(r.model)}</strong>${star}<div class="mono" style="font-size:11px;color:var(--muted)">${regBadge}${esc(r.framework || "unknown")} · n=${r.n}</div></td>
+        <td><strong>${esc(r.model)}</strong>${star}<div class="mono" style="font-size:11px;color:var(--muted)">${regBadge}${qBadge ? qBadge + " " : ""}${esc(r.framework || "unknown")} · n=${r.n}</div></td>
         <td>${esc(r.task)}<div class="mono" style="font-size:11px;color:var(--muted)">${esc(r.split)} · ${esc(r.regime || "rlvr")}</div></td>
         <td class="num">${fmt(r.base_accuracy * 100, 2)}% -> ${fmt(r.cand_accuracy * 100, 2)}% <strong style="color:${r.delta_pts >= 0 ? "var(--green)" : "var(--red)"}">(${r.delta_pts >= 0 ? "+" : ""}${fmt(r.delta_pts, 2)})</strong></td>
         <td class="num">${fmt(r.error_reduction_ratio * 100, 1)}%</td>
@@ -1100,10 +1820,57 @@ ELSE =&gt; CLAMP 20 250</div>
     });
   }
 
+  function renderGaps() {
+    const body = document.getElementById("gap-rows");
+    const gaps = DATA.crystallization_gaps || [];
+    if (gaps.length === 0) {
+      body.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No base-vs-instruct pairs measured yet.</td></tr>';
+      return;
+    }
+    const byId = {};
+    for (const er of DATA.records) byId[er.id] = er;
+    const sorted = gaps.slice().sort((a, b) => Math.abs(b.crystallization_gap) - Math.abs(a.crystallization_gap));
+    body.innerHTML = sorted.map((g) => {
+      const gapPct = g.crystallization_gap * 100;
+      const baseRec = byId[g.base_run_id];
+      const runRegime = baseRec?.record?.regime || "rlvr";
+      let cls = "regime-parity";
+      let label = "Near Parity";
+      let gapColor = "var(--amber)";
+      if (gapPct > 5.0) {
+        cls = "regime-freeze";
+        label = "RL Freezing";
+        gapColor = "var(--red)";
+      } else if (gapPct < -5.0) {
+        cls = "regime-instruct";
+        label = "Instruct Advantage";
+        gapColor = "var(--teal)";
+      } else if (g.base_err >= 0.9 && g.instruct_err >= 0.9) {
+        cls = "regime-parity";
+        label = "Parity (Both Solved)";
+        gapColor = "var(--amber)";
+      } else if (g.base_err <= 0.1 && g.instruct_err <= 0.1) {
+        cls = "regime-flat";
+        label = "Parity (Both Flat)";
+        gapColor = "var(--muted)";
+      }
+      const gapText = Math.abs(gapPct) < 0.05 ? "0.0%" : `${gapPct >= 0 ? "+" : ""}${fmt(gapPct, 1)}%`;
+      const qBadge = quantBadge(baseRec ? resolveQuant(baseRec.record.model, baseRec.record.quant_format) : null);
+      return `<tr>
+        <td class="mono"><strong>${esc(g.model_family)}</strong>${qBadge ? " " + qBadge : ""}</td>
+        <td class="mono">${esc(g.task)} <span style="color:var(--muted);font-size:11px">(${esc(g.split)})</span></td>
+        <td class="num">${fmt(g.base_err * 100, 1)}%</td>
+        <td class="num">${fmt(g.instruct_err * 100, 1)}%</td>
+        <td class="num" style="color:${gapColor};font-weight:700">${gapText}</td>
+        <td><span class="regime-badge ${cls}">${esc(label)}</span> <span class="quant-badge">${esc(runRegime)}</span></td>
+      </tr>`;
+    }).join("");
+  }
+
   function renderMatrix() {
     const body = document.getElementById("matrix-rows");
     const ms = index.launch_matrix;
-    if (!ms) { body.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No matrix loaded</td></tr>'; return; }
+    if (!ms) { body.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">No matrix loaded</td></tr>'; return; }
     body.innerHTML = ms.rows.map((row) => {
       const s = row.spec;
       const tierTxt = s.tier_class.startsWith("tier1") ? "Tier 1" : (s.tier_class.startsWith("tier2") ? "Tier 2" : "Tier 3");
@@ -1113,6 +1880,7 @@ ELSE =&gt; CLAMP 20 250</div>
         <td><span class="reg-badge reg-${esc(s.region)}">${esc(s.region)}</span> ${esc(s.lab)}</td>
         <td class="mono">${tierTxt} (${fmt(s.params_b, 1)}B)</td>
         <td class="mono">${esc(s.variant)}</td>
+        <td>${quantBadge(s.quant_format || "bf16")}</td>
         <td class="mono">${esc(s.license)}</td>
         <td class="num">${s.min_vram_gb} GB</td>
         <td><span class="tier tier-${esc(cls)}">${esc(tierLabel(row.status))}</span></td>
@@ -1162,7 +1930,7 @@ ELSE =&gt; CLAMP 20 250</div>
       render();
     });
   });
-  ["region-filter", "split-filter", "sort-key"].forEach((id) => document.getElementById(id).addEventListener("change", render));
+  ["region-filter", "regime-filter", "split-filter", "sort-key"].forEach((id) => document.getElementById(id).addEventListener("change", render));
   document.getElementById("search-box").addEventListener("input", render);
   ["pk-vram", "pk-region", "pk-tier", "pk-forget"].forEach((id) => document.getElementById(id).addEventListener("change", renderPicker));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
@@ -1191,6 +1959,7 @@ ELSE =&gt; CLAMP 20 250</div>
   });
 
   render();
+  renderGaps();
   renderMatrix();
   renderPicker();
 })();
@@ -1282,24 +2051,30 @@ pub fn build_site(
     let data_path = out_dir.join("data.json");
     let index_path = out_dir.join("index.html");
     let frontier_path = assets_dir.join("malleability-frontier.svg");
+    let scaling_path = assets_dir.join("scaling-curve.svg");
     let ladder_path = assets_dir.join("gain-ladder.svg");
     let matrix_path = assets_dir.join("region-matrix.svg");
     let ch_path = assets_dir.join("crystallization-headroom.svg");
+    let profile_path = assets_dir.join("profile-card.svg");
 
     let data_json = serde_json::to_string_pretty(&index).expect("serialize index") + "\n";
     let html = render_index_html(&index);
     let frontier_svg = render_malleability_svg(&index.records);
+    let scaling_svg = render_scaling_curve_svg(&index.records, index.launch_matrix.as_ref());
     let ladder_svg = render_gain_ladder_svg(&index.records);
     let matrix_svg = render_region_matrix_svg(index.launch_matrix.as_ref());
     let ch_svg = render_crystallization_headroom_svg(&index.records);
+    let profile_svg = render_profile_card_svg(&index);
 
     fs::write(&data_path, data_json).map_err(|e| format!("write data.json: {e}"))?;
     fs::write(&index_path, html).map_err(|e| format!("write index.html: {e}"))?;
     fs::write(&frontier_path, frontier_svg)
         .map_err(|e| format!("write malleability-frontier.svg: {e}"))?;
+    fs::write(&scaling_path, scaling_svg).map_err(|e| format!("write scaling-curve.svg: {e}"))?;
     fs::write(&ladder_path, ladder_svg).map_err(|e| format!("write gain-ladder.svg: {e}"))?;
     fs::write(&matrix_path, matrix_svg).map_err(|e| format!("write region-matrix.svg: {e}"))?;
     fs::write(&ch_path, ch_svg).map_err(|e| format!("write crystallization-headroom.svg: {e}"))?;
+    fs::write(&profile_path, profile_svg).map_err(|e| format!("write profile-card.svg: {e}"))?;
 
     Ok(SiteBuildSummary {
         out_dir: out_dir.to_path_buf(),
@@ -1310,9 +2085,11 @@ pub fn build_site(
             index_path,
             data_path,
             frontier_path,
+            scaling_path,
             ladder_path,
             matrix_path,
             ch_path,
+            profile_path,
         ],
     })
 }

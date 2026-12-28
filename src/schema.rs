@@ -147,6 +147,9 @@ pub struct TrialproofRecord {
     pub schlieren_diff: Option<SchlierenDiff>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quantization_fidelity: Option<QuantizationFidelity>,
+    /// Checkpoint weight precision / quantization format (e.g. `bf16`, `modelopt`, `mxfp4`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quant_format: Option<String>,
 }
 
 fn default_vote_n() -> usize {
@@ -316,6 +319,9 @@ pub struct LaunchModelSpec {
     pub variant: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub paired_counterpart: Option<String>,
+    /// Checkpoint weight precision / quantization format (e.g. `bf16`, `modelopt`, `mxfp4`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quant_format: Option<String>,
     #[serde(default)]
     pub notes: String,
 }
