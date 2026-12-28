@@ -56,7 +56,9 @@ export function CrystallizationPage({ navigate }: CrystallizationPageProps) {
     { label: "gemma-4-E4B-it (std)", id: "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1" },
     { label: "gemma-4-E4B-it (open-v1)", id: "gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1" },
     { label: "gemma-4-12B (base)", id: "gemma-4-12b_tpl1_novel_dsl_standard-v1" },
-    { label: "gemma-4-12B-it", id: "gemma-4-12b-it_tpl1_novel_dsl_standard-v1" },
+    { label: "gemma-4-12B (open-v1)", id: "gemma-4-12b-klguard_tpl1_novel_dsl_open-v1" },
+    { label: "gemma-4-12B-it (std)", id: "gemma-4-12b-it_tpl1_novel_dsl_standard-v1" },
+    { label: "gemma-4-12B-it (open-v1)", id: "gemma-4-12b-it-klguard_tpl1_novel_dsl_open-v1" },
   ]
     .map((x) => ({ label: x.label, entry: RECORD_BY_ID.get(x.id) }))
     .filter((x): x is { label: string; entry: NonNullable<typeof x.entry> } => x.entry != null);
@@ -65,7 +67,7 @@ export function CrystallizationPage({ navigate }: CrystallizationPageProps) {
   const chartW = 920;
   const chartH = 290;
   const padL = 56;
-  const padR = 24;
+  const padR = 56;
   const padT = 28;
   const padB = 64;
   const plotW = chartW - padL - padR;
