@@ -1,19 +1,26 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 23,
+  "record_count": 31,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 20,
+  "sealed_paired_count": 28,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
-    "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
-    "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
-    "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
-    "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
-    "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
+    "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
+    "qwen3-8b_tpl1_novel_dsl_standard-v1",
     "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1"
   ],
   "crystallization_gaps": [
+    {
+      "model_family": "google/gemma-4-12b",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "gemma-4-12b_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
+      "base_err": 1.0,
+      "instruct_err": 1.0,
+      "crystallization_gap": 0.0
+    },
     {
       "model_family": "google/gemma-4-e4b",
       "task": "tpl1_novel_dsl",
@@ -45,6 +52,26 @@
       "crystallization_gap": 0.0
     },
     {
+      "model_family": "qwen/qwen3.5-9b",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "qwen3.5-9b_tpl1_novel_dsl_standard-v1",
+      "base_err": 1.0,
+      "instruct_err": 1.0,
+      "crystallization_gap": 0.0
+    },
+    {
+      "model_family": "swiss-ai/apertus-8b-2509",
+      "task": "tpl1_novel_dsl",
+      "split": "test",
+      "base_run_id": "apertus-8b-2509_tpl1_novel_dsl_standard-v1",
+      "instruct_run_id": "apertus-8b-instruct-2509_tpl1_novel_dsl_standard-v1",
+      "base_err": 0.0,
+      "instruct_err": 0.746835,
+      "crystallization_gap": -0.746835
+    },
+    {
       "model_family": "thinkingmachines/inkling-2-mini",
       "task": "tpl1_novel_dsl",
       "split": "test",
@@ -58,8 +85,8 @@
   "launch_matrix": {
     "suite": "suite-v1",
     "total_models": 23,
-    "covered_models": 14,
-    "queued_models": 9,
+    "covered_models": 22,
+    "queued_models": 1,
     "regions": {
       "CN": 7,
       "EU": 4,
@@ -329,9 +356,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 77.0,
+        "best_malleability": 2079.8412,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -348,9 +381,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 CN Base half of Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 14.0,
+        "best_malleability": 185.4493,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -367,9 +406,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 CN Instruct half of Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 24.8,
+        "best_malleability": 295.8675,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -385,9 +430,15 @@
           "quant_format": "bf16",
           "notes": "Fully open pretraining and midtraining science baseline."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": -12.6,
+        "best_malleability": -198.888,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -403,9 +454,15 @@
           "quant_format": "bf16",
           "notes": "Enterprise governance-oriented workstation baseline."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 6.2,
+        "best_malleability": 84.2498,
+        "best_grade": "B",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -465,9 +522,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 US Gemma 4 Instruct half of Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 51.6,
+        "best_malleability": 1448.9417,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -484,9 +547,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 EU Base half of Swiss AI Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 0.0,
+        "best_malleability": 0.0,
+        "best_grade": "D",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -503,9 +572,15 @@
           "quant_format": "bf16",
           "notes": "Tier 2 EU Instruct half of Swiss AI Crystallization Gap pair."
         },
-        "status": "queued",
-        "run_count": 0,
-        "domains_covered": []
+        "status": "sealed_paired",
+        "run_count": 1,
+        "domains_covered": [
+          "tpl1_novel_dsl"
+        ],
+        "best_gain_pts": 35.4,
+        "best_malleability": 907.5841,
+        "best_grade": "A+",
+        "best_tier": "sealed_paired"
       },
       {
         "spec": {
@@ -744,6 +819,122 @@
       }
     },
     {
+      "id": "qwen3-8b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "4ecd3d99e2b6efabf7a356cd865a2a7a8f61bc13d58ab682164161fd436c293c",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.195255,
+        0.268862
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 40.8725,
+      "recomputed_mcnemar_p": 2.5379418373157033e-116,
+      "recomputed_e_value": 8.804069864959318e+87,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-8b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-8B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.23,
+        "cand_accuracy": 1.0,
+        "delta_pts": 77.0,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.037022,
+        "kl_vs_base": 0.622906,
+        "malleability_per_tv": 2079.8412,
+        "pinsker_looseness_x": 15.074,
+        "base_tokens_per_s": 200.78,
+        "cand_tokens_per_s": 120.94,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 40.872548457263015,
+          "mcnemar_p": 2.5379418373157033e-116,
+          "e_value": 8.804069864959318e+87,
+          "discordant_gain": 385,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "qwen3-8b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "023905bf5f0d5a772680f57293b86c0016008636a4eb94048923874ca35ed3ce",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.440485,
+        0.527759
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 23.0649,
+      "recomputed_mcnemar_p": 4.318084277547232e-78,
+      "recomputed_e_value": 4.7606961671737775e+58,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-12B-it",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.484,
+        "cand_accuracy": 1.0,
+        "delta_pts": 51.6,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.035612,
+        "kl_vs_base": 0.463279,
+        "malleability_per_tv": 1448.9417,
+        "pinsker_looseness_x": 13.515,
+        "base_tokens_per_s": 117.96,
+        "cand_tokens_per_s": 71.83,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 23.064946033693424,
+          "mcnemar_p": 4.318084277547232e-78,
+          "e_value": 4.760696167173778e+58,
+          "discordant_gain": 258,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 12.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "967868200e0e326b05dc88bf0eeee0c82f850d59a0f103c0f7479c9cba6d8538",
       "tier": "sealed_paired",
@@ -859,6 +1050,64 @@
       }
     },
     {
+      "id": "apertus-8b-instruct-2509_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "023cdf76aa4335f8f93b39d9919de59320ad8894d7593ef10f956aa5fc6c6bdb",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.482202,
+        0.569402
+      ],
+      "cand_ci95": [
+        0.84858,
+        0.905625
+      ],
+      "recomputed_z": 16.5362,
+      "recomputed_mcnemar_p": 1.0440487148797755e-53,
+      "recomputed_e_value": 1.0263791796195945e+40,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "apertus-8b-instruct-2509_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "swiss-ai/Apertus-8B-Instruct-2509",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.526,
+        "cand_accuracy": 0.88,
+        "delta_pts": 35.4,
+        "error_reduction_ratio": 0.746835,
+        "tv_vs_base": 0.039005,
+        "kl_vs_base": 0.032718,
+        "malleability_per_tv": 907.5841,
+        "pinsker_looseness_x": 3.279,
+        "base_tokens_per_s": 198.9,
+        "cand_tokens_per_s": 124.41,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 16.536197278499,
+          "mcnemar_p": 1.0440487148797755e-53,
+          "e_value": 1.0263791796195944e+40,
+          "discordant_gain": 177,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "apertus-8b-instruct-2509_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "EU",
+        "lab": "Swiss AI",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "a1efb4a2f81cd7821b096ae8738582dc7c3ba3927c6f6f4c8bafd1aaeb039f50",
       "tier": "sealed_paired",
@@ -874,7 +1123,7 @@
       "recomputed_mcnemar_p": 7.074749280333368e-74,
       "recomputed_e_value": 2.8273890122310994e+55,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -990,7 +1239,7 @@
       "recomputed_mcnemar_p": 4.861730685829067e-63,
       "recomputed_e_value": 1.4296324467486576e+47,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3-1.7b_tpl1-cispo_v2-turbo-r2.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1048,7 +1297,7 @@
       "recomputed_mcnemar_p": 4.527839539413406e-72,
       "recomputed_e_value": 1.1713644452891229e+54,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1381,6 +1630,64 @@
       }
     },
     {
+      "id": "qwen3.5-9b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "584bcb8e86b814a366e18ff7e374bddfdf6fb0e140ac73807849501e55a54c89",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.712322,
+        0.787836
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 12.8282,
+      "recomputed_mcnemar_p": 9.403954806578265e-38,
+      "recomputed_e_value": 6.273574785885821e+27,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3.5-9b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3.5-9B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.752,
+        "cand_accuracy": 1.0,
+        "delta_pts": 24.8,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.083821,
+        "kl_vs_base": 0.641911,
+        "malleability_per_tv": 295.8675,
+        "pinsker_looseness_x": 6.759,
+        "base_tokens_per_s": 157.35,
+        "cand_tokens_per_s": 131.78,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 12.828243441221186,
+          "mcnemar_p": 9.403954806578265e-38,
+          "e_value": 6.273574785885821e+27,
+          "discordant_gain": 124,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "qwen3.5-9b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 9.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
       "digest_blake3": "61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91",
       "tier": "sealed_paired",
@@ -1398,7 +1705,7 @@
       "min_retention_delta_pts": -7.4074,
       "retention_elasticity": -0.7084,
       "malleability_grade": "C",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3-0.6b_text2sql-heldout-r1_durer-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1463,6 +1770,64 @@
       }
     },
     {
+      "id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "03de39c00252af881a1c9ca22efd826044ad1062f71495267f2ca180db372bff",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.826833,
+        0.887677
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 9.0129,
+      "recomputed_mcnemar_p": 1.6940658945086082e-21,
+      "recomputed_e_value": 2256011560829825.5,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3.5-9B-Base",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.86,
+        "cand_accuracy": 1.0,
+        "delta_pts": 14.0,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.075492,
+        "kl_vs_base": 0.379535,
+        "malleability_per_tv": 185.4493,
+        "pinsker_looseness_x": 5.77,
+        "base_tokens_per_s": 167.49,
+        "cand_tokens_per_s": 135.16,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 9.012910636389089,
+          "mcnemar_p": 1.6940658945086082e-21,
+          "e_value": 2256011560829825.5,
+          "discordant_gain": 70,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 9.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
       "id": "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
       "digest_blake3": "372cabbec76847b4571eb2c85986ae5ea3e75f7ca7df73ffd4946f314176761d",
       "tier": "sealed_paired",
@@ -1478,7 +1843,7 @@
       "recomputed_mcnemar_p": 5.696306944797387e-8,
       "recomputed_e_value": 665511.1887356659,
       "malleability_grade": "A",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3-1.7b_sdpo-codelora-r3_v2-compound.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1518,6 +1883,64 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
         "track": "open-v1"
+      }
+    },
+    {
+      "id": "granite-4.2-8b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "1a8d4aa9be9b2df9b252ab27e0258eeb52aa3a4307e2cdd4f2375e931d0ef173",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.91334,
+        0.955981
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 5.7431,
+      "recomputed_mcnemar_p": 9.313225746154776e-10,
+      "recomputed_e_value": 2371300.0747532984,
+      "malleability_grade": "B",
+      "on_pareto_frontier": false,
+      "source_file": "granite-4.2-8b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "ibm-granite/granite-4.2-8b",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.938,
+        "cand_accuracy": 1.0,
+        "delta_pts": 6.2,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.073591,
+        "kl_vs_base": 1.5107,
+        "malleability_per_tv": 84.2498,
+        "pinsker_looseness_x": 11.81,
+        "base_tokens_per_s": 215.97,
+        "cand_tokens_per_s": 111.78,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 5.743077783793572,
+          "mcnemar_p": 9.313225746154775e-10,
+          "e_value": 2371300.0747532984,
+          "discordant_gain": 31,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "granite-4.2-8b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "IBM",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "standard-v1"
       }
     },
     {
@@ -1574,6 +1997,64 @@
         "region": "US",
         "lab": "Google",
         "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "apertus-8b-2509_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "1950b921cb68e1826ea88e908973e39563c075e4ac5a8380c3c3e489c5464b42",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "apertus-8b-2509_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "swiss-ai/Apertus-8B-2509",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.056681,
+        "kl_vs_base": 0.025266,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 1.983,
+        "base_tokens_per_s": 213.56,
+        "cand_tokens_per_s": 154.1,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "apertus-8b-2509_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "EU",
+        "lab": "Swiss AI",
+        "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
         "track": "standard-v1"
       }
@@ -1864,6 +2345,64 @@
         "region": "US",
         "lab": "Hugging Face",
         "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "standard-v1"
+      }
+    },
+    {
+      "id": "olmo-3-1025-7b_tpl1_novel_dsl_standard-v1",
+      "digest_blake3": "52d5896fab86a114ec00aad6c3084040b2704b0654bae451a0b9f845f783d675",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.099735,
+        0.157968
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": -8.4816,
+      "recomputed_mcnemar_p": 2.168404344971016e-19,
+      "recomputed_e_value": 0.006801649842404592,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "olmo-3-1025-7b_tpl1_novel_dsl_standard-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "allenai/Olmo-3-1025-7B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.126,
+        "cand_accuracy": 0.0,
+        "delta_pts": -12.6,
+        "error_reduction_ratio": -0.144165,
+        "tv_vs_base": 0.063352,
+        "kl_vs_base": 0.093309,
+        "malleability_per_tv": -198.888,
+        "pinsker_looseness_x": 3.409,
+        "base_tokens_per_s": 69.51,
+        "cand_tokens_per_s": 150.98,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": -8.481639882886759,
+          "mcnemar_p": 2.168404344971016e-19,
+          "e_value": 0.006801649842404592,
+          "discordant_gain": 0,
+          "discordant_loss": 63,
+          "promote": false
+        },
+        "run_id": "olmo-3-1025-7b_tpl1_novel_dsl_standard-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 7.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "AllenAI",
+        "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
         "track": "standard-v1"
       }

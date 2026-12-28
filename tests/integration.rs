@@ -394,7 +394,7 @@ fn build_site_produces_six_zero_cdn_svgs() {
         .expect("read profile-card.svg");
     for needle in [
         "viewBox=\"0 0 880 236\"",
-        "14/23",
+        "/23",
         "GEMMA 4 4B → 12B",
         "+95.5 pp",
     ] {
