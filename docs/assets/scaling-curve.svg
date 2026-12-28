@@ -63,7 +63,7 @@
 <g><title>[US] gemma-4-E4B-it (4.0B, bf16, instruct): ERR=100.0%, delta=+47.60 pts, grade=A+</title><circle cx="448.5" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="448.5" cy="117.7" r="2.3" fill="#0d1117"/></g>
 <g><title>[US] gemma-4-E4B (4.0B, bf16, base): ERR=4.5%, delta=+4.40 pts, grade=C</title><circle cx="463.0" cy="277.0" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
 <g><title>[US] Olmo-3-1025-7B (7.0B, bf16, base): ERR=-14.4%, delta=-12.60 pts, grade=D</title><circle cx="567.7" cy="308.6" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
-<g><title>[CN] Qwen3-8B (8.0B, bf16, base): ERR=100.0%, delta=+77.00 pts, grade=A+</title><circle cx="592.7" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/></g>
+<g><title>[CN] Qwen3-8B (8.0B, bf16, base): ERR=100.0%, delta=+77.00 pts, grade=A+</title><circle cx="592.7" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
 <g><title>[US] granite-4.2-8b (8.0B, bf16, instruct): ERR=100.0%, delta=+6.20 pts, grade=B</title><circle cx="607.2" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="607.2" cy="117.7" r="2.3" fill="#0d1117"/></g>
 <g><title>[EU] Ministral-3-8B-Instruct-2512 (8.0B, bf16, instruct): ERR=100.0%, delta=+100.00 pts, grade=A+</title><circle cx="578.2" cy="117.7" r="6.2" fill="#a78bfa" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/><circle cx="578.2" cy="117.7" r="2.3" fill="#0d1117"/></g>
 <g><title>[EU] Apertus-8B-Instruct-2509 (8.0B, bf16, instruct): ERR=74.7%, delta=+35.40 pts, grade=A+</title><circle cx="592.7" cy="160.0" r="6.2" fill="#a78bfa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="592.7" cy="160.0" r="2.3" fill="#0d1117"/></g>
@@ -71,7 +71,7 @@
 <g><title>[CN] Qwen3.5-9B (9.0B, bf16, instruct): ERR=100.0%, delta=+24.80 pts, grade=A+</title><circle cx="629.3" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="629.3" cy="117.7" r="2.3" fill="#0d1117"/></g>
 <g><title>[CN] Qwen3.5-9B-Base (9.0B, bf16, base): ERR=100.0%, delta=+14.00 pts, grade=A+</title><circle cx="643.8" cy="117.7" r="6.2" fill="#f59e0b" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
 <g><title>[US] gemma-4-12B (12.0B, bf16, base): ERR=100.0%, delta=+95.20 pts, grade=A+</title><circle cx="668.6" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/></g>
-<g><title>[US] gemma-4-12B-it (12.0B, bf16, instruct): ERR=100.0%, delta=+51.60 pts, grade=A+</title><circle cx="683.1" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#fef3c7" stroke-width="2.0"/><circle cx="683.1" cy="117.7" r="2.3" fill="#0d1117"/></g>
+<g><title>[US] gemma-4-12B-it (12.0B, bf16, instruct): ERR=100.0%, delta=+51.60 pts, grade=A+</title><circle cx="683.1" cy="117.7" r="6.2" fill="#60a5fa" fill-opacity="0.92" stroke="#0d1117" stroke-width="1.4"/><circle cx="683.1" cy="117.7" r="2.3" fill="#0d1117"/></g>
 <g><title>[US] gpt-oss-20b (20.9B, mxfp4, instruct): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="772.4,277.1 779.9,284.6 772.4,292.1 764.9,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
 <g><title>[US] Inkling-2-Mini (26.4B, modelopt, instruct): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="816.1,277.1 823.6,284.6 816.1,292.1 808.6,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
 <g><title>[US] Inkling-2-Mini-Base (26.4B, modelopt, base): ERR=0.0%, delta=+0.00 pts, grade=D</title><polygon points="830.6,277.1 838.1,284.6 830.6,292.1 823.1,284.6" fill="#60a5fa" fill-opacity="0.92" stroke="#f3f4f6" stroke-width="1.4"/></g>
@@ -109,7 +109,7 @@
 <text class="pt-label" x="440.6" y="104.1" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-E4B-it</text>
 <text class="pt-label" x="471.0" y="263.4" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-E4B</text>
 <text class="pt-label" x="559.8" y="295.0" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Olmo-3-1025-7B</text>
-<text class="pt-label" x="600.6" y="104.1" fill="#fef3c7" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3-8B</text>
+<text class="pt-label" x="600.6" y="104.1" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3-8B</text>
 <text class="pt-label" x="607.2" y="143.8" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">granite-4.2-8b</text>
 <text class="pt-label" x="562.4" y="87.5" fill="#fef3c7" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Ministral-3-8B-Inst</text>
 <text class="pt-label" x="607.4" y="175.7" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Apertus-8B-Inst</text>
@@ -117,7 +117,7 @@
 <text class="pt-label" x="658.5" y="146.2" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3.5-9B</text>
 <text class="pt-label" x="651.7" y="104.1" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Qwen3.5-9B-Base</text>
 <text class="pt-label" x="696.2" y="130.7" fill="#d1d5db" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-12B</text>
-<text class="pt-label" x="667.2" y="87.5" fill="#fef3c7" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-12B-it</text>
+<text class="pt-label" x="667.2" y="87.5" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gemma-4-12B-it</text>
 <text class="pt-label" x="757.7" y="300.3" fill="#d1d5db" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">gpt-oss-20b (mxfp4)</text>
 <text class="pt-label" x="766.9" y="265.6" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Inkling-2-Mini (modelopt)</text>
 <text class="pt-label" x="761.3" y="318.6" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600">Inkling-2-Mini-B (modelopt)</text>

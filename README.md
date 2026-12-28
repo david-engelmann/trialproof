@@ -29,7 +29,7 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 32 runs, 3 Pareto Frontier, 7 Crystallization Gaps — `23/23` Complete)
+## Live Verified Highlights (`runs/suite-v1`, 36 runs, 2 Pareto Frontier, 7 Crystallization Gaps — `23/23` `standard-v1` Complete, `4/8` `open-v1`)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
@@ -67,6 +67,17 @@ Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
 
 *\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`). On `standard-v1` `tpl1_novel_dsl`, only `microsoft/Phi-4-mini-instruct`, `Qwen/Qwen3-1.7B`, and `swiss-ai/Apertus-8B-Instruct-2509` pass both KL and `TV <= 0.068` promotion gates (`promote: true`). The 6 runs marked `TV veto` have `tv_vs_base > 0.068` (`durer#23`). † `openai/gpt-oss-20b` and `thinkingmachines/Inkling-2-Mini` (`-Base` and instruct) reflect pre-Harmony `tpl1-v1` runs and should be interpreted with that harness caveat.*
+
+### `open-v1` Targeted Ablations (`4/8` Complete — 3 New Certified `promote: true` Champions)
+
+| Model | Region | Arm (`SDPO`, `n=500`) | Base → Cand | Gain (pts) | ERR | TV / KL | Malleability (`Δ/TV`) | Gate Verdict |
+| :--- | :---: | :--- | :---: | ---: | ---: | :---: | ---: | :---: |
+| **`Qwen/Qwen3-8B`** | `CN` | Arm 1 (`klguard`, `best_in_budget`)‡ | `22.60% → 99.80%` | **`+77.20`** | **`99.7%`** | **`0.0322`** / **`0.2904`** | **`2398.2`** (`386/0`, `z=41.10`) | **`promote`** |
+| **`google/gemma-4-E4B-it`** | `US` | Arm 1 (`klguard`, `best_in_budget`) | `52.40% → 100.00%` | **`+47.60`** | **`100.0%`** | **`0.0405`** / **`0.3602`** | **`1175.3`** (`238/0`, `z=21.29`) | **`promote`** |
+| **`mistralai/Ministral-3-3B-Instruct-2512`** | `EU` | Arm 2 (`lr=2e-5`) | `23.80% → 52.40%` | **`+28.60`** | **`37.5%`** | **`0.0552`** / **`0.0772`** | **`517.9`** (`143/0`, `z=14.14`) | **`promote`** |
+| `allenai/Olmo-3-1025-7B` | `US` | Arm 2 (`lr=2e-5`) | `12.80% → 0.20%` | `-12.60` | `-14.4%` | `0.0156` / `0.0061` | `-807.9` (`0/63`, `z=-8.48`) | rejected |
+
+*‡ `qwen3-8b-klguard` completed on the earlier pre-`3693d6b` L4 pass (`TV = 0.0322 <= 0.068` and `KL = 0.2904 <= 0.4303` both pass). Remaining 4/8 `open-v1` runs (`gemma-4-12B-it`, `gemma-4-12B`, `gpt-oss-20b`, `Inkling-2-Mini-Base`) require `>= 36–80 GB` VRAM.*
 
 ## Six Orthogonal Axes (`suite-v1`)
 

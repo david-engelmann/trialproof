@@ -1,13 +1,12 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 32,
+  "record_count": 36,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 29,
+  "sealed_paired_count": 33,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
-    "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
-    "qwen3-8b_tpl1_novel_dsl_standard-v1",
+    "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
     "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1"
   ],
   "crystallization_gaps": [
@@ -235,12 +234,12 @@
           "notes": "Instruct half of US Gemma 4 Crystallization Gap pair."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
         "best_gain_pts": 47.6,
-        "best_malleability": 867.9197,
+        "best_malleability": 1175.2721,
         "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
@@ -333,13 +332,13 @@
           "notes": "Flagship European edge checkpoint built for tight VRAM and speed."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
-        "best_gain_pts": -19.8,
-        "best_malleability": -207.4555,
-        "best_grade": "D",
+        "best_gain_pts": 28.6,
+        "best_malleability": 517.8994,
+        "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
       {
@@ -357,12 +356,12 @@
           "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
-        "best_gain_pts": 77.0,
-        "best_malleability": 2079.8412,
+        "best_gain_pts": 77.2,
+        "best_malleability": 2398.2369,
         "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
@@ -431,7 +430,7 @@
           "notes": "Fully open pretraining and midtraining science baseline."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
@@ -825,6 +824,64 @@
       }
     },
     {
+      "id": "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "31bffa966c06315deab0a5b41cdeecc73ff2bfcbb4588ad2b854b5c2d8c424ea",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.19151,
+        0.264668
+      ],
+      "cand_ci95": [
+        0.988759,
+        0.999647
+      ],
+      "recomputed_z": 41.1047,
+      "recomputed_mcnemar_p": 1.268970918657849e-116,
+      "recomputed_e_value": 1.4966918770431027e+88,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-8b-klguard_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-8B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.226,
+        "cand_accuracy": 0.998,
+        "delta_pts": 77.2,
+        "error_reduction_ratio": 0.997416,
+        "tv_vs_base": 0.03219,
+        "kl_vs_base": 0.290384,
+        "malleability_per_tv": 2398.2369,
+        "pinsker_looseness_x": 11.837,
+        "base_tokens_per_s": 141.5,
+        "cand_tokens_per_s": 100.82,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 41.10470157084303,
+          "mcnemar_p": 1.268970918657849e-116,
+          "e_value": 1.4966918770431027e+88,
+          "discordant_gain": 386,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
       "id": "qwen3-8b_tpl1_novel_dsl_standard-v1",
       "digest_blake3": "4ecd3d99e2b6efabf7a356cd865a2a7a8f61bc13d58ab682164161fd436c293c",
       "tier": "sealed_paired",
@@ -840,7 +897,7 @@
       "recomputed_mcnemar_p": 2.5379418373157033e-116,
       "recomputed_e_value": 8.804069864959318e+87,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "qwen3-8b_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -898,7 +955,7 @@
       "recomputed_mcnemar_p": 4.318084277547232e-78,
       "recomputed_e_value": 4.7606961671737775e+58,
       "malleability_grade": "A+",
-      "on_pareto_frontier": true,
+      "on_pareto_frontier": false,
       "source_file": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1.json",
       "record": {
         "schema": "trialproof-run-v1",
@@ -1052,6 +1109,64 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
         "track": "standard-v1"
+      }
+    },
+    {
+      "id": "gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "5d1e292c8411c570d9d9071154530946fd7b665e28c59a8d03f3722dfc2b1bed",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.480208,
+        0.567426
+      ],
+      "cand_ci95": [
+        0.992376,
+        1.0
+      ],
+      "recomputed_z": 21.2906,
+      "recomputed_mcnemar_p": 4.527839539413406e-72,
+      "recomputed_e_value": 1.1713644452891229e+54,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "google/gemma-4-E4B-it",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.524,
+        "cand_accuracy": 1.0,
+        "delta_pts": 47.6,
+        "error_reduction_ratio": 1.0,
+        "tv_vs_base": 0.040501,
+        "kl_vs_base": 0.36019,
+        "malleability_per_tv": 1175.2721,
+        "pinsker_looseness_x": 10.478,
+        "base_tokens_per_s": 185.15,
+        "cand_tokens_per_s": 162.08,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 21.290610050815378,
+          "mcnemar_p": 4.527839539413406e-72,
+          "e_value": 1.1713644452891227e+54,
+          "discordant_gain": 238,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 4.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Google",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
       }
     },
     {
@@ -1573,6 +1688,64 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "hybrid",
+        "track": "open-v1"
+      }
+    },
+    {
+      "id": "ministral-3-3b-lr2e5_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "2d2e63c6769192264dbbcaa2abc6c5950800aad9c59a36449fd7e68674f13bc2",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.202759,
+        0.277236
+      ],
+      "cand_ci95": [
+        0.480208,
+        0.567426
+      ],
+      "recomputed_z": 14.1379,
+      "recomputed_mcnemar_p": 1.793662034335772e-43,
+      "recomputed_e_value": 1.4998385570953927e+32,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "ministral-3-3b-lr2e5_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "mistralai/Ministral-3-3B-Instruct-2512",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.238,
+        "cand_accuracy": 0.524,
+        "delta_pts": 28.6,
+        "error_reduction_ratio": 0.375328,
+        "tv_vs_base": 0.055223,
+        "kl_vs_base": 0.07718,
+        "malleability_per_tv": 517.8994,
+        "pinsker_looseness_x": 3.557,
+        "base_tokens_per_s": 77.61,
+        "cand_tokens_per_s": 95.53,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 14.137876496162,
+          "mcnemar_p": 1.7936620343357722e-43,
+          "e_value": 1.4998385570953929e+32,
+          "discordant_gain": 143,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "ministral-3-3b-lr2e5_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 3.0,
+        "license": "Apache-2.0",
+        "region": "EU",
+        "lab": "Mistral AI",
+        "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
         "track": "open-v1"
       }
     },
@@ -2526,6 +2699,64 @@
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
         "track": "standard-v1"
+      }
+    },
+    {
+      "id": "olmo-3-1025-7b-lr2e5_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "efb71ae61eabfe89a26f6ed02ea34b79b10db4aaa831193b90a4515bb22bc678",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.101527,
+        0.160146
+      ],
+      "cand_ci95": [
+        0.000353,
+        0.011241
+      ],
+      "recomputed_z": -8.4816,
+      "recomputed_mcnemar_p": 2.168404344971016e-19,
+      "recomputed_e_value": 0.006801649842404592,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "olmo-3-1025-7b-lr2e5_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "allenai/Olmo-3-1025-7B",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.128,
+        "cand_accuracy": 0.002,
+        "delta_pts": -12.6,
+        "error_reduction_ratio": -0.144495,
+        "tv_vs_base": 0.015597,
+        "kl_vs_base": 0.006111,
+        "malleability_per_tv": -807.8634,
+        "pinsker_looseness_x": 3.544,
+        "base_tokens_per_s": 38.46,
+        "cand_tokens_per_s": 20.45,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": -8.481639882886759,
+          "mcnemar_p": 2.168404344971016e-19,
+          "e_value": 0.006801649842404592,
+          "discordant_gain": 0,
+          "discordant_loss": 63,
+          "promote": false
+        },
+        "run_id": "olmo-3-1025-7b-lr2e5_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 7.0,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "AllenAI",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "open-v1"
       }
     },
     {
