@@ -2,29 +2,29 @@
 
 [![CI](https://github.com/david-engelmann/trialproof/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/trialproof/actions/workflows/ci.yml)
 [![Build Leaderboard Site](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml/badge.svg)](https://github.com/david-engelmann/trialproof/actions/workflows/pages.yml)
-[![Live Leaderboard](https://img.shields.io/badge/leaderboard-live%20on%20GitHub%20Pages-f59e0b)](https://david-engelmann.github.io/trialproof/)
+[![Live Leaderboard](https://img.shields.io/badge/leaderboard-trialproof.dev-1d4ed8)](https://trialproof.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
 
 **Open-Weight Model Malleability & Refinability Benchmark** — a standalone, vendor-neutral, pure-Rust validator, deterministic `TPL-1` zero-contamination DSL engine, three-tier CN/US/EU 23-model launch matrix tracker, and zero-CDN interactive leaderboard.
 
 > Static leaderboards measure only zero-shot accuracy. **`trialproof`** treats open-weight models as *trainable materials* — pairing every **Pre-RL Base** run against its **Post-RL Refined** twin on frozen evaluation splits, tracking yield, drift, retention elasticity, Crystallization Gap, LR bandwidth, compounding fatigue, and serving throughput.
 
-Live site (GitHub Pages): **https://david-engelmann.github.io/trialproof/**
+Live site: **https://trialproof.dev/**
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/trialproof/">
+  <a href="https://trialproof.dev/">
     <img src="docs/assets/malleability-frontier.svg" alt="trialproof Malleability Frontier plotting Paired Gain vs 512-anchor TV Drift" width="100%"/>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/trialproof/">
+  <a href="https://trialproof.dev/">
     <img src="docs/assets/scaling-curve.svg" alt="trialproof Scaling Curve plotting parameter count vs Error Reduction Ratio on tpl1_novel_dsl" width="100%"/>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/trialproof/">
+  <a href="https://trialproof.dev/">
     <img src="docs/assets/region-matrix.svg" alt="trialproof Three-Tier CN US EU Launch Matrix across 23 Apache-2.0 and MIT checkpoints" width="100%"/>
   </a>
 </p>
@@ -128,10 +128,10 @@ Wire-compatible with [`durer`](https://github.com/david-engelmann/durer) (`durer
 | Repository | Version | Role | Live Site |
 | :--- | :--- | :--- | :--- |
 | [`hardground`](https://github.com/david-engelmann/hardground) | `v1.1.0` | Verifiable task bundles, 8-world SQL vacuity filtering, grader fuzzing, DSSE attestations | — |
-| [`durer`](https://github.com/david-engelmann/durer) | `v1.0.0` | Four-ring gated compounding RL &amp; Ring-0 Merkle commit daemon | [GitHub Pages](https://david-engelmann.github.io/durer/) |
-| [`schlieren`](https://github.com/david-engelmann/schlieren) | `v0.5.1` | Zero-copy weight diffs, factorized LoRA interference, TV vs. Pinsker cards | [GitHub Pages](https://david-engelmann.github.io/schlieren/) |
-| [`drypoint`](https://github.com/david-engelmann/drypoint) | `v0.3.1` | Standalone Lean `4.36.0` theorem library &amp; 5-kernel paranoid verifier | [Drypoint Studio](https://david-engelmann.github.io/drypoint/) |
-| **`trialproof`** | `v0.1.0` (`suite-v1`) | Open-weight malleability benchmark &amp; CN/US/EU 23-model leaderboard | [Leaderboard](https://david-engelmann.github.io/trialproof/) |
+| [`durer`](https://github.com/david-engelmann/durer) | `v1.0.0` | Four-ring gated compounding RL &amp; Ring-0 Merkle commit daemon | [durer.online](https://durer.online/) |
+| [`schlieren`](https://github.com/david-engelmann/schlieren) | `v0.5.1` | Zero-copy weight diffs, factorized LoRA interference, TV vs. Pinsker cards | [schlieren.durer.online](https://schlieren.durer.online/) |
+| [`drypoint`](https://github.com/david-engelmann/drypoint) | `v0.3.1` | Standalone Lean `4.36.0` theorem library &amp; 5-kernel paranoid verifier | [drypoint.durer.online](https://drypoint.durer.online/) |
+| **`trialproof`** | `v0.1.0` (`suite-v1`) | Open-weight malleability benchmark &amp; CN/US/EU 23-model leaderboard | [trialproof.dev](https://trialproof.dev/) |
 
 ## License
 

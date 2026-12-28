@@ -1723,7 +1723,7 @@ pub fn render_profile_card_svg(index: &LeaderboardIndex) -> String {
     }
 
     s.push_str(
-        r##"<text x="24" y="224" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">david-engelmann.github.io/trialproof · trialproof-run-v1</text>
+        r##"<text x="24" y="224" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">trialproof.dev · trialproof-run-v1</text>
 <text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 512-anchor TV drift</text>
 </svg>
 "##,

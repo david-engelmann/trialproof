@@ -1,3 +1,8 @@
 /target
 **/*.rs.bk
 .DS_Store
+node_modules/
+web/dist/
+.wrangler/
+web/src/data/generated.json
+web/.test-build/

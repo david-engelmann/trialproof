@@ -1,0 +1,1248 @@
+{
+  "seed_42": [
+    {
+      "id": "tpl1-42-0000",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is false and score < 48, output tag 'review'.\nRule 2: else if tier is silver and score >= 63, output tag 'deny'.\nRule 3: else if region is cn or cn, output tag 'esc'.\nRule 4 (fallback): otherwise output tag 'hold'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is false and score < 48, output tag 'review'.",
+        "Rule 2: else if tier is silver and score >= 63, output tag 'deny'.",
+        "Rule 3: else if region is cn or cn, output tag 'esc'.",
+        "Rule 4 (fallback): otherwise output tag 'hold'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 35,
+            "amount": 68,
+            "flagged": true,
+            "region": "eu",
+            "score": 70,
+            "tier": "gold"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 16,
+            "amount": 150,
+            "flagged": true,
+            "region": "eu",
+            "score": 80,
+            "tier": "silver"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 25,
+            "amount": 460,
+            "flagged": true,
+            "region": "jp",
+            "score": 26,
+            "tier": "vip"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 38,
+            "amount": 11,
+            "flagged": true,
+            "region": "eu",
+            "score": 87,
+            "tier": "gold"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 21,
+            "amount": 484,
+            "flagged": true,
+            "region": "cn",
+            "score": 20,
+            "tier": "bronze"
+          },
+          "expected": "esc"
+        }
+      ],
+      "reference_program": "WHEN flagged == false AND score < 48 => TAG review; WHEN tier == silver AND score >= 63 => TAG deny; WHEN region IN [cn,cn] => TAG esc; ELSE => TAG hold"
+    },
+    {
+      "id": "tpl1-42-0001",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 77 and tier is gold, return amount * 4.\nRule 3: else if region is cn or jp and age >= 38, return amount + 9.\nRule 4 (fallback): otherwise clamp amount into [42, 287].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 77 and tier is gold, return amount * 4.",
+        "Rule 3: else if region is cn or jp and age >= 38, return amount + 9.",
+        "Rule 4 (fallback): otherwise clamp amount into [42, 287]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 31,
+            "amount": 361,
+            "flagged": false,
+            "region": "us",
+            "score": 25,
+            "tier": "gold"
+          },
+          "expected": 287
+        },
+        {
+          "input": {
+            "age": 28,
+            "amount": 334,
+            "flagged": true,
+            "region": "cn",
+            "score": 33,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 54,
+            "amount": 56,
+            "flagged": true,
+            "region": "cn",
+            "score": 31,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 54,
+            "amount": 434,
+            "flagged": false,
+            "region": "jp",
+            "score": 52,
+            "tier": "silver"
+          },
+          "expected": 443
+        },
+        {
+          "input": {
+            "age": 25,
+            "amount": 421,
+            "flagged": true,
+            "region": "us",
+            "score": 98,
+            "tier": "silver"
+          },
+          "expected": 0
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 77 AND tier == gold => MUL 4; WHEN region IN [cn,jp] AND age >= 38 => ADD 9; ELSE => CLAMP 42 287"
+    },
+    {
+      "id": "tpl1-42-0002",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true and score < 49, output tag 'esc'.\nRule 2: else if tier is vip and score >= 86, output tag 'deny'.\nRule 3: else if region is cn or cn, output tag 'deny'.\nRule 4 (fallback): otherwise output tag 'review'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true and score < 49, output tag 'esc'.",
+        "Rule 2: else if tier is vip and score >= 86, output tag 'deny'.",
+        "Rule 3: else if region is cn or cn, output tag 'deny'.",
+        "Rule 4 (fallback): otherwise output tag 'review'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 38,
+            "amount": 458,
+            "flagged": true,
+            "region": "cn",
+            "score": 69,
+            "tier": "bronze"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 68,
+            "amount": 317,
+            "flagged": false,
+            "region": "cn",
+            "score": 57,
+            "tier": "vip"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 48,
+            "amount": 428,
+            "flagged": true,
+            "region": "cn",
+            "score": 100,
+            "tier": "gold"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 27,
+            "amount": 433,
+            "flagged": true,
+            "region": "eu",
+            "score": 70,
+            "tier": "gold"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 18,
+            "amount": 326,
+            "flagged": true,
+            "region": "eu",
+            "score": 66,
+            "tier": "gold"
+          },
+          "expected": "review"
+        }
+      ],
+      "reference_program": "WHEN flagged == true AND score < 49 => TAG esc; WHEN tier == vip AND score >= 86 => TAG deny; WHEN region IN [cn,cn] => TAG deny; ELSE => TAG review"
+    },
+    {
+      "id": "tpl1-42-0003",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 69 and tier is silver, return amount * 2.\nRule 3: else if region is jp or us and age >= 34, return amount + 15.\nRule 4 (fallback): otherwise clamp amount into [48, 198].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 69 and tier is silver, return amount * 2.",
+        "Rule 3: else if region is jp or us and age >= 34, return amount + 15.",
+        "Rule 4 (fallback): otherwise clamp amount into [48, 198]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 16,
+            "amount": 345,
+            "flagged": true,
+            "region": "us",
+            "score": 85,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 26,
+            "amount": 174,
+            "flagged": true,
+            "region": "cn",
+            "score": 48,
+            "tier": "bronze"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 37,
+            "amount": 461,
+            "flagged": true,
+            "region": "us",
+            "score": 32,
+            "tier": "vip"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 69,
+            "amount": 35,
+            "flagged": false,
+            "region": "eu",
+            "score": 79,
+            "tier": "silver"
+          },
+          "expected": 70
+        },
+        {
+          "input": {
+            "age": 34,
+            "amount": 351,
+            "flagged": true,
+            "region": "jp",
+            "score": 42,
+            "tier": "vip"
+          },
+          "expected": 0
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 69 AND tier == silver => MUL 2; WHEN region IN [jp,us] AND age >= 34 => ADD 15; ELSE => CLAMP 48 198"
+    },
+    {
+      "id": "tpl1-42-0004",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is false and score < 43, output tag 'allow'.\nRule 2: else if tier is bronze and score >= 91, output tag 'allow'.\nRule 3: else if region is cn or eu, output tag 'review'.\nRule 4 (fallback): otherwise output tag 'review'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is false and score < 43, output tag 'allow'.",
+        "Rule 2: else if tier is bronze and score >= 91, output tag 'allow'.",
+        "Rule 3: else if region is cn or eu, output tag 'review'.",
+        "Rule 4 (fallback): otherwise output tag 'review'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 47,
+            "amount": 331,
+            "flagged": true,
+            "region": "eu",
+            "score": 69,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 37,
+            "amount": 443,
+            "flagged": false,
+            "region": "us",
+            "score": 94,
+            "tier": "vip"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 26,
+            "amount": 385,
+            "flagged": true,
+            "region": "eu",
+            "score": 97,
+            "tier": "vip"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 49,
+            "amount": 381,
+            "flagged": true,
+            "region": "cn",
+            "score": 17,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 39,
+            "amount": 29,
+            "flagged": true,
+            "region": "eu",
+            "score": 27,
+            "tier": "gold"
+          },
+          "expected": "review"
+        }
+      ],
+      "reference_program": "WHEN flagged == false AND score < 43 => TAG allow; WHEN tier == bronze AND score >= 91 => TAG allow; WHEN region IN [cn,eu] => TAG review; ELSE => TAG review"
+    },
+    {
+      "id": "tpl1-42-0005",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true and score < 24, output tag 'fast'.\nRule 2: else if tier is bronze and score >= 77, output tag 'deny'.\nRule 3: else if region is eu or us, output tag 'esc'.\nRule 4 (fallback): otherwise output tag 'allow'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true and score < 24, output tag 'fast'.",
+        "Rule 2: else if tier is bronze and score >= 77, output tag 'deny'.",
+        "Rule 3: else if region is eu or us, output tag 'esc'.",
+        "Rule 4 (fallback): otherwise output tag 'allow'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 37,
+            "amount": 233,
+            "flagged": false,
+            "region": "jp",
+            "score": 21,
+            "tier": "silver"
+          },
+          "expected": "allow"
+        },
+        {
+          "input": {
+            "age": 24,
+            "amount": 144,
+            "flagged": false,
+            "region": "jp",
+            "score": 59,
+            "tier": "silver"
+          },
+          "expected": "allow"
+        },
+        {
+          "input": {
+            "age": 18,
+            "amount": 301,
+            "flagged": false,
+            "region": "us",
+            "score": 24,
+            "tier": "bronze"
+          },
+          "expected": "esc"
+        },
+        {
+          "input": {
+            "age": 43,
+            "amount": 132,
+            "flagged": true,
+            "region": "jp",
+            "score": 77,
+            "tier": "bronze"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 29,
+            "amount": 479,
+            "flagged": false,
+            "region": "jp",
+            "score": 27,
+            "tier": "bronze"
+          },
+          "expected": "allow"
+        }
+      ],
+      "reference_program": "WHEN flagged == true AND score < 24 => TAG fast; WHEN tier == bronze AND score >= 77 => TAG deny; WHEN region IN [eu,us] => TAG esc; ELSE => TAG allow"
+    },
+    {
+      "id": "tpl1-42-0006",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 75 and tier is gold, return amount * 2.\nRule 3: else if region is jp or jp and age >= 23, return amount + 28.\nRule 4 (fallback): otherwise clamp amount into [12, 388].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 75 and tier is gold, return amount * 2.",
+        "Rule 3: else if region is jp or jp and age >= 23, return amount + 28.",
+        "Rule 4 (fallback): otherwise clamp amount into [12, 388]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 16,
+            "amount": 494,
+            "flagged": false,
+            "region": "eu",
+            "score": 77,
+            "tier": "gold"
+          },
+          "expected": 988
+        },
+        {
+          "input": {
+            "age": 33,
+            "amount": 335,
+            "flagged": false,
+            "region": "us",
+            "score": 39,
+            "tier": "vip"
+          },
+          "expected": 335
+        },
+        {
+          "input": {
+            "age": 21,
+            "amount": 270,
+            "flagged": false,
+            "region": "us",
+            "score": 9,
+            "tier": "silver"
+          },
+          "expected": 270
+        },
+        {
+          "input": {
+            "age": 23,
+            "amount": 341,
+            "flagged": true,
+            "region": "eu",
+            "score": 56,
+            "tier": "silver"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 62,
+            "amount": 496,
+            "flagged": false,
+            "region": "jp",
+            "score": 3,
+            "tier": "vip"
+          },
+          "expected": 524
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 75 AND tier == gold => MUL 2; WHEN region IN [jp,jp] AND age >= 23 => ADD 28; ELSE => CLAMP 12 388"
+    },
+    {
+      "id": "tpl1-42-0007",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 63 and tier is vip, return amount * 3.\nRule 3: else if region is cn or us and age >= 23, return amount + 39.\nRule 4 (fallback): otherwise clamp amount into [53, 313].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 63 and tier is vip, return amount * 3.",
+        "Rule 3: else if region is cn or us and age >= 23, return amount + 39.",
+        "Rule 4 (fallback): otherwise clamp amount into [53, 313]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 51,
+            "amount": 377,
+            "flagged": true,
+            "region": "us",
+            "score": 49,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 32,
+            "amount": 327,
+            "flagged": true,
+            "region": "cn",
+            "score": 13,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 29,
+            "amount": 470,
+            "flagged": true,
+            "region": "jp",
+            "score": 29,
+            "tier": "bronze"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 17,
+            "amount": 86,
+            "flagged": true,
+            "region": "us",
+            "score": 24,
+            "tier": "vip"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 29,
+            "amount": 285,
+            "flagged": true,
+            "region": "cn",
+            "score": 32,
+            "tier": "silver"
+          },
+          "expected": 0
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 63 AND tier == vip => MUL 3; WHEN region IN [cn,us] AND age >= 23 => ADD 39; ELSE => CLAMP 53 313"
+    },
+    {
+      "id": "tpl1-42-0008",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 64 and tier is bronze, return amount * 3.\nRule 3: else if region is cn or cn and age >= 18, return amount + 16.\nRule 4 (fallback): otherwise clamp amount into [16, 256].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 64 and tier is bronze, return amount * 3.",
+        "Rule 3: else if region is cn or cn and age >= 18, return amount + 16.",
+        "Rule 4 (fallback): otherwise clamp amount into [16, 256]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 37,
+            "amount": 367,
+            "flagged": false,
+            "region": "cn",
+            "score": 97,
+            "tier": "vip"
+          },
+          "expected": 383
+        },
+        {
+          "input": {
+            "age": 36,
+            "amount": 51,
+            "flagged": false,
+            "region": "eu",
+            "score": 65,
+            "tier": "silver"
+          },
+          "expected": 51
+        },
+        {
+          "input": {
+            "age": 35,
+            "amount": 11,
+            "flagged": false,
+            "region": "us",
+            "score": 15,
+            "tier": "vip"
+          },
+          "expected": 16
+        },
+        {
+          "input": {
+            "age": 34,
+            "amount": 200,
+            "flagged": true,
+            "region": "us",
+            "score": 1,
+            "tier": "vip"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 57,
+            "amount": 241,
+            "flagged": false,
+            "region": "eu",
+            "score": 42,
+            "tier": "vip"
+          },
+          "expected": 241
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 64 AND tier == bronze => MUL 3; WHEN region IN [cn,cn] AND age >= 18 => ADD 16; ELSE => CLAMP 16 256"
+    },
+    {
+      "id": "tpl1-42-0009",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 76 and tier is vip, return amount * 3.\nRule 3: else if region is cn or us and age >= 25, return amount + 24.\nRule 4 (fallback): otherwise clamp amount into [11, 340].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 76 and tier is vip, return amount * 3.",
+        "Rule 3: else if region is cn or us and age >= 25, return amount + 24.",
+        "Rule 4 (fallback): otherwise clamp amount into [11, 340]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 57,
+            "amount": 491,
+            "flagged": true,
+            "region": "us",
+            "score": 31,
+            "tier": "bronze"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 40,
+            "amount": 161,
+            "flagged": false,
+            "region": "cn",
+            "score": 48,
+            "tier": "bronze"
+          },
+          "expected": 185
+        },
+        {
+          "input": {
+            "age": 21,
+            "amount": 243,
+            "flagged": false,
+            "region": "jp",
+            "score": 95,
+            "tier": "bronze"
+          },
+          "expected": 243
+        },
+        {
+          "input": {
+            "age": 30,
+            "amount": 348,
+            "flagged": true,
+            "region": "us",
+            "score": 2,
+            "tier": "vip"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 58,
+            "amount": 341,
+            "flagged": false,
+            "region": "jp",
+            "score": 21,
+            "tier": "silver"
+          },
+          "expected": 340
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 76 AND tier == vip => MUL 3; WHEN region IN [cn,us] AND age >= 25 => ADD 24; ELSE => CLAMP 11 340"
+    },
+    {
+      "id": "tpl1-42-0010",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 84 and tier is gold, return amount * 2.\nRule 3: else if region is cn or cn and age >= 24, return amount + 26.\nRule 4 (fallback): otherwise clamp amount into [17, 392].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 84 and tier is gold, return amount * 2.",
+        "Rule 3: else if region is cn or cn and age >= 24, return amount + 26.",
+        "Rule 4 (fallback): otherwise clamp amount into [17, 392]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 46,
+            "amount": 456,
+            "flagged": false,
+            "region": "eu",
+            "score": 51,
+            "tier": "silver"
+          },
+          "expected": 392
+        },
+        {
+          "input": {
+            "age": 23,
+            "amount": 99,
+            "flagged": true,
+            "region": "cn",
+            "score": 99,
+            "tier": "vip"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 25,
+            "amount": 292,
+            "flagged": false,
+            "region": "eu",
+            "score": 65,
+            "tier": "vip"
+          },
+          "expected": 292
+        },
+        {
+          "input": {
+            "age": 37,
+            "amount": 155,
+            "flagged": true,
+            "region": "eu",
+            "score": 57,
+            "tier": "bronze"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 36,
+            "amount": 0,
+            "flagged": false,
+            "region": "cn",
+            "score": 98,
+            "tier": "bronze"
+          },
+          "expected": 26
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 84 AND tier == gold => MUL 2; WHEN region IN [cn,cn] AND age >= 24 => ADD 26; ELSE => CLAMP 17 392"
+    },
+    {
+      "id": "tpl1-42-0011",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is false and score < 46, output tag 'deny'.\nRule 2: else if tier is vip and score >= 74, output tag 'review'.\nRule 3: else if region is cn or us, output tag 'deny'.\nRule 4 (fallback): otherwise output tag 'review'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is false and score < 46, output tag 'deny'.",
+        "Rule 2: else if tier is vip and score >= 74, output tag 'review'.",
+        "Rule 3: else if region is cn or us, output tag 'deny'.",
+        "Rule 4 (fallback): otherwise output tag 'review'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 54,
+            "amount": 103,
+            "flagged": false,
+            "region": "eu",
+            "score": 67,
+            "tier": "vip"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 20,
+            "amount": 288,
+            "flagged": false,
+            "region": "eu",
+            "score": 91,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 17,
+            "amount": 319,
+            "flagged": true,
+            "region": "jp",
+            "score": 93,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 52,
+            "amount": 475,
+            "flagged": false,
+            "region": "jp",
+            "score": 7,
+            "tier": "silver"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 25,
+            "amount": 327,
+            "flagged": true,
+            "region": "us",
+            "score": 67,
+            "tier": "vip"
+          },
+          "expected": "deny"
+        }
+      ],
+      "reference_program": "WHEN flagged == false AND score < 46 => TAG deny; WHEN tier == vip AND score >= 74 => TAG review; WHEN region IN [cn,us] => TAG deny; ELSE => TAG review"
+    }
+  ],
+  "seed_2026": [
+    {
+      "id": "tpl1-2026-0000",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true and score < 24, output tag 'deny'.\nRule 2: else if tier is gold and score >= 89, output tag 'deny'.\nRule 3: else if region is eu or jp, output tag 'review'.\nRule 4 (fallback): otherwise output tag 'hold'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true and score < 24, output tag 'deny'.",
+        "Rule 2: else if tier is gold and score >= 89, output tag 'deny'.",
+        "Rule 3: else if region is eu or jp, output tag 'review'.",
+        "Rule 4 (fallback): otherwise output tag 'hold'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 17,
+            "amount": 29,
+            "flagged": true,
+            "region": "eu",
+            "score": 18,
+            "tier": "silver"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 35,
+            "amount": 197,
+            "flagged": false,
+            "region": "us",
+            "score": 46,
+            "tier": "bronze"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 51,
+            "amount": 297,
+            "flagged": false,
+            "region": "us",
+            "score": 85,
+            "tier": "gold"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 46,
+            "amount": 71,
+            "flagged": true,
+            "region": "eu",
+            "score": 33,
+            "tier": "vip"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 42,
+            "amount": 381,
+            "flagged": true,
+            "region": "cn",
+            "score": 75,
+            "tier": "gold"
+          },
+          "expected": "hold"
+        }
+      ],
+      "reference_program": "WHEN flagged == true AND score < 24 => TAG deny; WHEN tier == gold AND score >= 89 => TAG deny; WHEN region IN [eu,jp] => TAG review; ELSE => TAG hold"
+    },
+    {
+      "id": "tpl1-2026-0001",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is false and score < 46, output tag 'deny'.\nRule 2: else if tier is gold and score >= 68, output tag 'deny'.\nRule 3: else if region is eu or cn, output tag 'review'.\nRule 4 (fallback): otherwise output tag 'hold'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is false and score < 46, output tag 'deny'.",
+        "Rule 2: else if tier is gold and score >= 68, output tag 'deny'.",
+        "Rule 3: else if region is eu or cn, output tag 'review'.",
+        "Rule 4 (fallback): otherwise output tag 'hold'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 32,
+            "amount": 417,
+            "flagged": false,
+            "region": "eu",
+            "score": 85,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 39,
+            "amount": 11,
+            "flagged": false,
+            "region": "eu",
+            "score": 95,
+            "tier": "silver"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 65,
+            "amount": 183,
+            "flagged": false,
+            "region": "us",
+            "score": 23,
+            "tier": "gold"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 44,
+            "amount": 436,
+            "flagged": false,
+            "region": "cn",
+            "score": 84,
+            "tier": "vip"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 64,
+            "amount": 441,
+            "flagged": true,
+            "region": "cn",
+            "score": 38,
+            "tier": "vip"
+          },
+          "expected": "review"
+        }
+      ],
+      "reference_program": "WHEN flagged == false AND score < 46 => TAG deny; WHEN tier == gold AND score >= 68 => TAG deny; WHEN region IN [eu,cn] => TAG review; ELSE => TAG hold"
+    },
+    {
+      "id": "tpl1-2026-0002",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true and score < 31, output tag 'review'.\nRule 2: else if tier is gold and score >= 69, output tag 'review'.\nRule 3: else if region is cn or cn, output tag 'deny'.\nRule 4 (fallback): otherwise output tag 'hold'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true and score < 31, output tag 'review'.",
+        "Rule 2: else if tier is gold and score >= 69, output tag 'review'.",
+        "Rule 3: else if region is cn or cn, output tag 'deny'.",
+        "Rule 4 (fallback): otherwise output tag 'hold'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 54,
+            "amount": 232,
+            "flagged": true,
+            "region": "cn",
+            "score": 43,
+            "tier": "gold"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 36,
+            "amount": 472,
+            "flagged": true,
+            "region": "cn",
+            "score": 79,
+            "tier": "vip"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 47,
+            "amount": 42,
+            "flagged": true,
+            "region": "us",
+            "score": 24,
+            "tier": "gold"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 19,
+            "amount": 226,
+            "flagged": true,
+            "region": "us",
+            "score": 81,
+            "tier": "gold"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 24,
+            "amount": 183,
+            "flagged": false,
+            "region": "jp",
+            "score": 77,
+            "tier": "bronze"
+          },
+          "expected": "hold"
+        }
+      ],
+      "reference_program": "WHEN flagged == true AND score < 31 => TAG review; WHEN tier == gold AND score >= 69 => TAG review; WHEN region IN [cn,cn] => TAG deny; ELSE => TAG hold"
+    },
+    {
+      "id": "tpl1-2026-0003",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is false and score < 47, output tag 'fast'.\nRule 2: else if tier is vip and score >= 60, output tag 'allow'.\nRule 3: else if region is cn or cn, output tag 'review'.\nRule 4 (fallback): otherwise output tag 'hold'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is false and score < 47, output tag 'fast'.",
+        "Rule 2: else if tier is vip and score >= 60, output tag 'allow'.",
+        "Rule 3: else if region is cn or cn, output tag 'review'.",
+        "Rule 4 (fallback): otherwise output tag 'hold'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 25,
+            "amount": 1,
+            "flagged": false,
+            "region": "eu",
+            "score": 98,
+            "tier": "silver"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 64,
+            "amount": 187,
+            "flagged": true,
+            "region": "us",
+            "score": 91,
+            "tier": "gold"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 48,
+            "amount": 75,
+            "flagged": false,
+            "region": "cn",
+            "score": 47,
+            "tier": "bronze"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 39,
+            "amount": 89,
+            "flagged": true,
+            "region": "eu",
+            "score": 84,
+            "tier": "bronze"
+          },
+          "expected": "hold"
+        },
+        {
+          "input": {
+            "age": 22,
+            "amount": 371,
+            "flagged": true,
+            "region": "cn",
+            "score": 73,
+            "tier": "vip"
+          },
+          "expected": "allow"
+        }
+      ],
+      "reference_program": "WHEN flagged == false AND score < 47 => TAG fast; WHEN tier == vip AND score >= 60 => TAG allow; WHEN region IN [cn,cn] => TAG review; ELSE => TAG hold"
+    },
+    {
+      "id": "tpl1-2026-0004",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true, return 0.\nRule 2: else if score >= 73 and tier is silver, return amount * 2.\nRule 3: else if region is jp or eu and age >= 42, return amount + 25.\nRule 4 (fallback): otherwise clamp amount into [50, 185].\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true, return 0.",
+        "Rule 2: else if score >= 73 and tier is silver, return amount * 2.",
+        "Rule 3: else if region is jp or eu and age >= 42, return amount + 25.",
+        "Rule 4 (fallback): otherwise clamp amount into [50, 185]."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 62,
+            "amount": 332,
+            "flagged": true,
+            "region": "eu",
+            "score": 79,
+            "tier": "silver"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 44,
+            "amount": 106,
+            "flagged": true,
+            "region": "cn",
+            "score": 85,
+            "tier": "silver"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 40,
+            "amount": 460,
+            "flagged": false,
+            "region": "us",
+            "score": 80,
+            "tier": "vip"
+          },
+          "expected": 185
+        },
+        {
+          "input": {
+            "age": 19,
+            "amount": 289,
+            "flagged": true,
+            "region": "jp",
+            "score": 58,
+            "tier": "gold"
+          },
+          "expected": 0
+        },
+        {
+          "input": {
+            "age": 30,
+            "amount": 351,
+            "flagged": false,
+            "region": "cn",
+            "score": 99,
+            "tier": "vip"
+          },
+          "expected": 185
+        }
+      ],
+      "reference_program": "WHEN flagged == true => SET 0; WHEN score >= 73 AND tier == silver => MUL 2; WHEN region IN [jp,eu] AND age >= 42 => ADD 25; ELSE => CLAMP 50 185"
+    },
+    {
+      "id": "tpl1-2026-0005",
+      "task": "tpl1_novel_dsl",
+      "prompt": "Write a single-line TPL-1 policy program implementing these rules in order:\nRule 1: if flagged is true and score < 47, output tag 'hold'.\nRule 2: else if tier is gold and score >= 89, output tag 'review'.\nRule 3: else if region is cn or cn, output tag 'allow'.\nRule 4 (fallback): otherwise output tag 'deny'.\nSyntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\nFields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\nOps: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+      "spec_rules": [
+        "Rule 1: if flagged is true and score < 47, output tag 'hold'.",
+        "Rule 2: else if tier is gold and score >= 89, output tag 'review'.",
+        "Rule 3: else if region is cn or cn, output tag 'allow'.",
+        "Rule 4 (fallback): otherwise output tag 'deny'."
+      ],
+      "test_cases": [
+        {
+          "input": {
+            "age": 57,
+            "amount": 394,
+            "flagged": false,
+            "region": "cn",
+            "score": 60,
+            "tier": "bronze"
+          },
+          "expected": "allow"
+        },
+        {
+          "input": {
+            "age": 64,
+            "amount": 434,
+            "flagged": false,
+            "region": "us",
+            "score": 48,
+            "tier": "bronze"
+          },
+          "expected": "deny"
+        },
+        {
+          "input": {
+            "age": 48,
+            "amount": 339,
+            "flagged": false,
+            "region": "cn",
+            "score": 7,
+            "tier": "vip"
+          },
+          "expected": "allow"
+        },
+        {
+          "input": {
+            "age": 33,
+            "amount": 268,
+            "flagged": true,
+            "region": "cn",
+            "score": 93,
+            "tier": "gold"
+          },
+          "expected": "review"
+        },
+        {
+          "input": {
+            "age": 34,
+            "amount": 313,
+            "flagged": true,
+            "region": "jp",
+            "score": 80,
+            "tier": "gold"
+          },
+          "expected": "deny"
+        }
+      ],
+      "reference_program": "WHEN flagged == true AND score < 47 => TAG hold; WHEN tier == gold AND score >= 89 => TAG review; WHEN region IN [cn,cn] => TAG allow; ELSE => TAG deny"
+    }
+  ]
+}
