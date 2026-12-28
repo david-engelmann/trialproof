@@ -123,6 +123,16 @@ See [`scripts/trialproof_standard_v1.ipynb`](scripts/trialproof_standard_v1.ipyn
 
 Wire-compatible with [`durer`](https://github.com/david-engelmann/durer) (`durer trialproof-export`, `durer/tasks/tpl1_dsl.py`, `durer/train/headroom.py`, `durer trialproof-sweep`) as well as `verl`, `SkyRL`, `TRL`, `OpenRLHF`, and `Tinker`. See [`SPEC.md`](SPEC.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## Open-Weight RSI Ecosystem
+
+| Repository | Version | Role | Live Site |
+| :--- | :--- | :--- | :--- |
+| [`hardground`](https://github.com/david-engelmann/hardground) | `v1.1.0` | Verifiable task bundles, 8-world SQL vacuity filtering, grader fuzzing, DSSE attestations | — |
+| [`durer`](https://github.com/david-engelmann/durer) | `v1.0.0` | Four-ring gated compounding RL &amp; Ring-0 Merkle commit daemon | [GitHub Pages](https://david-engelmann.github.io/durer/) |
+| [`schlieren`](https://github.com/david-engelmann/schlieren) | `v0.5.1` | Zero-copy weight diffs, factorized LoRA interference, TV vs. Pinsker cards | [GitHub Pages](https://david-engelmann.github.io/schlieren/) |
+| [`drypoint`](https://github.com/david-engelmann/drypoint) | `v0.3.1` | Standalone Lean `4.36.0` theorem library &amp; 5-kernel paranoid verifier | [Drypoint Studio](https://david-engelmann.github.io/drypoint/) |
+| **`trialproof`** | `v0.1.0` (`suite-v1`) | Open-weight malleability benchmark &amp; CN/US/EU 23-model leaderboard | [Leaderboard](https://david-engelmann.github.io/trialproof/) |
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
