@@ -1403,7 +1403,14 @@ pub fn render_profile_card_svg(index: &LeaderboardIndex) -> String {
 <text x="460" y="148" fill="#60a5fa" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">CRYSTALLIZATION GAPS ({} PAIRS · BASE - INST ERR)</text>"##,
         index.crystallization_gaps.len()
     );
-    for (idx, gap) in index.crystallization_gaps.iter().take(4).enumerate() {
+    let mut top_gaps: Vec<_> = index.crystallization_gaps.iter().collect();
+    top_gaps.sort_by(|a, b| {
+        b.crystallization_gap
+            .abs()
+            .total_cmp(&a.crystallization_gap.abs())
+            .then_with(|| a.model_family.cmp(&b.model_family))
+    });
+    for (idx, gap) in top_gaps.into_iter().take(4).enumerate() {
         let col = idx % 2;
         let row = idx / 2;
         let gx = 460.0 + col as f64 * 194.0;
