@@ -7,7 +7,7 @@ export function BrandMark({ size = 30 }: { size?: number }) {
       fill="none"
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="9" fill="#0b0f17" />
+      <rect width="40" height="40" rx="10" fill="#0f1524" stroke="rgba(148,163,184,0.22)" strokeWidth="1" />
       <path
         d="M20 6L32 23H8L20 6Z"
         fill="#1d4ed8"

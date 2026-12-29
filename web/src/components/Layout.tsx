@@ -74,8 +74,8 @@ export function Layout({
               aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
               title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
             >
-              <span>{theme === "light" ? "Slate" : "Lab"}</span>
-              <span aria-hidden="true">{theme === "light" ? "◐" : "◑"}</span>
+              <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
+              <span>{theme === "light" ? "Obsidian" : "Lab"}</span>
             </button>
 
             <a
@@ -130,8 +130,8 @@ export function Layout({
         <div className="footer-inner">
           <div>
             <strong style={{ color: "var(--ink)" }}>trialproof.dev</strong> ·
-            Paired Base → Post-RL metallurgy benchmark (`trialproof-run-v1`, zero
-            external CDNs)
+            Paired Base → Post-RL metallurgy benchmark (
+            <code>trialproof-run-v1</code>, zero external CDNs)
           </div>
           <div className="footer-links">
             <a href="https://durer.online" target="_blank" rel="noreferrer">

@@ -114,8 +114,8 @@ export function ModelProfilePage({ slug, navigate }: ModelProfilePageProps) {
           <span className="badge">{entry.paramsB}B params</span>
           <span className="badge">{entry.vramGb} GB VRAM</span>
           <span className="badge">{entry.spec?.variant ?? "checkpoint"}</span>
-          {activeRun?.on_pareto_frontier && (
-            <span className="badge badge-pareto">★ Pareto Frontier</span>
+          {activeRun?.on_pareto_frontier && r?.paired_stats?.promote === true && (
+            <span className="badge badge-pareto">★ Certified Pareto</span>
           )}
         </div>
         <h1 className="page-title">{entry.model}</h1>

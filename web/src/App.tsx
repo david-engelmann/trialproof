@@ -11,14 +11,14 @@ import { Tpl1PlaygroundPage } from "./pages/Tpl1PlaygroundPage";
 const THEME_STORAGE_KEY = "trialproof-theme";
 
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
     // ignore storage access errors
   }
-  return "light";
+  return "dark";
 }
 
 export function App() {
@@ -29,7 +29,7 @@ export function App() {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#0b0f17" : "#f4f6f9");
+      meta.setAttribute("content", theme === "dark" ? "#090d16" : "#f4f6f9");
     }
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);

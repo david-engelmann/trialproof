@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
+import { EditorialFindings } from "../components/EditorialFindings";
 import { FrontierChart } from "../components/FrontierChart";
+import { HeroSpectrumCard } from "../components/HeroSpectrumCard";
+import { InlineTpl1Teaser } from "../components/InlineTpl1Teaser";
 import { ScalingChart } from "../components/ScalingChart";
 import { GradeBadge, VerdictBadge } from "../components/VerdictBadge";
 import {
@@ -11,14 +14,26 @@ import {
   LAUNCH_MATRIX,
   modelToSlug,
   PROMOTED_COUNT,
-  RECORD_BY_ID,
   RECORDS,
   resolveQuantFormat,
   shortModelName,
 } from "../lib/data";
+import { getGateVerdict } from "../lib/picker";
+import type { EnrichedRecord } from "../lib/types";
 
 interface OverviewPageProps {
   navigate: (to: string) => void;
+}
+
+function dotColorFor(er: EnrichedRecord): string {
+  if (er.on_pareto_frontier && er.record.paired_stats?.promote === true) {
+    return "var(--accent)";
+  }
+  const v = getGateVerdict(er.record).kind;
+  if (v === "promoted") return "var(--ok)";
+  if (v === "kl_veto" || v === "gate_veto") return "var(--warn)";
+  if (v === "tv_veto" || v === "rejected") return "var(--bad)";
+  return "var(--ink-3)";
 }
 
 export function OverviewPage({ navigate }: OverviewPageProps) {
@@ -26,99 +41,153 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
   const [regionFilter, setRegionFilter] = useState<string>("ALL");
   const [quantFilter, setQuantFilter] = useState<string>("ALL");
   const [promotedOnly, setPromotedOnly] = useState<boolean>(false);
+  const [search, setSearch] = useState<string>("");
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   const filteredRecords = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return RECORDS.filter((er) => {
       const r = er.record;
       if (trackFilter !== "ALL" && r.track !== trackFilter) return false;
       if (regionFilter !== "ALL" && (r.region ?? "") !== regionFilter) return false;
       if (quantFilter !== "ALL") {
-        const q = resolveQuantFormat(r.model, r.quant_format).toLowerCase();
-        if (q !== quantFilter.toLowerCase()) return false;
+        const qf = resolveQuantFormat(r.model, r.quant_format).toLowerCase();
+        if (qf !== quantFilter.toLowerCase()) return false;
       }
       if (promotedOnly && r.paired_stats?.promote !== true) return false;
+      if (q) {
+        const hay = `${r.model} ${r.task} ${r.track ?? ""} ${r.region ?? ""} ${er.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [trackFilter, regionFilter, quantFilter, promotedOnly]);
+  }, [trackFilter, regionFilter, quantFilter, promotedOnly, search]);
 
+  const rankedFiltered = useMemo(() => {
+    return filteredRecords
+      .slice()
+      .sort(
+        (a, b) =>
+          (b.record.malleability_per_tv ?? -1e9) -
+          (a.record.malleability_per_tv ?? -1e9)
+      );
+  }, [filteredRecords]);
+
+  // Single canonical definition shared by KPI, chart badge, and Champions table
   const paretoRecords = useMemo(
     () =>
       RECORDS.filter(
         (er) => er.on_pareto_frontier && er.record.paired_stats?.promote === true
       ).sort(
-        (a, b) => (b.record.malleability_per_tv ?? 0) - (a.record.malleability_per_tv ?? 0)
+        (a, b) =>
+          (b.record.malleability_per_tv ?? 0) -
+          (a.record.malleability_per_tv ?? 0)
       ),
     []
   );
 
-  // Pull exact numbers for the 4 Study Findings directly from canonical generated.json
-  const qwen8Std = RECORD_BY_ID.get("qwen3-8b_tpl1_novel_dsl_standard-v1");
-  const qwen8Open = RECORD_BY_ID.get("qwen3-8b-klguard_tpl1_novel_dsl_open-v1");
-  const gemmaE4bItOpen = RECORD_BY_ID.get("gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1");
-  const min3Std = RECORD_BY_ID.get("ministral-3-3b-instruct-2512_tpl1_novel_dsl_standard-v1");
-  const min3Open = RECORD_BY_ID.get("ministral-3-3b-lr2e5_tpl1_novel_dsl_open-v1");
-  const olmoOpen = RECORD_BY_ID.get("olmo-3-1025-7b-lr2e5_tpl1_novel_dsl_open-v1");
-  const gemmaE4bBase = RECORD_BY_ID.get("gemma-4-e4b_tpl1_novel_dsl_standard-v1");
-  const gemma12bBase = RECORD_BY_ID.get("gemma-4-12b_tpl1_novel_dsl_standard-v1");
-  const gapGemma = CRYSTALLIZATION_GAPS.find((g) => g.model_family === "google/gemma-4-e4b");
-  const gapApertus = CRYSTALLIZATION_GAPS.find((g) => g.model_family === "swiss-ai/apertus-8b-2509");
-  const gapSmol = CRYSTALLIZATION_GAPS.find((g) => g.model_family === "huggingfacetb/smollm3-3b");
+  const filteredParetoCount = useMemo(
+    () =>
+      filteredRecords.filter(
+        (er) => er.on_pareto_frontier && er.record.paired_stats?.promote === true
+      ).length,
+    [filteredRecords]
+  );
 
   return (
     <div>
-      <section className="hero">
-        <span className="eyebrow">
-          Suite v1 · Materials Testing Laboratory · Apache-2.0 / MIT
-        </span>
-        <h1 className="page-title">
-          Measure how open-weight models bend under RL — not just where they start.
-        </h1>
-        <p className="page-lead">
-          Static leaderboards report zero-shot accuracy alone.{" "}
-          <strong>trialproof</strong> stress-tests checkpoints as trainable
-          materials: pairing every <strong>Pre-RL Base</strong> evaluation
-          against its <strong>Post-RL Refined</strong> twin on frozen splits
-          with Total Variation drift (256 anchors for TPL-1 runs, 35/40; 512
-          anchors for SQL runs, 5/40), KL/TV promotion gates, Crystallization
-          Gaps, and a deterministic <code>TPL-1</code> DSL verifier (
-          <code>suite-v1</code> checks whether an answer passes all 5 random
-          test cases; <code>tpl1-v2</code> adds branch-and-boundary coverage).
-        </p>
-        <div className="hero-actions">
-          <a
-            href="/leaderboard"
-            className="btn btn-primary"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/leaderboard");
-            }}
-          >
-            Open Leaderboard &amp; Model Picker
-          </a>
-          <a
-            href="/tpl1"
-            className="btn"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/tpl1");
-            }}
-          >
-            Launch Live TPL-1 Playground
-          </a>
-          <a
-            href="/crystallization"
-            className="btn"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/crystallization");
-            }}
-          >
-            Crystallization Lab
-          </a>
+      {/* Flagship 2-column Hero (fits cleanly above 1440×900 fold) */}
+      <section className="landing-hero">
+        <div className="hero-contours" aria-hidden="true">
+          <svg viewBox="0 0 1200 520" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path
+              d="M-40 380C180 300 320 430 560 340C800 250 960 360 1260 220"
+              stroke="var(--hero-stroke)"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M-40 330C210 240 350 380 590 285C830 190 980 305 1260 165"
+              stroke="var(--hero-stroke-2)"
+              strokeWidth="1.1"
+            />
+            <path
+              d="M-40 275C230 185 390 325 620 230C850 135 1010 250 1260 115"
+              stroke="var(--hero-stroke)"
+              strokeWidth="1"
+            />
+            <path
+              d="M-40 430C190 355 360 470 610 390C860 310 1000 410 1260 280"
+              stroke="var(--hero-stroke-2)"
+              strokeWidth="1"
+            />
+            <circle cx="940" cy="140" r="190" stroke="var(--hero-stroke)" strokeWidth="0.8" strokeDasharray="3 6" />
+          </svg>
         </div>
+
+        <div className="hero-left">
+          <span className="eyebrow">
+            <span className="eyebrow-dot" />
+            Suite v1 · {INDEX.record_count} Paired Runs
+          </span>
+
+          <h1 className="hero-title">
+            How do open-weight models{" "}
+            <span className="hero-title-gradient">bend under RL?</span>
+          </h1>
+
+          <p className="hero-pitch">
+            Static leaderboards measure where checkpoints start.{" "}
+            <strong>trialproof</strong> pairs every Pre-RL Base against its
+            Post-RL twin across 256 TPL-1 / 512 SQL anchors with KL/TV drift
+            gates, grading real trainability. Runs use deterministic{" "}
+            <code>suite-v1</code> 5-test grading (<code>tpl1-v2</code> adds
+            branch-and-boundary coverage).
+          </p>
+
+          <div className="hero-actions">
+            <a
+              href="/leaderboard"
+              className="btn btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/leaderboard");
+              }}
+            >
+              Explore Leaderboard →
+            </a>
+            <a
+              href="/tpl1"
+              className="btn"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/tpl1");
+              }}
+            >
+              Try TPL-1 Lab
+            </a>
+          </div>
+
+          <div className="hero-stats" aria-label="Headline benchmark counts">
+            <div className="hero-stat">
+              <span className="hero-stat-val">{INDEX.record_count}</span>
+              <span className="hero-stat-lbl">Paired runs</span>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-val">{LAUNCH_MATRIX.covered_models}</span>
+              <span className="hero-stat-lbl">Open models</span>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-val accent">{PROMOTED_COUNT}</span>
+              <span className="hero-stat-lbl">Promoted runs</span>
+            </div>
+          </div>
+        </div>
+
+        <HeroSpectrumCard navigate={navigate} />
       </section>
 
-      <section className="kpi-grid" aria-label="Headline benchmark metrics">
+      {/* Compact Archive KPI Strip (100% consistent Certified Pareto count!) */}
+      <section className="kpi-grid" aria-label="Suite archive summary">
         <div className="kpi-card accent">
           <span className="kpi-label">standard-v1 Matrix</span>
           <span className="kpi-value">
@@ -127,7 +196,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
           <span className="kpi-sub">CN / US / EU checkpoints covered</span>
         </div>
         <div className="kpi-card">
-          <span className="kpi-label">Verified Runs</span>
+          <span className="kpi-label">Verified Archive</span>
           <span className="kpi-value">{INDEX.record_count}</span>
           <span className="kpi-sub">
             {INDEX.sealed_paired_count} sealed · {INDEX.verified_receipt_count}{" "}
@@ -135,25 +204,65 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
           </span>
         </div>
         <div className="kpi-card accent">
-          <span className="kpi-label">Pareto Frontier</span>
-          <span className="kpi-value">{INDEX.pareto_frontier_ids.length}</span>
-          <span className="kpi-sub">accuracy gain (delta_pts) vs. TV drift</span>
+          <span className="kpi-label">Certified Pareto</span>
+          <span className="kpi-value">{paretoRecords.length}</span>
+          <span className="kpi-sub">
+            <code>delta_pts</code> vs <code>tv_vs_base</code> (promoted)
+          </span>
         </div>
         <div className="kpi-card ok">
-          <span className="kpi-label">Certified Promoted</span>
+          <span className="kpi-label">Promoted Runs</span>
           <span className="kpi-value">{PROMOTED_COUNT}</span>
           <span className="kpi-sub">
             <code>promote: true</code> across tracks
           </span>
         </div>
         <div className="kpi-card warn">
-          <span className="kpi-label">Crystallization Gaps</span>
+          <span className="kpi-label">Crystallization Pairs</span>
           <span className="kpi-value">{CRYSTALLIZATION_GAPS.length}</span>
-          <span className="kpi-sub">Same-family Base vs Instruct pairs</span>
+          <span className="kpi-sub">Same-family Base vs. Instruct</span>
         </div>
       </section>
 
-      <div className="filter-bar" role="region" aria-label="Frontier filters">
+      {/* Editorial Study Findings */}
+      <div className="section-header">
+        <div>
+          <div className="section-kicker">Key Findings</div>
+          <h2 className="section-title">What changes when we train open weights</h2>
+          <div className="section-sub">
+            Four metallurgical results computed directly from canonical{" "}
+            <code>runs/suite-v1</code> records.
+          </div>
+        </div>
+        <a
+          href="/crystallization"
+          className="btn btn-sm"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/crystallization");
+          }}
+        >
+          Crystallization Lab →
+        </a>
+      </div>
+
+      <EditorialFindings />
+
+      {/* Interactive Explorer */}
+      <div className="section-header">
+        <div>
+          <div className="section-kicker">Interactive Explorer</div>
+          <h2 className="section-title">Malleability Frontier &amp; Scaling Curve</h2>
+          <div className="section-sub">
+            Hover any run in the scatter or rank list to cross-highlight. Click to open its full checkpoint profile.
+          </div>
+        </div>
+        <span className="badge badge-pareto">
+          {filteredParetoCount} Certified Pareto
+        </span>
+      </div>
+
+      <div className="filter-bar" role="region" aria-label="Explorer filters">
         <div className="chip-group" aria-label="Track filter">
           {["ALL", "standard-v1", "open-v1"].map((t) => (
             <button
@@ -195,177 +304,142 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
         <span className="filter-divider" />
         <button
           type="button"
-          className={`chip${promotedOnly ? " active" : ""}`}
+          className={`chip-standalone${promotedOnly ? " active" : ""}`}
           onClick={() => setPromotedOnly((v) => !v)}
         >
-          Promoted Only
+          Promoted only
         </button>
+        <input
+          type="search"
+          className="input"
+          placeholder="Search model or task…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{ minWidth: 165, flex: "1 1 165px", maxWidth: 230 }}
+          aria-label="Search runs"
+        />
         <span
           className="mono tnum"
-          style={{ marginLeft: "auto", fontSize: 12, color: "var(--ink-3)" }}
+          style={{ marginLeft: "auto", fontSize: 11.5, color: "var(--ink-3)", whiteSpace: "nowrap" }}
         >
-          {filteredRecords.length} / {RECORDS.length} runs
+          {filteredRecords.length} / {RECORDS.length}
         </span>
       </div>
 
-      <section className="chart-grid">
-        <div className="panel">
-          <div className="panel-head">
-            <div>
-              <h2 className="panel-title">Malleability Frontier</h2>
-              <div className="panel-sub">
-                Paired gain (pts) vs. TV drift (256 TPL-1 / 512 SQL anchors) · Click any specimen
-              </div>
+      {/* Frontier Scatter + Synchronized 320px Rank List */}
+      <section className="panel" style={{ marginBottom: 16 }}>
+        <div className="panel-head">
+          <div>
+            <h3 className="panel-title">Malleability Frontier</h3>
+            <div className="panel-sub">
+              Paired gain (<code>delta_pts</code>) vs. TV drift (<code>256 TPL-1 / 512 SQL anchors</code>)
             </div>
-            <span className="badge badge-pareto">
-              {paretoRecords.length} Pareto
-            </span>
           </div>
-          <div className="panel-body">
+          <span className="badge badge-pareto">
+            {filteredParetoCount} Certified Pareto · {PROMOTED_COUNT} Promoted total
+          </span>
+        </div>
+        <div className="explorer-split">
+          <div className="explorer-chart-pane">
             <FrontierChart
               records={filteredRecords}
               onSelectModel={(slug) => navigate(`/models/${slug}`)}
+              activeId={activeId}
+              onActiveIdChange={setActiveId}
             />
           </div>
-        </div>
-
-        <div className="panel">
-          <div className="panel-head">
-            <div>
-              <h2 className="panel-title">Scaling Curve (tpl1_novel_dsl)</h2>
-              <div className="panel-sub">
-                Parameter count (log scale) vs. Error Reduction Ratio (ERR)
-              </div>
+          <aside className="explorer-rank-pane" aria-label="Synchronized rank list">
+            <div className="rank-pane-head">
+              <span>Ranked by Δ/TV</span>
+              <span>{rankedFiltered.length} runs</span>
             </div>
-            <span className="badge">n = 500 paired</span>
-          </div>
-          <div className="panel-body">
-            <ScalingChart
-              records={filteredRecords}
-              onSelectModel={(slug) => navigate(`/models/${slug}`)}
-            />
-          </div>
+            <div className="rank-list">
+              {rankedFiltered.map((er) => {
+                const r = er.record;
+                const cert =
+                  er.on_pareto_frontier && r.paired_stats?.promote === true;
+                return (
+                  <button
+                    key={er.id}
+                    type="button"
+                    className={`rank-row${activeId === er.id ? " active" : ""}`}
+                    onMouseEnter={() => setActiveId(er.id)}
+                    onMouseLeave={() => setActiveId(null)}
+                    onClick={() => navigate(`/models/${modelToSlug(r.model)}`)}
+                  >
+                    <span
+                      className="rank-dot"
+                      style={{ background: dotColorFor(er) }}
+                    />
+                    <span className="rank-main">
+                      <span className="rank-name">
+                        {shortModelName(r.model)}
+                        {cert && (
+                          <span style={{ color: "var(--accent)", fontSize: 11 }}>★</span>
+                        )}
+                      </span>
+                      <span className="rank-sub">
+                        {r.task} · {r.track ?? "—"}
+                      </span>
+                    </span>
+                    <span className="rank-val">
+                      <div
+                        className={`rank-gain ${
+                          r.delta_pts > 0 ? "pos" : r.delta_pts < 0 ? "neg" : ""
+                        }`}
+                      >
+                        {fmtSigned(r.delta_pts, 1)}
+                      </div>
+                      <div className="rank-tv">
+                        TV {fmtNum(r.tv_vs_base, 3)}
+                      </div>
+                    </span>
+                  </button>
+                );
+              })}
+              {rankedFiltered.length === 0 && (
+                <div
+                  style={{
+                    padding: 20,
+                    fontSize: 12.5,
+                    color: "var(--ink-3)",
+                    textAlign: "center",
+                  }}
+                >
+                  No runs match the current filters.
+                </div>
+              )}
+            </div>
+          </aside>
         </div>
       </section>
 
-      <div className="section-header">
-        <h2 className="section-title">Four Key Metallurgical Findings</h2>
-        <span className="section-sub">
-          Derived directly from canonical <code>runs/suite-v1</code> records
-        </span>
-      </div>
-
-      <section className="findings-grid">
-        <article className="finding-card">
-          <span className="finding-tag">Finding 01 · open-v1 KL-Guard Rescue</span>
-          <h3 className="finding-title">
-            KL-guard recovers higher malleability and flips vetoed runs to promoted
-          </h3>
-          <p className="finding-body">
-            In <code>standard-v1</code>, <code>Qwen3-8B</code> hit{" "}
-            <strong className="tnum">
-              {fmtNum(qwen8Std?.record.malleability_per_tv, 1)}*
-            </strong>{" "}
-            pts/TV but tripped the KL gate (
-            <code className="tnum">{fmtNum(qwen8Std?.record.kl_vs_base, 4)}</code>
-            ). Under <code>open-v1</code> KL-guard, it jumped to{" "}
-            <strong className="tnum">
-              {fmtNum(qwen8Open?.record.malleability_per_tv, 1)}
-            </strong>{" "}
-            pts/TV with certified promotion. <code>gemma-4-E4B-it</code> also
-            cleared both gates at{" "}
-            <strong className="tnum">
-              {fmtPct(gemmaE4bItOpen?.record.error_reduction_ratio, 1)} ERR
-            </strong>
-            .
-          </p>
-          <div className="finding-metrics">
-            <span className="metric-pill">
-              Qwen3-8B: {fmtNum(qwen8Std?.record.malleability_per_tv, 1)}* →{" "}
-              {fmtNum(qwen8Open?.record.malleability_per_tv, 1)}
-            </span>
-            <span className="metric-pill">
-              gemma-4-E4B-it: {fmtPct(gemmaE4bItOpen?.record.error_reduction_ratio, 1)} ERR (promote)
-            </span>
+      {/* Full-width Collision-Free Scaling Curve */}
+      <section className="panel" style={{ marginBottom: 16 }}>
+        <div className="panel-head">
+          <div>
+            <h3 className="panel-title">Scaling Curve (tpl1_novel_dsl)</h3>
+            <div className="panel-sub">
+              Parameter count (log scale) vs. Error Reduction Ratio (ERR) · Every clustered 0% / 100% run is distinctly offset and hoverable
+            </div>
           </div>
-        </article>
-
-        <article className="finding-card">
-          <span className="finding-tag">Finding 02 · LR-Forgiveness Split</span>
-          <h3 className="finding-title">
-            Step-size sensitivity separates recoverable drift from structural collapse
-          </h3>
-          <p className="finding-body">
-            Lowering LR to <code>2e-5</code> flipped{" "}
-            <code>Ministral-3-3B-Instruct-2512</code> from catastrophic
-            regression to a certified promoter, whereas{" "}
-            <code>Olmo-3-1025-7B</code> collapsed identically even at tiny KL
-            movement — showing non-malleability beyond step-size tuning.
-          </p>
-          <div className="finding-metrics">
-            <span className="metric-pill">
-              Ministral-3-3B: {fmtSigned(min3Std?.record.delta_pts, 1)} →{" "}
-              {fmtSigned(min3Open?.record.delta_pts, 1)} pts
-            </span>
-            <span className="metric-pill">
-              Olmo-3-7B (2e-5): {fmtSigned(olmoOpen?.record.delta_pts, 1)} pts @ KL=
-              {fmtNum(olmoOpen?.record.kl_vs_base, 4)}
-            </span>
-          </div>
-        </article>
-
-        <article className="finding-card">
-          <span className="finding-tag">Finding 03 · Crystallization Regimes</span>
-          <h3 className="finding-title">
-            Base vs. Instruct pairs split into three distinct metallurgical regimes
-          </h3>
-          <p className="finding-body">
-            Across 7 matched pairs: (a) <strong>Scaffolded Instruct</strong>{" "}
-            gains massively over Base (<code>gemma-4-e4b</code>,{" "}
-            <code>Apertus-8B</code>), (b) <strong>Crystallized Instruct</strong>{" "}
-            freezes while Base learns (<code>SmolLM3-3B</code>), and (c){" "}
-            <strong>Dual Saturation</strong> where both halves hit 100% ERR or
-            both stall at 0%.
-          </p>
-          <div className="finding-metrics">
-            <span className="metric-pill">
-              gemma-4-e4b: {fmtSigned((gapGemma?.crystallization_gap ?? 0) * 100, 1)}%
-            </span>
-            <span className="metric-pill">
-              Apertus-8B: {fmtSigned((gapApertus?.crystallization_gap ?? 0) * 100, 1)}%
-            </span>
-            <span className="metric-pill">
-              SmolLM3-3B: {fmtSigned((gapSmol?.crystallization_gap ?? 0) * 100, 1)}%
-            </span>
-          </div>
-        </article>
-
-        <article className="finding-card">
-          <span className="finding-tag">Finding 04 · 3× Gemma 4 Base Cliff</span>
-          <h3 className="finding-title">
-            Uninstructed Gemma 4 leaps from near-floor to full saturation between 4B and 12B
-          </h3>
-          <p className="finding-body">
-            Scaling the uninstructed Gemma 4 base checkpoint 3× eliminates the
-            plasticity bottleneck entirely on zero-contamination{" "}
-            <code>tpl1_novel_dsl</code>: the E4B base barely moves while the
-            12B base solves every held-out task cleanly (though tripping the KL
-            gate in <code>standard-v1</code>).
-          </p>
-          <div className="finding-metrics">
-            <span className="metric-pill">
-              gemma-4-E4B (base): {fmtPct(gemmaE4bBase?.record.error_reduction_ratio, 1)} ERR
-            </span>
-            <span className="metric-pill">
-              gemma-4-12B (base): {fmtPct(gemma12bBase?.record.error_reduction_ratio, 1)} ERR
-            </span>
-          </div>
-        </article>
+          <span className="badge">n = 500 paired</span>
+        </div>
+        <div className="panel-body">
+          <ScalingChart
+            records={filteredRecords}
+            onSelectModel={(slug) => navigate(`/models/${slug}`)}
+          />
+        </div>
       </section>
 
+      {/* Certified Pareto Champions Table */}
       <div className="section-header">
         <div>
-          <h2 className="section-title">Current Pareto Frontier Champions</h2>
+          <div className="section-kicker">Frontier Champions</div>
+          <h2 className="section-title">
+            Certified Pareto Frontier ({paretoRecords.length})
+          </h2>
           <div className="section-sub">
             Certified <code>promote: true</code> runs on the{" "}
             <code>delta_pts</code> vs. <code>tv_vs_base</code> Pareto frontier.
@@ -377,6 +451,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
         </div>
         <a
           href="/leaderboard"
+          className="btn btn-sm"
           onClick={(e) => {
             e.preventDefault();
             navigate("/leaderboard");
@@ -386,7 +461,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
         </a>
       </div>
 
-      <div className="panel">
+      <div className="panel" style={{ marginBottom: 32 }}>
         <div className="table-scroll">
           <table className="data-table">
             <thead>
@@ -398,60 +473,82 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
                 <th className="num-col">Gain</th>
                 <th className="num-col">ERR</th>
                 <th className="num-col">TV / KL</th>
-                <th className="num-col">Malleability</th>
+                <th className="num-col">Δ / TV</th>
                 <th>Verdict</th>
                 <th>Grade</th>
               </tr>
             </thead>
             <tbody>
-              {paretoRecords.map((er) => (
-                <tr key={er.id}>
-                  <td>
-                    <a
-                      href={`/models/${modelToSlug(er.record.model)}`}
-                      style={{ fontWeight: 700 }}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate(`/models/${modelToSlug(er.record.model)}`);
-                      }}
-                    >
-                      {shortModelName(er.record.model)}
-                    </a>{" "}
-                    <span className="badge badge-pareto">Pareto</span>
-                  </td>
-                  <td>
-                    <span className="badge">{er.record.track ?? "—"}</span>
-                  </td>
-                  <td className="mono">{er.record.task}</td>
-                  <td className="num-col">
-                    {fmtPct(er.record.base_accuracy, 1)} →{" "}
-                    {fmtPct(er.record.cand_accuracy, 1)}
-                  </td>
-                  <td className="num-col pos">
-                    {fmtSigned(er.record.delta_pts)}
-                  </td>
-                  <td className="num-col">
-                    {fmtPct(er.record.error_reduction_ratio, 1)}
-                  </td>
-                  <td className="num-col">
-                    {fmtNum(er.record.tv_vs_base, 4)} /{" "}
-                    {fmtNum(er.record.kl_vs_base, 4)}
-                  </td>
-                  <td className="num-col">
-                    <strong>{fmtNum(er.record.malleability_per_tv, 1)}</strong>
-                  </td>
-                  <td>
-                    <VerdictBadge record={er.record} />
-                  </td>
-                  <td>
-                    <GradeBadge grade={er.malleability_grade} />
-                  </td>
-                </tr>
-              ))}
+              {paretoRecords.map((er) => {
+                const slug = modelToSlug(er.record.model);
+                return (
+                  <tr
+                    key={er.id}
+                    className="clickable-row"
+                    onClick={() => navigate(`/models/${slug}`)}
+                  >
+                    <td>
+                      <a
+                        href={`/models/${slug}`}
+                        style={{ fontWeight: 720 }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          navigate(`/models/${slug}`);
+                        }}
+                      >
+                        {shortModelName(er.record.model)}
+                      </a>{" "}
+                      <span className="badge badge-pareto">★ Pareto</span>
+                    </td>
+                    <td>
+                      <span className="badge">{er.record.track ?? "—"}</span>
+                    </td>
+                    <td className="mono">{er.record.task}</td>
+                    <td className="num-col">
+                      {fmtPct(er.record.base_accuracy, 1)} →{" "}
+                      {fmtPct(er.record.cand_accuracy, 1)}
+                    </td>
+                    <td className="num-col pos">
+                      {fmtSigned(er.record.delta_pts)}
+                    </td>
+                    <td className="num-col">
+                      {fmtPct(er.record.error_reduction_ratio, 1)}
+                    </td>
+                    <td className="num-col">
+                      {fmtNum(er.record.tv_vs_base, 4)} /{" "}
+                      {fmtNum(er.record.kl_vs_base, 4)}
+                    </td>
+                    <td className="num-col">
+                      <strong>{fmtNum(er.record.malleability_per_tv, 1)}</strong>
+                    </td>
+                    <td>
+                      <VerdictBadge record={er.record} />
+                    </td>
+                    <td>
+                      <GradeBadge grade={er.malleability_grade} />
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       </div>
+
+      {/* Inline Live TPL-1 Playground Teaser */}
+      <div className="section-header">
+        <div>
+          <div className="section-kicker">Interactive DSL</div>
+          <h2 className="section-title">Evaluate a TPL-1 rule in your browser</h2>
+          <div className="section-sub">
+            Zero server calls — exact <code>BigInt</code> port of the Rust{" "}
+            <code>tpl1_novel_dsl</code> verifier.
+          </div>
+        </div>
+      </div>
+
+      <InlineTpl1Teaser navigate={navigate} />
     </div>
   );
 }

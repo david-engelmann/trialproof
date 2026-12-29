@@ -378,7 +378,11 @@ export function LeaderboardPage({ navigate }: LeaderboardPageProps) {
                 const slug = modelToSlug(r.model);
                 const q = resolveQuantFormat(r.model, r.quant_format);
                 return (
-                  <tr key={er.id}>
+                  <tr
+                    key={er.id}
+                    className="clickable-row"
+                    onClick={() => navigate(`/models/${slug}`)}
+                  >
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <a
@@ -386,13 +390,14 @@ export function LeaderboardPage({ navigate }: LeaderboardPageProps) {
                           style={{ fontWeight: 700 }}
                           onClick={(e) => {
                             e.preventDefault();
+                            e.stopPropagation();
                             navigate(`/models/${slug}`);
                           }}
                         >
                           {shortModelName(r.model)}
                         </a>
-                        {er.on_pareto_frontier && (
-                          <span className="badge badge-pareto" title="Pareto Frontier">
+                        {er.on_pareto_frontier && r.paired_stats?.promote === true && (
+                          <span className="badge badge-pareto" title="Certified Pareto Champion">
                             ★
                           </span>
                         )}
