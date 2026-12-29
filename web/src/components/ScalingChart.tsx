@@ -30,7 +30,11 @@ export function ScalingChart({ records, onSelectModel }: ScalingChartProps) {
   // Deterministic collision-free stacking/fanning for clustered points (e.g. 0% ERR and 100% ERR)
   const plottedPts = useMemo(() => {
     const raw = records
-      .filter((er) => er.record.task === "tpl1_novel_dsl")
+      .filter(
+        (er) =>
+          er.record.task === "tpl1_novel_dsl" ||
+          er.record.task === "tpl1_novel_dsl_v2"
+      )
       .map((er) => {
         const spec = SPEC_BY_MODEL.get(er.record.model.toLowerCase());
         const paramsB = er.record.params_b ?? spec?.params_b ?? null;
@@ -118,7 +122,7 @@ export function ScalingChart({ records, onSelectModel }: ScalingChartProps) {
         viewBox={`0 0 ${W} ${H}`}
         className="chart-svg"
         role="img"
-        aria-label="Scaling curve plotting log parameter count vs Error Reduction Ratio on tpl1_novel_dsl with collision-free offsets"
+        aria-label="Scaling curve plotting log parameter count vs Error Reduction Ratio on tpl1_novel_dsl and tpl1_novel_dsl_v2 with collision-free offsets"
       >
         {paramTicks.map((p) => (
           <line
@@ -193,7 +197,7 @@ export function ScalingChart({ records, onSelectModel }: ScalingChartProps) {
           fontSize="11"
           fontWeight="600"
         >
-          Checkpoint Parameters (log scale, tpl1_novel_dsl · n = 500 paired)
+          Checkpoint Parameters (log scale, tpl1_novel_dsl / v2 · n = 500 paired)
         </text>
         <text
           x={16}
@@ -277,6 +281,7 @@ export function ScalingChart({ records, onSelectModel }: ScalingChartProps) {
           </div>
           <div style={{ color: "#94a3b8", fontSize: 10.5, marginBottom: 6 }}>
             {active.er.record.params_b ?? active.paramsB}B ·{" "}
+            {active.er.record.task === "tpl1_novel_dsl_v2" ? "tpl1-v2 · " : ""}
             {active.er.record.region ?? "—"} ·{" "}
             {active.er.record.track ?? "—"} ·{" "}
             {getGateVerdict(active.er.record).label}

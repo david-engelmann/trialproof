@@ -61,7 +61,7 @@ test("Gate verdict classifies promote, KL veto, TV veto, and rejected accurately
   assert.equal(getGateVerdict(byId.get("qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1").record).label, "—");
 });
 
-test("Validator accepts all 40 canonical runs and rejects tampered/insecure records", () => {
+test("Validator accepts all 41 canonical runs and rejects tampered/insecure records", () => {
   for (const er of records) {
     const res = validateRunJson(JSON.stringify(er.record));
     assert.equal(

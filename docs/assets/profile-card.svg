@@ -21,24 +21,25 @@
 <text x="803" y="30.5" fill="#2dd4bf" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">zero-CDN live</text>
 <rect x="24.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="38.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">VERIFIED RUNS</text>
-<text x="38.0" y="97" fill="#f3f4f6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">40</text>
-<text x="38.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">1 rec · 37 seal · 2 dev</text>
+<text x="38.0" y="97" fill="#f3f4f6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">41</text>
+<text x="38.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">1 rec · 38 seal · 2 dev</text>
 <rect x="235.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="249.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">LAUNCH MATRIX</text>
 <text x="249.0" y="97" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">23/23</text>
 <text x="249.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">3 tiers · Apache / MIT</text>
 <rect x="446.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="460.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">PEAK MALLEABILITY</text>
-<text x="460.0" y="97" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">2398.2</text>
+<text x="460.0" y="97" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">2747.3</text>
 <text x="460.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">pts/TV · Qwen3-8B</text>
 <rect x="657.0" y="54" width="199" height="64" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="671.0" y="72" fill="#9ca3af" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">GEMMA 4 4B → 12B</text>
 <text x="671.0" y="97" fill="#60a5fa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700">+95.5 pp</text>
 <text x="671.0" y="111" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">ERR 4.5% → 100.0%</text>
 <rect x="24" y="130" width="410" height="78" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
-<text x="38" y="148" fill="#f59e0b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">TOP PARETO WINNERS (2 FRONTIER RUNS)</text>
-<circle cx="42" cy="163.0" r="2.6" fill="#f59e0b"/><text x="51" y="166.0" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Qwen3-8B</text><text x="278" y="166.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">tpl1</text><text x="420" y="166.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">2398.2 pts/TV</text>
-<circle cx="42" cy="180.0" r="2.6" fill="#f59e0b"/><text x="51" y="183.0" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Ministral-3-8B-Instruct-2512</text><text x="278" y="183.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">tpl1</text><text x="420" y="183.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">1399.8 pts/TV</text>
+<text x="38" y="148" fill="#f59e0b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">TOP PARETO WINNERS (3 FRONTIER RUNS)</text>
+<circle cx="42" cy="163.0" r="2.6" fill="#f59e0b"/><text x="51" y="166.0" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Qwen3-8B</text><text x="278" y="166.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">tpl1_v2</text><text x="420" y="166.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">2747.3 pts/TV</text>
+<circle cx="42" cy="180.0" r="2.6" fill="#f59e0b"/><text x="51" y="183.0" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Qwen3-8B</text><text x="278" y="183.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">tpl1</text><text x="420" y="183.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">2398.2 pts/TV</text>
+<circle cx="42" cy="197.0" r="2.6" fill="#f59e0b"/><text x="51" y="200.0" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Ministral-3-8B-Instruct-2512</text><text x="278" y="200.0" fill="#9ca3af" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">tpl1</text><text x="420" y="200.0" fill="#2dd4bf" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">1399.8 pts/TV</text>
 <rect x="446" y="130" width="410" height="78" rx="10" fill="#0d131d" stroke="#223044" stroke-width="1"/>
 <text x="460" y="148" fill="#60a5fa" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">CRYSTALLIZATION GAPS (7 PAIRS · BASE - INST ERR)</text>
 <rect x="460.0" y="158.0" width="184" height="18" rx="4" fill="#121a28" stroke="#233044" stroke-width="0.8"/>

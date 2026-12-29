@@ -418,7 +418,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
       <section className="panel" style={{ marginBottom: 16 }}>
         <div className="panel-head">
           <div>
-            <h3 className="panel-title">Scaling Curve (tpl1_novel_dsl)</h3>
+            <h3 className="panel-title">Scaling Curve (tpl1_novel_dsl / v2)</h3>
             <div className="panel-sub">
               Parameter count (log scale) vs. Error Reduction Ratio (ERR) · Every clustered 0% / 100% run is distinctly offset and hoverable
             </div>

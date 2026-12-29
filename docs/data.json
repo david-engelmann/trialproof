@@ -1,11 +1,12 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 40,
+  "record_count": 41,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 37,
+  "sealed_paired_count": 38,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
+    "qwen3-8b-klguard-v2_tpl1_novel_dsl_v2_open-v1",
     "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
     "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1"
   ],
@@ -356,12 +357,13 @@
           "notes": "Tier 2 baseline and Tier 1 untrained reference ceiling (66.70% final exam)."
         },
         "status": "sealed_paired",
-        "run_count": 2,
+        "run_count": 3,
         "domains_covered": [
-          "tpl1_novel_dsl"
+          "tpl1_novel_dsl",
+          "tpl1_novel_dsl_v2"
         ],
         "best_gain_pts": 77.2,
-        "best_malleability": 2398.2369,
+        "best_malleability": 2747.2537,
         "best_grade": "A+",
         "best_tier": "sealed_paired"
       },
@@ -824,6 +826,65 @@
         "regime": "rlvr",
         "track": "open-v1",
         "grader_version": "text2sql-sqlite-v1"
+      }
+    },
+    {
+      "id": "qwen3-8b-klguard-v2_tpl1_novel_dsl_v2_open-v1",
+      "digest_blake3": "a13cb9e058041454efbfe6fe5b01d7f0df20108931ec93b2670282b65e2d96b6",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.125011,
+        0.188265
+      ],
+      "cand_ci95": [
+        0.888401,
+        0.937256
+      ],
+      "recomputed_z": 39.9705,
+      "recomputed_mcnemar_p": 4.060706939705155e-115,
+      "recomputed_e_value": 1.0541145179008136e+87,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": true,
+      "source_file": "qwen3-8b-klguard-v2_tpl1_novel_dsl_v2_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "Qwen/Qwen3-8B",
+        "task": "tpl1_novel_dsl_v2",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "aeeeccb6f7165abe09cbd481ea42c0d30e906d6131d2d65dc2833e363e02a753",
+        "base_accuracy": 0.154,
+        "cand_accuracy": 0.916,
+        "delta_pts": 76.2,
+        "error_reduction_ratio": 0.900709,
+        "tv_vs_base": 0.027737,
+        "kl_vs_base": 0.196203,
+        "malleability_per_tv": 2747.2537,
+        "pinsker_looseness_x": 11.292,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 39.970472294709914,
+          "mcnemar_p": 4.060706939705155e-115,
+          "e_value": 1.0541145179008136e+87,
+          "discordant_gain": 381,
+          "discordant_loss": 0,
+          "promote": true
+        },
+        "run_id": "qwen3-8b-klguard-v2_tpl1_novel_dsl_v2_open-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 8.0,
+        "license": "Apache-2.0",
+        "provenance_url": "https://github.com/david-engelmann/durer/tree/main/docs/fleet/artifacts/campaign_2026-12-29_perfection_pack",
+        "notes": "Strict branch-and-boundary-covering tpl1_novel_dsl_v2 run (seed=0, 10/9 deterministic cases per question, 0/500 missing-rule bypasses). Arm 1 --stop-on-kl-cap 0.430336 stopped early at step 25 (anchor_kl=0.486149); selected best_in_budget adapter. Max logit shift 16.75; 256 anchor prompts (14,841 tokens).",
+        "region": "CN",
+        "lab": "Alibaba Qwen",
+        "tier_class": "tier2_workstation_7_9b",
+        "regime": "rlvr",
+        "track": "open-v1",
+        "grader_version": "tpl1-v2"
       }
     },
     {
