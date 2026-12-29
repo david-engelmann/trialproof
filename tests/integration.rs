@@ -639,7 +639,10 @@ fn receipt_ed25519_verification_accepts_real_and_rejects_forged() {
     }
     assert!(verify_receipt_signature(forged.receipt.as_ref().unwrap()).is_err());
     let strict_rep = validate_record(&forged, true);
-    assert!(!strict_rep.valid, "forged receipt must fail validate --strict");
+    assert!(
+        !strict_rep.valid,
+        "forged receipt must fail validate --strict"
+    );
     assert!(!validate_record(&forged, false).valid);
     assert_ne!(
         classify_tier(&forged),
@@ -683,11 +686,7 @@ fn tpl1_v2_blocks_all_single_rule_omissions() {
             assert_eq!(got, tc.expected);
         }
 
-        let parts: Vec<&str> = row
-            .reference_program
-            .split(';')
-            .map(str::trim)
-            .collect();
+        let parts: Vec<&str> = row.reference_program.split(';').map(str::trim).collect();
         assert_eq!(parts.len(), 4);
 
         let mut any_hit = false;
