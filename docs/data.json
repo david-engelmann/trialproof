@@ -1,9 +1,9 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 38,
+  "record_count": 39,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 35,
+  "sealed_paired_count": 36,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
@@ -652,13 +652,13 @@
           "notes": "Tier 3 US OpenAI open-weight checkpoint (mxfp4 quantized)."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
-        "best_gain_pts": 0.0,
-        "best_malleability": 0.0,
-        "best_grade": "D",
+        "best_gain_pts": 49.2,
+        "best_malleability": 786.3992,
+        "best_grade": "A+",
         "best_tier": "sealed_paired"
       }
     ],
@@ -1687,6 +1687,64 @@
         "region": "CN",
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
+        "regime": "rlvr",
+        "track": "open-v1"
+      }
+    },
+    {
+      "id": "gpt-oss-20b-harmony-lr4e4_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "ddc040fed694050f6bdccd853982b93f56b8a1a9d1daa97b0b0ba353b6f5cba8",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.027632,
+        0.063352
+      ],
+      "cand_ci95": [
+        0.490182,
+        0.577299
+      ],
+      "recomputed_z": 21.3121,
+      "recomputed_mcnemar_p": 1.1889854799826871e-68,
+      "recomputed_e_value": 5.5279500871790525e+54,
+      "malleability_grade": "A+",
+      "on_pareto_frontier": false,
+      "source_file": "gpt-oss-20b-harmony-lr4e4_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "openai/gpt-oss-20b",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.042,
+        "cand_accuracy": 0.534,
+        "delta_pts": 49.2,
+        "error_reduction_ratio": 0.51357,
+        "tv_vs_base": 0.062564,
+        "kl_vs_base": 0.049659,
+        "malleability_per_tv": 786.3992,
+        "pinsker_looseness_x": 2.519,
+        "base_tokens_per_s": 82.63,
+        "cand_tokens_per_s": 66.01,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 21.312127688132655,
+          "mcnemar_p": 1.1889854799826871e-68,
+          "e_value": 5.5279500871790525e+54,
+          "discordant_gain": 250,
+          "discordant_loss": 4,
+          "promote": true
+        },
+        "run_id": "gpt-oss-20b-harmony-lr4e4_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "instruct",
+        "params_b": 20.9,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "OpenAI",
+        "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
         "track": "open-v1"
       }
