@@ -29,7 +29,7 @@ Live site: **https://trialproof.dev/**
   </a>
 </p>
 
-## Live Verified Highlights (`runs/suite-v1`, 39 runs, 2 Pareto Frontier, 7 Crystallization Gaps — `23/23` `standard-v1` Complete, `7/8` `open-v1`)
+## Live Verified Highlights (`runs/suite-v1`, 40 runs, 2 Pareto Frontier, 7 Crystallization Gaps — `23/23` `standard-v1` + `8/8` `open-v1` Complete)
 
 | Model | Region | Task (`split`, `n`) | Base → Cand | Gain (pts) | ERR | TV Drift | Malleability (`Δ/TV`) | Grade |
 | :--- | :---: | :--- | :---: | ---: | ---: | ---: | ---: | :---: |
@@ -68,7 +68,7 @@ Live site: **https://trialproof.dev/**
 
 *\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`). On `standard-v1` `tpl1_novel_dsl`, only `microsoft/Phi-4-mini-instruct`, `Qwen/Qwen3-1.7B`, and `swiss-ai/Apertus-8B-Instruct-2509` pass both KL and `TV <= 0.068` promotion gates (`promote: true`). The 6 runs marked `TV veto` have `tv_vs_base > 0.068` (`durer#23`). † `openai/gpt-oss-20b` and `thinkingmachines/Inkling-2-Mini` (`-Base` and instruct) reflect pre-Harmony `tpl1-v1` runs and should be interpreted with that harness caveat.*
 
-### `open-v1` Targeted Ablations (`7/8` Complete — 6 New Certified `promote: true` Champions)
+### `open-v1` Targeted Ablations (`8/8` Complete — 6 New Certified `promote: true` Champions)
 
 | Model | Region | Arm (`SDPO`, `n=500`) | Base → Cand | Gain (pts) | ERR | TV / KL | Malleability (`Δ/TV`) | Gate Verdict |
 | :--- | :---: | :--- | :---: | ---: | ---: | :---: | ---: | :---: |
@@ -78,9 +78,10 @@ Live site: **https://trialproof.dev/**
 | **`google/gemma-4-E4B-it`** | `US` | Arm 1 (`klguard`, `best_in_budget`) | `52.40% → 100.00%` | **`+47.60`** | **`100.0%`** | **`0.0405`** / **`0.3602`** | **`1175.3`** (`238/0`, `z=21.29`) | **`promote`** |
 | **`openai/gpt-oss-20b`** | `US` | Arm 3 (Harmony `lr=4e-4`, `mxfp4`)‖ | `4.20% → 53.40%` | **`+49.20`** | **`51.4%`** | **`0.0626`** / **`0.0497`** | **`786.4`** (`250/4`, `z=21.31`) | **`promote`** |
 | **`mistralai/Ministral-3-3B-Instruct-2512`** | `EU` | Arm 2 (`lr=2e-5`) | `23.80% → 52.40%` | **`+28.60`** | **`37.5%`** | **`0.0552`** / **`0.0772`** | **`517.9`** (`143/0`, `z=14.14`) | **`promote`** |
+| `thinkingmachines/Inkling-2-Mini-Base` | `US` | Arm 3 (`lr=4e-4`, `modelopt`) | `0.00% → 0.00%` | `0.00` | `0.0%` | `0.0396` / `0.0559` | `0.0` (`0/0`, `z=0.00`) | plateau |
 | `allenai/Olmo-3-1025-7B` | `US` | Arm 2 (`lr=2e-5`) | `12.80% → 0.20%` | `-12.60` | `-14.4%` | `0.0156` / `0.0061` | `-807.9` (`0/63`, `z=-8.48`) | rejected |
 
-*‡ `qwen3-8b-klguard` completed on the earlier pre-`3693d6b` L4 pass (`TV = 0.0322 <= 0.068` and `KL = 0.2904 <= 0.4303` both pass). § `gemma-4-12b-klguard` records `truncated_frac = 0.974`. ‖ `gpt-oss-20b-harmony-lr4e4` records `truncated_frac = 0.464`. Final `8/8` run (`inkling-2-mini-base-lr4e4`) is finishing eval on A100-SXM4-80GB.*
+*‡ `qwen3-8b-klguard` completed on the earlier pre-`3693d6b` L4 pass (`TV = 0.0322 <= 0.068` and `KL = 0.2904 <= 0.4303` both pass). § `gemma-4-12b-klguard` records `truncated_frac = 0.974`. ‖ `gpt-oss-20b-harmony-lr4e4` records `truncated_frac = 0.464`. All 8/8 `open-v1` runs complete.*
 
 ## Six Orthogonal Axes (`suite-v1`)
 

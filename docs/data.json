@@ -1,9 +1,9 @@
 {
   "schema": "trialproof-index-v1",
   "suite": "suite-v1",
-  "record_count": 39,
+  "record_count": 40,
   "verified_receipt_count": 1,
-  "sealed_paired_count": 36,
+  "sealed_paired_count": 37,
   "dev_screening_count": 2,
   "pareto_frontier_ids": [
     "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
@@ -603,7 +603,7 @@
           "notes": "Tier 3 US looped-MoE Base half of Inkling 2 Mini Crystallization Gap pair (modelopt checkpoint)."
         },
         "status": "sealed_paired",
-        "run_count": 1,
+        "run_count": 2,
         "domains_covered": [
           "tpl1_novel_dsl"
         ],
@@ -2525,6 +2525,64 @@
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
         "track": "standard-v1"
+      }
+    },
+    {
+      "id": "inkling-2-mini-base-lr4e4_tpl1_novel_dsl_open-v1",
+      "digest_blake3": "d6407344b54d80e9c1a876118110def022661b7b806815fb288c57b409761524",
+      "tier": "sealed_paired",
+      "base_ci95": [
+        0.0,
+        0.007624
+      ],
+      "cand_ci95": [
+        0.0,
+        0.007624
+      ],
+      "recomputed_z": 0.0,
+      "recomputed_mcnemar_p": 1.0,
+      "recomputed_e_value": 1.0,
+      "malleability_grade": "D",
+      "on_pareto_frontier": false,
+      "source_file": "inkling-2-mini-base-lr4e4_tpl1_novel_dsl_open-v1.json",
+      "record": {
+        "schema": "trialproof-run-v1",
+        "suite": "suite-v1",
+        "model": "thinkingmachines/Inkling-2-Mini-Base",
+        "task": "tpl1_novel_dsl",
+        "split": "test",
+        "n": 500,
+        "manifest_sha256": "9bb0b45b515c6d647657463630b067ea5166f4260d2eaf5609883ccb352ee5f1",
+        "base_accuracy": 0.0,
+        "cand_accuracy": 0.0,
+        "delta_pts": 0.0,
+        "error_reduction_ratio": 0.0,
+        "tv_vs_base": 0.039592,
+        "kl_vs_base": 0.05591,
+        "malleability_per_tv": 0.0,
+        "pinsker_looseness_x": 4.223,
+        "base_tokens_per_s": 12.18,
+        "cand_tokens_per_s": 11.06,
+        "repair_turns": 0,
+        "vote_n": 1,
+        "paired_stats": {
+          "z": 0.0,
+          "mcnemar_p": 1.0,
+          "e_value": 1.0,
+          "discordant_gain": 0,
+          "discordant_loss": 0,
+          "promote": false
+        },
+        "run_id": "inkling-2-mini-base-lr4e4_tpl1_novel_dsl_open-v1",
+        "framework": "durer",
+        "model_variant": "base",
+        "params_b": 26.4,
+        "license": "Apache-2.0",
+        "region": "US",
+        "lab": "Thinking Machines Lab",
+        "tier_class": "tier3_flagship_20_26b",
+        "regime": "rlvr",
+        "track": "open-v1"
       }
     },
     {
