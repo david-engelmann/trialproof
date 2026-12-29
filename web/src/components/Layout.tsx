@@ -82,7 +82,7 @@ export function Layout({
               href="https://github.com/david-engelmann/trialproof"
               target="_blank"
               rel="noreferrer"
-              className="icon-btn"
+              className="icon-btn desktop-only-action"
             >
               GitHub
             </a>
@@ -113,6 +113,14 @@ export function Layout({
               {item.label}
             </a>
           ))}
+          <a
+            href="https://github.com/david-engelmann/trialproof"
+            target="_blank"
+            rel="noreferrer"
+            className="nav-link"
+          >
+            GitHub ↗
+          </a>
         </nav>
       </header>
 

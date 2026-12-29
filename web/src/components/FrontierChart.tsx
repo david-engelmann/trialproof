@@ -66,7 +66,7 @@ export function FrontierChart({ records, onSelectModel }: FrontierChartProps) {
         viewBox={`0 0 ${W} ${H}`}
         className="chart-svg"
         role="img"
-        aria-label="Malleability Frontier scatter plot of Paired Gain vs 512-anchor TV Drift"
+        aria-label="Malleability Frontier scatter plot of Paired Gain vs TV Drift (256 TPL-1 / 512 SQL anchors)"
       >
         {/* Grid */}
         {tvTicks.map((t) => (
@@ -182,7 +182,7 @@ export function FrontierChart({ records, onSelectModel }: FrontierChartProps) {
           fontSize="11"
           fontWeight="600"
         >
-          512-anchor TV Drift vs. Base (lower is cleaner)
+          TV Drift vs. Base (256 TPL-1 / 512 SQL anchors; lower is cleaner)
         </text>
         <text
           x={15}

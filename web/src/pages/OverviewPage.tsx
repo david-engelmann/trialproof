@@ -43,7 +43,9 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
 
   const paretoRecords = useMemo(
     () =>
-      RECORDS.filter((er) => er.on_pareto_frontier).sort(
+      RECORDS.filter(
+        (er) => er.on_pareto_frontier && er.record.paired_stats?.promote === true
+      ).sort(
         (a, b) => (b.record.malleability_per_tv ?? 0) - (a.record.malleability_per_tv ?? 0)
       ),
     []
@@ -76,9 +78,11 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
           <strong>trialproof</strong> stress-tests checkpoints as trainable
           materials: pairing every <strong>Pre-RL Base</strong> evaluation
           against its <strong>Post-RL Refined</strong> twin on frozen splits
-          with 512-anchor Total Variation drift, KL/TV promotion gates,
-          Crystallization Gaps, and a deterministic <code>TPL-1</code> DSL
-          verifier.
+          with Total Variation drift (256 anchors for TPL-1 runs, 35/40; 512
+          anchors for SQL runs, 5/40), KL/TV promotion gates, Crystallization
+          Gaps, and a deterministic <code>TPL-1</code> DSL verifier (
+          <code>suite-v1</code> checks whether an answer passes all 5 random
+          test cases; <code>tpl1-v2</code> adds branch-and-boundary coverage).
         </p>
         <div className="hero-actions">
           <a
@@ -133,7 +137,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
         <div className="kpi-card accent">
           <span className="kpi-label">Pareto Frontier</span>
           <span className="kpi-value">{INDEX.pareto_frontier_ids.length}</span>
-          <span className="kpi-sub">Non-dominated Δ/TV vs TV</span>
+          <span className="kpi-sub">accuracy gain (delta_pts) vs. TV drift</span>
         </div>
         <div className="kpi-card ok">
           <span className="kpi-label">Certified Promoted</span>
@@ -210,7 +214,7 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
             <div>
               <h2 className="panel-title">Malleability Frontier</h2>
               <div className="panel-sub">
-                Paired gain (pts) vs. 512-anchor TV drift · Click any specimen
+                Paired gain (pts) vs. TV drift (256 TPL-1 / 512 SQL anchors) · Click any specimen
               </div>
             </div>
             <span className="badge badge-pareto">
@@ -360,7 +364,17 @@ export function OverviewPage({ navigate }: OverviewPageProps) {
       </section>
 
       <div className="section-header">
-        <h2 className="section-title">Current Pareto Frontier Champions</h2>
+        <div>
+          <h2 className="section-title">Current Pareto Frontier Champions</h2>
+          <div className="section-sub">
+            Certified <code>promote: true</code> runs on the{" "}
+            <code>delta_pts</code> vs. <code>tv_vs_base</code> Pareto frontier.
+            Rejected/vetoed points (such as{" "}
+            <code>Ministral-3-8B-Instruct-2512</code>,{" "}
+            <code>TV 0.0714 &gt; 0.068</code>, <code>promote: false</code>) are
+            excluded from champions.
+          </div>
+        </div>
         <a
           href="/leaderboard"
           onClick={(e) => {

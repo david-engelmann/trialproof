@@ -54,5 +54,5 @@
 <text x="661.0" y="192.2" fill="#e5e7eb" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2">gemma-4-12b</text>
 <text x="831.0" y="192.2" fill="#f59e0b" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.2" font-weight="700">0.0%</text>
 <text x="24" y="224" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">trialproof.dev · trialproof-run-v1</text>
-<text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 512-anchor TV drift</text>
+<text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 256 TPL-1 / 512 SQL anchors</text>
 </svg>

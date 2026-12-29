@@ -1,7 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { fmtNum, fmtPct, fmtSigned, RECORD_BY_ID } from "../lib/data";
 import { KL_GATE_MAX, TV_GATE_MAX } from "../lib/picker";
-import { validateRunJson } from "../lib/validator";
+import {
+  hasReceiptSigningFields,
+  validateRunJson,
+  validateRunJsonAsync,
+} from "../lib/validator";
 
 const PRESETS: { label: string; getJson: () => string }[] = [
   {
@@ -18,6 +22,15 @@ const PRESETS: { label: string; getJson: () => string }[] = [
     getJson: () =>
       JSON.stringify(
         RECORD_BY_ID.get("qwen3-8b_tpl1_novel_dsl_standard-v1")?.record ?? {},
+        null,
+        2
+      ),
+  },
+  {
+    label: "Valid Ring-0 Receipt (Qwen3-1.7B SQL)",
+    getJson: () =>
+      JSON.stringify(
+        RECORD_BY_ID.get("qwen3-1.7b_text2sql-final-exam_durer-v1")?.record ?? {},
         null,
         2
       ),
@@ -55,7 +68,44 @@ const PRESETS: { label: string; getJson: () => string }[] = [
 export function SubmitValidatorPage() {
   const [rawJson, setRawJson] = useState<string>(() => PRESETS[0].getJson());
 
-  const result = useMemo(() => validateRunJson(rawJson), [rawJson]);
+  const syncResult = useMemo(() => validateRunJson(rawJson), [rawJson]);
+  const [asyncResult, setAsyncResult] = useState<typeof syncResult | null>(null);
+  const [sigStatus, setSigStatus] = useState<"idle" | "checking" | "verified" | "failed">("idle");
+
+  useEffect(() => {
+    let cancelled = false;
+    setAsyncResult(null);
+
+    let parsed: Record<string, unknown> | null = null;
+    try {
+      const val = JSON.parse(rawJson);
+      if (val && typeof val === "object" && !Array.isArray(val)) {
+        parsed = val as Record<string, unknown>;
+      }
+    } catch {
+      parsed = null;
+    }
+
+    if (!parsed || !hasReceiptSigningFields(parsed.receipt) || !syncResult.valid) {
+      setSigStatus(parsed && hasReceiptSigningFields(parsed.receipt) ? "failed" : "idle");
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    setSigStatus("checking");
+    void validateRunJsonAsync(rawJson).then((res) => {
+      if (cancelled) return;
+      setAsyncResult(res);
+      setSigStatus(res.valid ? "verified" : "failed");
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [rawJson, syncResult]);
+
+  const result = asyncResult ?? syncResult;
 
   return (
     <div>
@@ -183,6 +233,15 @@ export function SubmitValidatorPage() {
                 <span className="badge">
                   Pinsker √(KL/2): {fmtNum(result.computed.pinskerBound, 4)}
                 </span>
+                {sigStatus === "checking" && (
+                  <span className="badge">Ed25519 Receipt: verifying…</span>
+                )}
+                {sigStatus === "verified" && (
+                  <span className="badge badge-promoted">Ed25519 Receipt: VERIFIED</span>
+                )}
+                {sigStatus === "failed" && (
+                  <span className="badge badge-tv">Ed25519 Receipt: INVALID</span>
+                )}
               </div>
 
               {result.errors.length > 0 && (
@@ -217,8 +276,8 @@ export function SubmitValidatorPage() {
 
               {result.valid && result.warnings.length === 0 && (
                 <div className="callout ok" style={{ fontSize: 13 }}>
-                  All schema, derived-axis, Pinsker, HTTPS URL, and gate checks
-                  passed cleanly.
+                  All schema, derived-axis, Pinsker, HTTPS URL, receipt
+                  signature, and gate checks passed cleanly.
                 </div>
               )}
             </div>
@@ -229,15 +288,18 @@ export function SubmitValidatorPage() {
               <h2 className="panel-title">CLI Verification &amp; Submission</h2>
             </div>
             <div className="panel-body">
-              <pre className="code-block">{`# 1. Validate your run JSON fail-closed with the Rust CLI
-cargo run -- validate runs/suite-v1 --strict
+              <pre className="code-block">{`# 1. Validate a single sealed submission (split: "test") fail-closed
+cargo run -- validate <your-run.json> --strict
 
-# 2. Rebuild the zero-CDN site & verify byte-exact docs/
+# 2. Validate the full archive (includes 2 dev screening runs)
+cargo run -- validate runs/suite-v1
+
+# 3. Rebuild the zero-CDN site & verify byte-exact docs/
 cargo run -- build-site --runs runs/suite-v1 \\
   --out docs --suite suites/suite-v1-launch.json
 cargo run -- doctor
 
-# 3. Preview matrix coverage
+# 4. Preview matrix coverage
 cargo run -- matrix --suite suites/suite-v1-launch.json \\
   --runs runs/suite-v1`}</pre>
             </div>

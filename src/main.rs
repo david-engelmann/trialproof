@@ -5,7 +5,9 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use trialproof::compare::{compare_twins, compute_crystallization_gaps, compute_pareto_frontier};
-use trialproof::dsl::{TplTestCase, TplValue, eval_tpl1_program, generate_tpl1_dataset};
+use trialproof::dsl::{
+    TplTestCase, TplValue, eval_tpl1_program, generate_tpl1_dataset, generate_tpl1_v2_dataset,
+};
 use trialproof::render::build_site;
 use trialproof::schema::{EnrichedRecord, LeaderboardIndex, TrialproofRecord};
 use trialproof::stats::{enrich_record, record_digest_blake3};
@@ -104,6 +106,8 @@ enum DslCommands {
         seed: u64,
         #[arg(long, default_value_t = 200)]
         count: usize,
+        #[arg(long, default_value = "v1")]
+        version: String,
         #[arg(long)]
         out: PathBuf,
         #[arg(long)]
@@ -460,10 +464,19 @@ fn run() -> Result<(), String> {
             DslCommands::Generate {
                 seed,
                 count,
+                version,
                 out,
                 manifest,
             } => {
-                let ds = generate_tpl1_dataset(seed, count);
+                let ds = match version.as_str() {
+                    "v1" => generate_tpl1_dataset(seed, count),
+                    "v2" => generate_tpl1_v2_dataset(seed, count),
+                    other => {
+                        return Err(format!(
+                            "unsupported --version '{other}'; expected 'v1' or 'v2'"
+                        ));
+                    }
+                };
                 if let Some(parent) = out.parent()
                     && !parent.as_os_str().is_empty()
                 {
@@ -557,7 +570,7 @@ fn run() -> Result<(), String> {
                     "license", "provenance_url", "attestation_digest_blake3", "notes",
                     "region", "lab", "tier_class", "regime", "track",
                     "pre_rl_headroom", "lr_bandwidth", "compounding_curve",
-                    "schlieren_diff", "quantization_fidelity", "quant_format"
+                    "schlieren_diff", "quantization_fidelity", "quant_format", "grader_version"
                 ],
                 "evidence_tiers": ["verified_receipt", "sealed_paired", "dev_screening"],
                 "regions": trialproof::validate::VALID_REGIONS,

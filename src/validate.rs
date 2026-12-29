@@ -1,10 +1,10 @@
 //! Fail-closed validation for `trialproof-run-v1` records.
 
-use ed25519_dalek::VerifyingKey;
+use ed25519_dalek::{Signature, VerifyingKey};
 use serde::{Deserialize, Serialize};
 
 use crate::TRIALPROOF_SCHEMA;
-use crate::schema::TrialproofRecord;
+use crate::schema::{ReceiptRef, TrialproofRecord};
 use crate::stats::{compute_axes, mcnemar_exact_p, paired_z};
 
 /// Minimum paired evaluation sample size allowed in `trialproof`.
@@ -69,6 +69,71 @@ fn check_hex(label: &str, value: &str, expected_bytes: usize, errors: &mut Vec<S
     if hex::decode(value).is_err() {
         errors.push(format!("{label}: invalid hexadecimal encoding"));
     }
+}
+
+/// Cryptographically verify a `durer` Ring-0 Ed25519 receipt signature.
+///
+/// Exact canonical signed message:
+/// `b"DURER-RECEIPT-V1\0" || committed_version.to_be_bytes() || artifact_digest_hex.as_bytes() || b"\0" || merkle_root_hex.as_bytes() || b"\0" || leaf_index.to_be_bytes()`
+pub fn verify_receipt_signature(receipt: &ReceiptRef) -> Result<(), String> {
+    let committed_version = receipt
+        .committed_version
+        .ok_or_else(|| "receipt.committed_version is required for signature verification".to_string())?;
+    let digest_hex = receipt
+        .artifact_digest_hex
+        .as_deref()
+        .ok_or_else(|| "receipt.artifact_digest_hex is required for signature verification".to_string())?;
+    let root_hex = receipt
+        .merkle_root_hex
+        .as_deref()
+        .ok_or_else(|| "receipt.merkle_root_hex is required for signature verification".to_string())?;
+    let leaf_index = receipt
+        .leaf_index
+        .ok_or_else(|| "receipt.leaf_index is required for signature verification".to_string())?;
+    let pk_hex = receipt
+        .ring0_pubkey_hex
+        .as_deref()
+        .ok_or_else(|| "receipt.ring0_pubkey_hex is required for signature verification".to_string())?;
+    let sig_hex = receipt
+        .ring0_signature_hex
+        .as_deref()
+        .ok_or_else(|| "receipt.ring0_signature_hex is required for signature verification".to_string())?;
+
+    if digest_hex.len() != 64 || hex::decode(digest_hex).is_err() {
+        return Err("receipt.artifact_digest_hex must be 64 hex chars (32 bytes)".to_string());
+    }
+    if root_hex.len() != 64 || hex::decode(root_hex).is_err() {
+        return Err("receipt.merkle_root_hex must be 64 hex chars (32 bytes)".to_string());
+    }
+    let pk_bytes = hex::decode(pk_hex)
+        .map_err(|_| "receipt.ring0_pubkey_hex: invalid hexadecimal encoding".to_string())?;
+    let pk_arr: [u8; 32] = pk_bytes
+        .try_into()
+        .map_err(|_| "receipt.ring0_pubkey_hex: expected 64 hex chars (32 bytes)".to_string())?;
+    let verifying_key = VerifyingKey::from_bytes(&pk_arr)
+        .map_err(|_| "receipt.ring0_pubkey_hex: bytes are not a valid Ed25519 public key".to_string())?;
+
+    let sig_bytes = hex::decode(sig_hex)
+        .map_err(|_| "receipt.ring0_signature_hex: invalid hexadecimal encoding".to_string())?;
+    let sig_arr: [u8; 64] = sig_bytes
+        .try_into()
+        .map_err(|_| "receipt.ring0_signature_hex: expected 128 hex chars (64 bytes)".to_string())?;
+    let signature = Signature::from_bytes(&sig_arr);
+
+    let mut msg = Vec::with_capacity(
+        b"DURER-RECEIPT-V1\0".len() + 8 + digest_hex.len() + 1 + root_hex.len() + 1 + 8,
+    );
+    msg.extend_from_slice(b"DURER-RECEIPT-V1\0");
+    msg.extend_from_slice(&committed_version.to_be_bytes());
+    msg.extend_from_slice(digest_hex.as_bytes());
+    msg.push(0);
+    msg.extend_from_slice(root_hex.as_bytes());
+    msg.push(0);
+    msg.extend_from_slice(&leaf_index.to_be_bytes());
+
+    verifying_key
+        .verify_strict(&msg, &signature)
+        .map_err(|e| format!("receipt Ed25519 signature verification failed: {e}"))
 }
 
 /// Validate a `TrialproofRecord` fail-closed against mathematical, statistical,
@@ -455,6 +520,17 @@ pub fn validate_record(rec: &TrialproofRecord, strict: bool) -> ValidationReport
         }
         if let Some(ref sig_hex) = receipt.ring0_signature_hex {
             check_hex("receipt.ring0_signature_hex", sig_hex, 64, &mut errors);
+        }
+        let has_signing_field = receipt.committed_version.is_some()
+            || receipt.artifact_digest_hex.is_some()
+            || receipt.merkle_root_hex.is_some()
+            || receipt.leaf_index.is_some()
+            || receipt.ring0_pubkey_hex.is_some()
+            || receipt.ring0_signature_hex.is_some();
+        if has_signing_field
+            && let Err(msg) = verify_receipt_signature(receipt)
+        {
+            errors.push(msg);
         }
     }
 

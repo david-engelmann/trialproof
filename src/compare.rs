@@ -251,6 +251,7 @@ mod tests {
             schlieren_diff: None,
             quantization_fidelity: None,
             quant_format: None,
+            grader_version: None,
         };
         enrich_record(rec, Some(model.to_string()))
     }

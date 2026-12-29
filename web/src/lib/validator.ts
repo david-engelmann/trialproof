@@ -31,9 +31,138 @@ const VALID_TIERS = new Set([
   "tier3_flagship_20_26b",
 ]);
 const HEX64_RE = /^[0-9a-fA-F]{64}$/;
+const HEX128_RE = /^[0-9a-fA-F]{128}$/;
 const QUANT_RE = /^[A-Za-z0-9_-]+$/;
 const AXIS_TOL = 1e-3;
 const PINSKER_TOL = 1e-4;
+
+function hexToBytes(hex: string): Uint8Array<ArrayBuffer> {
+  const buf = new ArrayBuffer(hex.length / 2);
+  const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes;
+}
+
+function isNonNegSafeInt(v: unknown): v is number {
+  return typeof v === "number" && Number.isInteger(v) && Number.isSafeInteger(v) && v >= 0;
+}
+
+/**
+ * Cryptographically verify a `durer` Ring-0 Ed25519 receipt signature using Web Crypto API.
+ * Mirrors `verify_receipt_signature` in `src/validate.rs` bit-for-bit:
+ * `b"DURER-RECEIPT-V1\0" || committed_version.to_be_bytes() || artifact_digest_hex || b"\0" || merkle_root_hex || b"\0" || leaf_index.to_be_bytes()`
+ */
+export async function verifyReceiptSignature(
+  receipt: Record<string, unknown>
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const committedVersion = receipt.committed_version;
+  const digestHex = receipt.artifact_digest_hex;
+  const rootHex = receipt.merkle_root_hex;
+  const leafIndex = receipt.leaf_index;
+  const pkHex = receipt.ring0_pubkey_hex;
+  const sigHex = receipt.ring0_signature_hex;
+
+  if (!isNonNegSafeInt(committedVersion)) {
+    return {
+      ok: false,
+      message: "receipt.committed_version is required (non-negative integer) for signature verification.",
+    };
+  }
+  if (typeof digestHex !== "string" || !HEX64_RE.test(digestHex)) {
+    return {
+      ok: false,
+      message: "receipt.artifact_digest_hex must be 64 hexadecimal characters (32 bytes).",
+    };
+  }
+  if (typeof rootHex !== "string" || !HEX64_RE.test(rootHex)) {
+    return {
+      ok: false,
+      message: "receipt.merkle_root_hex must be 64 hexadecimal characters (32 bytes).",
+    };
+  }
+  if (!isNonNegSafeInt(leafIndex)) {
+    return {
+      ok: false,
+      message: "receipt.leaf_index is required (non-negative integer) for signature verification.",
+    };
+  }
+  if (typeof pkHex !== "string" || !HEX64_RE.test(pkHex)) {
+    return {
+      ok: false,
+      message: "receipt.ring0_pubkey_hex must be 64 hexadecimal characters (32 bytes).",
+    };
+  }
+  if (typeof sigHex !== "string" || !HEX128_RE.test(sigHex)) {
+    return {
+      ok: false,
+      message: "receipt.ring0_signature_hex must be 128 hexadecimal characters (64 bytes).",
+    };
+  }
+
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) {
+    return { ok: false, message: "Web Crypto API (crypto.subtle) is unavailable in this environment." };
+  }
+
+  let key: CryptoKey;
+  try {
+    key = await subtle.importKey("raw", hexToBytes(pkHex), { name: "Ed25519" }, false, ["verify"]);
+  } catch (err) {
+    return {
+      ok: false,
+      message: `receipt.ring0_pubkey_hex is not a valid Ed25519 public key: ${err instanceof Error ? err.message : String(err)}`,
+    };
+  }
+
+  const enc = new TextEncoder();
+  const prefix = enc.encode("DURER-RECEIPT-V1\0");
+  const digestBytes = enc.encode(digestHex);
+  const rootBytes = enc.encode(rootHex);
+  const msg = new Uint8Array(
+    prefix.length + 8 + digestBytes.length + 1 + rootBytes.length + 1 + 8
+  );
+  const dv = new DataView(msg.buffer);
+  let offset = 0;
+  msg.set(prefix, offset);
+  offset += prefix.length;
+  dv.setBigUint64(offset, BigInt(committedVersion), false);
+  offset += 8;
+  msg.set(digestBytes, offset);
+  offset += digestBytes.length;
+  msg[offset++] = 0;
+  msg.set(rootBytes, offset);
+  offset += rootBytes.length;
+  msg[offset++] = 0;
+  dv.setBigUint64(offset, BigInt(leafIndex), false);
+
+  try {
+    const valid = await subtle.verify("Ed25519", key, hexToBytes(sigHex), msg);
+    if (!valid) {
+      return { ok: false, message: "receipt Ed25519 signature verification failed." };
+    }
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      message: `receipt Ed25519 signature verification failed: ${err instanceof Error ? err.message : String(err)}`,
+    };
+  }
+}
+
+export function hasReceiptSigningFields(receipt: unknown): receipt is Record<string, unknown> {
+  if (!receipt || typeof receipt !== "object" || Array.isArray(receipt)) return false;
+  const rc = receipt as Record<string, unknown>;
+  return (
+    rc.committed_version != null ||
+    rc.artifact_digest_hex != null ||
+    rc.merkle_root_hex != null ||
+    rc.leaf_index != null ||
+    rc.ring0_pubkey_hex != null ||
+    rc.ring0_signature_hex != null
+  );
+}
 
 function isFiniteNum(v: unknown): v is number {
   return typeof v === "number" && Number.isFinite(v);
@@ -399,6 +528,47 @@ export function validateRunJson(rawJson: string): ClientValidationResult {
       ? computeGrade(deltaPts, malleabilityPerTv, errVal, minRet)
       : null;
 
+  // Receipt format checks (cryptographic Ed25519 verification runs via verifyReceiptSignature / validateRunJsonAsync).
+  if (hasReceiptSigningFields(r.receipt)) {
+    const rc = r.receipt;
+    if (!isNonNegSafeInt(rc.committed_version)) {
+      errors.push({
+        field: "receipt.committed_version",
+        message: "receipt.committed_version is required (non-negative integer) for signature verification.",
+      });
+    }
+    if (typeof rc.artifact_digest_hex !== "string" || !HEX64_RE.test(rc.artifact_digest_hex)) {
+      errors.push({
+        field: "receipt.artifact_digest_hex",
+        message: "receipt.artifact_digest_hex must be 64 hexadecimal characters (32 bytes).",
+      });
+    }
+    if (typeof rc.merkle_root_hex !== "string" || !HEX64_RE.test(rc.merkle_root_hex)) {
+      errors.push({
+        field: "receipt.merkle_root_hex",
+        message: "receipt.merkle_root_hex must be 64 hexadecimal characters (32 bytes).",
+      });
+    }
+    if (!isNonNegSafeInt(rc.leaf_index)) {
+      errors.push({
+        field: "receipt.leaf_index",
+        message: "receipt.leaf_index is required (non-negative integer) for signature verification.",
+      });
+    }
+    if (typeof rc.ring0_pubkey_hex !== "string" || !HEX64_RE.test(rc.ring0_pubkey_hex)) {
+      errors.push({
+        field: "receipt.ring0_pubkey_hex",
+        message: "receipt.ring0_pubkey_hex must be 64 hexadecimal characters (32 bytes).",
+      });
+    }
+    if (typeof rc.ring0_signature_hex !== "string" || !HEX128_RE.test(rc.ring0_signature_hex)) {
+      errors.push({
+        field: "receipt.ring0_signature_hex",
+        message: "receipt.ring0_signature_hex must be 128 hexadecimal characters (64 bytes).",
+      });
+    }
+  }
+
   return {
     valid: errors.length === 0,
     errors,
@@ -415,4 +585,29 @@ export function validateRunJson(rawJson: string): ClientValidationResult {
       verdict,
     },
   };
+}
+
+/** Full client-side validation including async Ed25519 receipt signature verification. */
+export async function validateRunJsonAsync(rawJson: string): Promise<ClientValidationResult> {
+  const syncRes = validateRunJson(rawJson);
+  if (!syncRes.valid) return syncRes;
+
+  let data: Record<string, unknown>;
+  try {
+    data = JSON.parse(rawJson) as Record<string, unknown>;
+  } catch {
+    return syncRes;
+  }
+
+  if (hasReceiptSigningFields(data.receipt)) {
+    const sigRes = await verifyReceiptSignature(data.receipt);
+    if (!sigRes.ok) {
+      return {
+        ...syncRes,
+        valid: false,
+        errors: [...syncRes.errors, { field: "receipt", message: sigRes.message }],
+      };
+    }
+  }
+  return syncRes;
 }

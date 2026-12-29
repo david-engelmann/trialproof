@@ -173,12 +173,10 @@ pub fn record_digest_blake3(rec: &TrialproofRecord) -> String {
 /// Assign deterministic evidence tier from split, manifest hash, paired stats, and receipt.
 pub fn classify_tier(rec: &TrialproofRecord) -> EvidenceTier {
     let is_sealed = rec.split == "test" && rec.manifest_sha256.is_some();
-    let has_receipt = rec.receipt.as_ref().is_some_and(|r| {
-        r.artifact_digest_hex.is_some()
-            && r.merkle_root_hex.is_some()
-            && r.ring0_pubkey_hex.is_some()
-            && r.ring0_signature_hex.is_some()
-    });
+    let has_receipt = rec
+        .receipt
+        .as_ref()
+        .is_some_and(|r| crate::validate::verify_receipt_signature(r).is_ok());
     let has_paired = rec
         .paired_stats
         .as_ref()

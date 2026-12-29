@@ -36,5 +36,6 @@
   "lab": "Google",
   "tier_class": "tier2_workstation_7_9b",
   "regime": "rlvr",
-  "track": "open-v1"
+  "track": "open-v1",
+  "grader_version": "tpl1-strict-v2"
 }

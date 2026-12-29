@@ -9,7 +9,7 @@ export const TPL1_INT_FIELDS = ["score", "age", "amount"] as const;
 export const TPL1_STR_FIELDS = ["tier", "region"] as const;
 export const TPL1_BOOL_FIELDS = ["flagged"] as const;
 
-export type TplValue = boolean | number | string;
+export type TplValue = boolean | number | bigint | string;
 
 export type TplOp = "==" | "!=" | ">=" | "<=" | ">" | "<" | " IN ";
 
@@ -61,8 +61,14 @@ export interface TplDataset {
 const MASK64 = 0xffff_ffff_ffff_ffffn;
 const I64_MIN = -9223372036854775808n;
 const I64_MAX = 9223372036854775807n;
-const I64_RE = /^-?\d+$/;
+const MIN_SAFE_BIG = BigInt(Number.MIN_SAFE_INTEGER);
+const MAX_SAFE_BIG = BigInt(Number.MAX_SAFE_INTEGER);
+const I64_RE = /^[+-]?\d+$/;
 const IDENT_RE = /^[A-Za-z0-9_-]+$/;
+
+function isTplInt(v: TplValue): v is number | bigint {
+  return (typeof v === "number" && Number.isInteger(v)) || typeof v === "bigint";
+}
 
 function parseI64(raw: string): bigint | null {
   if (!I64_RE.test(raw)) return null;
@@ -81,8 +87,8 @@ function clampI64(v: bigint): bigint {
   return v;
 }
 
-function toTplNumber(v: bigint): number {
-  return Number(v);
+function toTplInt(v: bigint): number | bigint {
+  return v >= MIN_SAFE_BIG && v <= MAX_SAFE_BIG ? Number(v) : v;
 }
 
 function splitOnce(str: string, sep: string): [string, string] | null {
@@ -100,7 +106,7 @@ function parseScalar(raw: string): TplValue {
   if (low === "true") return true;
   if (low === "false") return false;
   const intVal = parseI64(t);
-  if (intVal !== null) return toTplNumber(intVal);
+  if (intVal !== null) return toTplInt(intVal);
 
   let unquoted = t;
   if (
@@ -160,7 +166,7 @@ function parsePredicate(raw: string): TplPredicate {
     }
     const values = tok === " IN " ? parseList(rhs) : [parseScalar(rhs)];
     if (tok === ">=" || tok === "<=" || tok === ">" || tok === "<") {
-      if (typeof values[0] !== "number") {
+      if (!isTplInt(values[0])) {
         throw new Error(`ordering operator '${tok}' requires integer operand in '${t}'`);
       }
     }
@@ -289,6 +295,9 @@ export function parseTpl1Program(source: string): TplProgram {
 }
 
 function valuesEqual(a: TplValue, b: TplValue): boolean {
+  if (isTplInt(a) && isTplInt(b)) {
+    return BigInt(a) === BigInt(b);
+  }
   return typeof a === typeof b && a === b;
 }
 
@@ -308,16 +317,17 @@ function evalPredicate(pred: TplPredicate, input: Record<string, TplValue>): boo
     case "<=":
     case ">":
     case "<": {
-      if (typeof val !== "number" || typeof pred.values[0] !== "number") {
+      if (!isTplInt(val) || !isTplInt(pred.values[0])) {
         throw new Error(
           `type error: field '${pred.field}' is not an integer for ordering comparison`
         );
       }
-      const b = pred.values[0];
-      if (pred.op === ">=") return val >= b;
-      if (pred.op === "<=") return val <= b;
-      if (pred.op === ">") return val > b;
-      return val < b;
+      const a = BigInt(val);
+      const b = BigInt(pred.values[0]);
+      if (pred.op === ">=") return a >= b;
+      if (pred.op === "<=") return a <= b;
+      if (pred.op === ">") return a > b;
+      return a < b;
     }
   }
 }
@@ -330,27 +340,27 @@ function evalAction(action: TplAction, input: Record<string, TplValue>): TplValu
       return action.label;
     case "ADD": {
       const a = input.amount;
-      if (typeof a !== "number" || !Number.isInteger(a)) {
+      if (!isTplInt(a)) {
         throw new Error("ADD requires integer input field 'amount'");
       }
-      return toTplNumber(clampI64(BigInt(a) + action.delta));
+      return toTplInt(clampI64(BigInt(a) + action.delta));
     }
     case "MUL": {
       const a = input.amount;
-      if (typeof a !== "number" || !Number.isInteger(a)) {
+      if (!isTplInt(a)) {
         throw new Error("MUL requires integer input field 'amount'");
       }
-      return toTplNumber(clampI64(BigInt(a) * action.factor));
+      return toTplInt(clampI64(BigInt(a) * action.factor));
     }
     case "CLAMP": {
       const a = input.amount;
-      if (typeof a !== "number" || !Number.isInteger(a)) {
+      if (!isTplInt(a)) {
         throw new Error("CLAMP requires integer input field 'amount'");
       }
       const ab = BigInt(a);
-      if (ab < action.lo) return toTplNumber(action.lo);
-      if (ab > action.hi) return toTplNumber(action.hi);
-      return a;
+      if (ab < action.lo) return toTplInt(action.lo);
+      if (ab > action.hi) return toTplInt(action.hi);
+      return toTplInt(ab);
     }
   }
 }

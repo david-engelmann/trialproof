@@ -19,7 +19,7 @@
   "paired_stats": {
     "z": 10.935884001722796,
     "mcnemar_p": 1.140994570419725e-27,
-    "e_value": 4.2959658156765594e24,
+    "e_value": 4.2959658156765594e+24,
     "discordant_gain": 241,
     "discordant_loss": 58,
     "promote": true
@@ -57,5 +57,6 @@
   "regime": "rlvr",
   "track": "open-v1",
   "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-18_push/compound_hot/seed_0_ledger.jsonl",
-  "notes": "Round 1 of 3-round compounding run (pr077_compound_hot_qwen3_0_6b_text2sql_lora_r8, seed_0, eval_cone_blake3 f0f18115...)."
+  "notes": "Round 1 of 3-round compounding run (pr077_compound_hot_qwen3_0_6b_text2sql_lora_r8, seed_0, eval_cone_blake3 f0f18115...).",
+  "grader_version": "text2sql-sqlite-v1"
 }

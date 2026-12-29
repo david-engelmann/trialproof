@@ -13,7 +13,7 @@ Live site: **https://trialproof.dev/**
 
 <p align="center">
   <a href="https://trialproof.dev/">
-    <img src="docs/assets/malleability-frontier.svg" alt="trialproof Malleability Frontier plotting Paired Gain vs 512-anchor TV Drift" width="100%"/>
+    <img src="docs/assets/malleability-frontier.svg" alt="trialproof Malleability Frontier plotting accuracy gain (delta_pts) against measured TV drift (256 anchors for TPL-1 runs, 512 anchors for SQL runs)" width="100%"/>
   </a>
 </p>
 
@@ -66,7 +66,7 @@ Live site: **https://trialproof.dev/**
 | `allenai/Olmo-3-1025-7B` | `US` | `tpl1_novel_dsl` (`SDPO`, `500`) | `12.60% → 0.00%` | `-12.60` | `-14.4%` | `0.0634` | `-198.9` (`0/63`, rejected) | `D` |
 | `mistralai/Ministral-3-3B-Instruct-2512` | `EU` | `tpl1_novel_dsl` (`SDPO`, `500`) | `23.80% → 4.00%` | `-19.80` | `-26.0%` | `0.0954` | `-207.5` (`0/99`, rejected) | `D` |
 
-*\* Pareto frontier (`malleability_per_tv` vs `tv_vs_base`). On `standard-v1` `tpl1_novel_dsl`, only `microsoft/Phi-4-mini-instruct`, `Qwen/Qwen3-1.7B`, and `swiss-ai/Apertus-8B-Instruct-2509` pass both KL and `TV <= 0.068` promotion gates (`promote: true`). The 6 runs marked `TV veto` have `tv_vs_base > 0.068` (`durer#23`). † `openai/gpt-oss-20b` and `thinkingmachines/Inkling-2-Mini` (`-Base` and instruct) reflect pre-Harmony `tpl1-v1` runs and should be interpreted with that harness caveat.*
+*\* Pareto frontier compares accuracy gain (`delta_pts`) against measured TV drift (`tv_vs_base`, matching `src/compare.rs`). Note that `ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1` lies on the raw `(TV, delta_pts)` envelope but is TV-vetoed (`TV 0.0714 > 0.068`, `promote: false`) and excluded from certified champions. Eight of the 23 `standard-v1` runs stay within both KL and TV caps; three of those eight also show statistically significant gain (`promote: true`): `microsoft/Phi-4-mini-instruct`, `Qwen/Qwen3-1.7B`, and `swiss-ai/Apertus-8B-Instruct-2509`. The 6 runs marked `TV veto` have `tv_vs_base > 0.068` (`durer#23`). † On `standard-v1`, `openai/gpt-oss-20b` (`0.0% → 0.0%`) and `thinkingmachines/Inkling-2-Mini` (`-Base` and instruct) reflect pre-Harmony `tpl1-v1` runs; `openai/gpt-oss-20b`'s `open-v1` run (`4.2% → 53.4%`, `promote: true`) used the Harmony `tpl1-strict-v2` parser. On `suite-v1` `tpl1_novel_dsl`, a score reflects whether an answer **passes all 5 test cases** (not full semantic equivalence); `tpl1-v2` adds 9–10 branch- and boundary-covering test cases per question via `cargo run -- dsl generate --version v2`.*
 
 ### `open-v1` Targeted Ablations (`8/8` Complete — 6 New Certified `promote: true` Champions)
 
@@ -89,7 +89,7 @@ Live site: **https://trialproof.dev/**
 | :--- | :--- | :--- |
 | 1. Latent Headroom | `pre_rl_headroom` | Pre-RL `pass@8 - pass@1` and mean token entropy on `dev` |
 | 2. Plasticity / Yield | `delta_pts`, `error_reduction_ratio`, `z`, `mcnemar_p`, `e_value` | Paired gain & error reduction across RLVR (`text2sql`, `code_mbpp`) and SFT/RL (`tpl1_novel_dsl`) |
-| 3. Drift Efficiency | `malleability_per_tv`, `tv_vs_base`, `kl_vs_base`, `pinsker_looseness_x` | Points gained per unit of 512-anchor total-variation drift |
+| 3. Drift Efficiency | `malleability_per_tv`, `tv_vs_base`, `kl_vs_base`, `pinsker_looseness_x` | Points gained per unit of total-variation drift (256 anchors for TPL-1 runs, 35 of 40; 512 anchors for SQL runs, 5 of 40) |
 | 4. Elastic Retention | `retention`, `retention_elasticity` | Unrelated held-out deltas (`gsm8k`, `code_pytest`) per `+1 pt` gained |
 | 5. Crystallization Gap & Forgiveness | `crystallization_gap`, `lr_bandwidth` | `ERR(Base) - ERR(Instruct)` across same-family pairs + 3-LR survival rate |
 | 6. Compounding & Speed | `compounding_curve`, `reference_model`, `cand_tokens_per_s` | Multi-round gain/TV trajectory, `schlieren` diff, and larger untrained ceiling comparison |
@@ -114,8 +114,10 @@ cargo run -- matrix --suite suites/suite-v1-launch.json --runs runs/suite-v1
 # Print the ranked leaderboard (malleability | gain | err | tv | speed | n)
 cargo run -- leaderboard runs/suite-v1 --sort malleability
 
-# Generate a deterministic zero-contamination TPL-1 DSL dataset + SHA-256 manifest
-cargo run -- dsl generate --seed 42 --count 200 --out /tmp/tpl1.jsonl --manifest /tmp/tpl1_manifest.json
+# Generate a deterministic zero-contamination TPL-1 dataset + SHA-256 manifest
+# (suite-v1 uses 5 random test cases/item; use --version v2 for 9-10 branch/boundary tests/item)
+cargo run -- dsl generate --seed 42 --count 200 --version v1 --out /tmp/tpl1.jsonl --manifest /tmp/tpl1_manifest.json
+cargo run -- dsl generate --seed 3003 --count 500 --version v2 --out /tmp/tpl1_v2.jsonl --manifest /tmp/tpl1_v2_manifest.json
 
 # Build the self-contained zero-CDN site (6 SVGs + interactive Model Picker + Crystallization Gaps + Matrix + Validator)
 cargo run -- build-site --runs runs/suite-v1 --out docs --suite suites/suite-v1-launch.json

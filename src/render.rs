@@ -371,7 +371,7 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
     );
     let _ = writeln!(
         s,
-        r##"<text x="{pad_l}" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. 512-Anchor TV Drift</text>"##
+        r##"<text x="{pad_l}" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. TV Drift (256 TPL-1 / 512 SQL Anchors)</text>"##
     );
     let _ = writeln!(
         s,
@@ -461,7 +461,7 @@ pub fn render_malleability_svg(records: &[EnrichedRecord]) -> String {
 
     let _ = writeln!(
         s,
-        r##"<text x="{:.1}" y="{:.1}" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV, 512 anchors)</text>"##,
+        r##"<text x="{:.1}" y="{:.1}" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV; 256 TPL-1 / 512 SQL anchors)</text>"##,
         pad_l + plot_w / 2.0,
         height - 18.0
     );
@@ -1724,7 +1724,7 @@ pub fn render_profile_card_svg(index: &LeaderboardIndex) -> String {
 
     s.push_str(
         r##"<text x="24" y="224" fill="#6b7280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">trialproof.dev · trialproof-run-v1</text>
-<text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 512-anchor TV drift</text>
+<text x="856" y="224" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9">paired Base → Post-RL · 256 TPL-1 / 512 SQL anchors</text>
 </svg>
 "##,
     );

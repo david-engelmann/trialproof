@@ -6,7 +6,7 @@
   </linearGradient>
 </defs>
 <rect width="100%" height="100%" rx="12" fill="url(#bgGrad)" stroke="#243041" stroke-width="1"/>
-<text x="74" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. 512-Anchor TV Drift</text>
+<text x="74" y="29" fill="#f3f4f6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Malleability Frontier — Paired Gain vs. TV Drift (256 TPL-1 / 512 SQL Anchors)</text>
 <text x="74" y="46" fill="#9ca3af" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">Upper-left is best: large verified accuracy gains per unit of distributional drift (iso-malleability rays in pts/TV)</text>
 <line x1="74.0" y1="58.0" x2="74.0" y2="368.0" stroke="#1f2937" stroke-width="1"/>
 <text x="74.0" y="386.0" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">0.000</text>
@@ -35,7 +35,7 @@
 <line x1="74.0" y1="315.6" x2="844.0" y2="237.0" stroke="#374151" stroke-dasharray="4 5" stroke-width="1"/>
 <text x="840.0" y="248.0" fill="#6b7280" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">200 pts/TV</text>
 <polyline fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" points="211.7,147.1 379.6,97.3"/>
-<text x="459.0" y="412.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV, 512 anchors)</text>
+<text x="459.0" y="412.0" fill="#d1d5db" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Mean Total-Variation Drift vs. Base (TV; 256 TPL-1 / 512 SQL anchors)</text>
 <text x="22" y="213.0" fill="#d1d5db" text-anchor="middle" transform="rotate(-90 22 213.0)" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Paired Gain (percentage points)</text>
 <line x1="313.4" y1="202.7" x2="319.8" y2="192.1" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>
 <line x1="240.7" y1="215.4" x2="228.2" y2="222.5" stroke="#4b5563" stroke-opacity="0.72" stroke-width="0.9"/>

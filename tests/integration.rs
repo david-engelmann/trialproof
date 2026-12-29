@@ -4,17 +4,20 @@ use std::path::PathBuf;
 
 use trialproof::TRIALPROOF_SCHEMA;
 use trialproof::compare::{compare_twins, compute_crystallization_gaps, compute_pareto_frontier};
-use trialproof::dsl::{TplValue, eval_tpl1_program, generate_tpl1_dataset};
+use trialproof::dsl::{
+    TplValue, eval_tpl1_program, generate_tpl1_dataset, generate_tpl1_v2_examples,
+};
 use trialproof::render::build_site;
 use trialproof::schema::{
-    CompoundingRound, LrBandwidth, PairedStats, PreRlHeadroom, ReceiptRef, SchlierenDiff,
-    TrialproofRecord,
+    CompoundingRound, EvidenceTier, LrBandwidth, PairedStats, PreRlHeadroom, ReceiptRef,
+    SchlierenDiff, TrialproofRecord,
 };
 use trialproof::stats::{
-    compute_axes, enrich_record, mcnemar_exact_p, paired_e_value, paired_z, wilson_ci,
+    classify_tier, compute_axes, enrich_record, mcnemar_exact_p, paired_e_value, paired_z,
+    wilson_ci,
 };
 use trialproof::suite::{compute_matrix_status, load_launch_matrix};
-use trialproof::validate::validate_record;
+use trialproof::validate::{validate_record, verify_receipt_signature};
 
 fn sample_valid_record() -> TrialproofRecord {
     let base_acc = 0.591416_f64;
@@ -106,6 +109,7 @@ fn sample_valid_record() -> TrialproofRecord {
         schlieren_diff: None,
         quantization_fidelity: None,
         quant_format: Some("bf16".to_string()),
+        grader_version: None,
     }
 }
 
@@ -239,8 +243,10 @@ fn adversarial_validation_rejects_tampering() {
     let mut bad_hex = base.clone();
     bad_hex.receipt = Some(ReceiptRef {
         adapter_id: Some("bad".to_string()),
+        committed_version: Some(1),
         artifact_digest_hex: Some("zzzz".to_string()),
         merkle_root_hex: None,
+        leaf_index: Some(0),
         ring0_pubkey_hex: Some("00".repeat(31)),
         ring0_signature_hex: Some("ab".repeat(64)),
     });
@@ -605,4 +611,117 @@ fn doctor_cli_passes_and_detects_stale_docs() {
         .output()
         .expect("run trialproof doctor stale");
     assert!(!stale.status.success());
+}
+
+#[test]
+fn receipt_ed25519_verification_accepts_real_and_rejects_forged() {
+    let real_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("runs/suite-v1/qwen3-1.7b_text2sql-final-exam_durer-v1.json");
+    let raw = fs::read_to_string(&real_path).expect("read real receipt record");
+    let rec: TrialproofRecord = serde_json::from_str(&raw).expect("parse real receipt record");
+
+    let real_receipt = rec.receipt.as_ref().expect("receipt present");
+    assert_eq!(real_receipt.committed_version, Some(1));
+    assert_eq!(real_receipt.leaf_index, Some(0));
+    assert!(
+        verify_receipt_signature(real_receipt).is_ok(),
+        "real receipt failed verification: {:?}",
+        verify_receipt_signature(real_receipt)
+    );
+    assert!(validate_record(&rec, true).valid);
+    assert_eq!(classify_tier(&rec), EvidenceTier::VerifiedReceipt);
+
+    // Issue #5 PoC: forged zero signature & tampered merkle root.
+    let mut forged = rec.clone();
+    if let Some(ref mut r) = forged.receipt {
+        r.ring0_signature_hex = Some("0".repeat(128));
+        r.merkle_root_hex = Some("1".repeat(64));
+    }
+    assert!(verify_receipt_signature(forged.receipt.as_ref().unwrap()).is_err());
+    let strict_rep = validate_record(&forged, true);
+    assert!(!strict_rep.valid, "forged receipt must fail validate --strict");
+    assert!(!validate_record(&forged, false).valid);
+    assert_ne!(
+        classify_tier(&forged),
+        EvidenceTier::VerifiedReceipt,
+        "forged receipt must never receive VerifiedReceipt tier"
+    );
+    assert_eq!(classify_tier(&forged), EvidenceTier::SealedPaired);
+
+    // Missing committed_version / leaf_index must also fail and downgrade tier.
+    let mut missing_meta = rec.clone();
+    if let Some(ref mut r) = missing_meta.receipt {
+        r.committed_version = None;
+        r.leaf_index = None;
+    }
+    assert!(!validate_record(&missing_meta, true).valid);
+    assert_eq!(classify_tier(&missing_meta), EvidenceTier::SealedPaired);
+}
+
+#[test]
+fn tpl1_v2_blocks_all_single_rule_omissions() {
+    let (rows, manifest) = generate_tpl1_v2_examples(3003, 500);
+    assert_eq!(rows.len(), 500);
+    assert_eq!(manifest.len(), 64);
+
+    let mut questions_accepting_missing = 0usize;
+    let mut programs_passing_missing = 0usize;
+    let mut total_tried = 0usize;
+
+    for row in &rows {
+        assert_eq!(row.task, "tpl1_novel_dsl_v2");
+        assert!(row.id.starts_with("tpl1v2-3003-"));
+        assert!(
+            row.test_cases.len() == 10 || row.test_cases.len() == 9,
+            "unexpected case count {} for {}",
+            row.test_cases.len(),
+            row.id
+        );
+        // Reference program must pass every test case.
+        for tc in &row.test_cases {
+            let got = eval_tpl1_program(&row.reference_program, &tc.input).expect("eval ref");
+            assert_eq!(got, tc.expected);
+        }
+
+        let parts: Vec<&str> = row
+            .reference_program
+            .split(';')
+            .map(str::trim)
+            .collect();
+        assert_eq!(parts.len(), 4);
+
+        let mut any_hit = false;
+        for omit in 0..3 {
+            let mut kept = Vec::with_capacity(3);
+            for (j, part) in parts.iter().enumerate() {
+                if j != omit {
+                    kept.push(*part);
+                }
+            }
+            let mutant = kept.join("; ");
+            let all_pass = row.test_cases.iter().all(|tc| {
+                eval_tpl1_program(&mutant, &tc.input)
+                    .map(|v| v == tc.expected)
+                    .unwrap_or(false)
+            });
+            if all_pass {
+                any_hit = true;
+                programs_passing_missing += 1;
+            }
+            total_tried += 1;
+        }
+        if any_hit {
+            questions_accepting_missing += 1;
+        }
+    }
+
+    assert_eq!(total_tried, 1500);
+    assert_eq!(
+        questions_accepting_missing, 0,
+        "{questions_accepting_missing} of 500 questions accepted a 1-rule-deleted program"
+    );
+    assert_eq!(
+        programs_passing_missing, 0,
+        "{programs_passing_missing} of 1500 1-rule-deleted programs passed"
+    );
 }

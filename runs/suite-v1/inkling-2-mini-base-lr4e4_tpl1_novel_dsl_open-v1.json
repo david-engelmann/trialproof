@@ -36,5 +36,6 @@
   "lab": "Thinking Machines Lab",
   "tier_class": "tier3_flagship_20_26b",
   "regime": "rlvr",
-  "track": "open-v1"
+  "track": "open-v1",
+  "grader_version": "tpl1-strict-v2"
 }

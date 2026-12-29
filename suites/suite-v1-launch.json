@@ -375,7 +375,7 @@
         "sft",
         "rlvr"
       ],
-      "verifier": "Deterministic TPL-1 parser & evaluator (5 test cases/item)",
+      "verifier": "Deterministic TPL-1 parser & evaluator (suite-v1: passes all 5 test cases/item)",
       "zero_contamination": true
     }
   ],

@@ -35,5 +35,7 @@
   "lab": "Alibaba Qwen",
   "tier_class": "tier2_workstation_7_9b",
   "regime": "rlvr",
-  "track": "open-v1"
+  "track": "open-v1",
+  "grader_version": "tpl1-legacy-v1",
+  "notes": "Evaluated under pre-3693d6b legacy TPL-1 grader (tpl1-legacy-v1) prior to tpl1-strict-v2; retained with explicit grader_version disclosure."
 }

@@ -75,3 +75,14 @@ test("TPL-1 evaluator respects rule ordering, IN lists, and actions", () => {
     100
   );
 });
+
+test("TPL-1 preserves BigInt precision beyond MAX_SAFE_INTEGER and accepts unary +", () => {
+  const baseInput = { flagged: false, region: "jp", score: 10, tier: "bronze", age: 22, amount: 10 };
+  const bigOut = evalTpl1Program("ELSE => SET 9007199254740993", baseInput);
+  assert.equal(bigOut, 9007199254740993n);
+  assert.equal(String(bigOut), "9007199254740993");
+
+  const plusOut = evalTpl1Program("ELSE => ADD +5", baseInput);
+  assert.equal(plusOut, 15);
+  assert.equal(evalTpl1Program("WHEN score >= +10 => MUL +3; ELSE => SET 0", baseInput), 30);
+});

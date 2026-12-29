@@ -35,5 +35,6 @@
   "lab": "Google",
   "tier_class": "tier1_edge_1_4b",
   "regime": "rlvr",
-  "track": "standard-v1"
+  "track": "standard-v1",
+  "grader_version": "tpl1-v1"
 }

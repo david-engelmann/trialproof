@@ -25,8 +25,10 @@ export interface RetentionSlice {
 
 export interface Ring0Receipt {
   adapter_id: string;
+  committed_version?: number | null;
   artifact_digest_hex: string;
   merkle_root_hex: string;
+  leaf_index?: number | null;
   ring0_pubkey_hex: string;
   ring0_signature_hex: string;
 }
@@ -109,6 +111,7 @@ export interface TrialproofRecord {
   regime?: string | null;
   track?: string | null;
   quant_format?: string | null;
+  grader_version?: string | null;
   pre_rl_headroom?: PreRlHeadroom | null;
   lr_bandwidth?: LrBandwidth | null;
   compounding_curve?: CompoundingPoint[] | null;

@@ -50,5 +50,6 @@
   "regime": "rlvr",
   "track": "open-v1",
   "provenance_url": "https://github.com/david-engelmann/durer/blob/main/docs/fleet/artifacts/campaign_2026-12-21_scale/ladder_1_7b_blaze.json",
-  "notes": "Dev screening run (seed_1) from exp_ladder_1_7b_blaze. Positive transfer on code_pytest (+15.0 pts, z=2.657)."
+  "notes": "Dev screening run (seed_1) from exp_ladder_1_7b_blaze. Positive transfer on code_pytest (+15.0 pts, z=2.657).",
+  "grader_version": "text2sql-sqlite-v1"
 }

@@ -127,10 +127,24 @@ export function ModelProfilePage({ slug, navigate }: ModelProfilePageProps) {
 
         {hasTier3Caveat(entry.model) && (
           <div className="callout warn">
-            <strong>Harness Caveat (Tier 3 · pre-Harmony tpl1-v1):</strong>{" "}
-            Recorded runs for <code>{entry.model}</code> reflect pre-Harmony{" "}
-            <code>tpl1-v1</code> formatting evaluations and should be
-            interpreted with that harness caveat.
+            {entry.model.toLowerCase() === "openai/gpt-oss-20b" ? (
+              <>
+                <strong>Harness Note (Tier 3 · gpt-oss-20b):</strong> Only the
+                first <code>standard-v1</code> run (<code>0.0% → 0.0%</code>)
+                used the pre-Harmony <code>tpl1-v1</code> parser. The{" "}
+                <code>open-v1</code> run (<code>4.2% → 53.4%</code>,{" "}
+                <code>promote: true</code>) used the Harmony{" "}
+                <code>tpl1-strict-v2</code> parser.
+              </>
+            ) : (
+              <>
+                <strong>Harness Caveat (Tier 3 · pre-Harmony tpl1-v1):</strong>{" "}
+                Recorded <code>standard-v1</code> runs for{" "}
+                <code>{entry.model}</code> reflect pre-Harmony{" "}
+                <code>tpl1-v1</code> formatting evaluations and should be
+                interpreted with that harness caveat.
+              </>
+            )}
           </div>
         )}
       </section>

@@ -711,7 +711,7 @@
           "sft",
           "rlvr"
         ],
-        "verifier": "Deterministic TPL-1 parser & evaluator (5 test cases/item)",
+        "verifier": "Deterministic TPL-1 parser & evaluator (suite-v1: passes all 5 test cases/item)",
         "zero_contamination": true
       }
     ],
@@ -731,7 +731,7 @@
   "records": [
     {
       "id": "qwen3-1.7b_text2sql-final-exam_durer-v1",
-      "digest_blake3": "49a0a44266b7d3a01ad84f8a156655f9ffc967c2cb026faa61b31c064fe2d146",
+      "digest_blake3": "d9e06963d4f7d9d0ae24c3920a33cbc8baf9e12f8917f3811d588db9fe33fccc",
       "tier": "verified_receipt",
       "base_ci95": [
         0.571322,
@@ -804,8 +804,10 @@
         },
         "receipt": {
           "adapter_id": "durer-qwen3-1.7b-text2sql-v1",
+          "committed_version": 1,
           "artifact_digest_hex": "04406a601551ada1e463d4e3a4c3cd46b8d8c1cbe699a058c64266899cc7e90d",
           "merkle_root_hex": "c9b8f510f3d54a06c9056a7261644967667d68f474cfb98c6ffed856442920ec",
+          "leaf_index": 0,
           "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
           "ring0_signature_hex": "f3a37c204e5e238c6b9c1b8db8774bf71c59727f215ab9ad09887a413e09e6e39bca3665136123757157b6ca852d5d6d130ce18d6aa9d67bd265d71925b2670c"
         },
@@ -820,12 +822,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "text2sql-sqlite-v1"
       }
     },
     {
       "id": "qwen3-8b-klguard_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "31bffa966c06315deab0a5b41cdeecc73ff2bfcbb4588ad2b854b5c2d8c424ea",
+      "digest_blake3": "5925a1785bfdf39563697854331f5ea58141f164fffd9f541f0645d07b131cb7",
       "tier": "sealed_paired",
       "base_ci95": [
         0.19151,
@@ -874,16 +877,18 @@
         "model_variant": "base",
         "params_b": 8.0,
         "license": "Apache-2.0",
+        "notes": "Evaluated under pre-3693d6b legacy TPL-1 grader (tpl1-legacy-v1) prior to tpl1-strict-v2; retained with explicit grader_version disclosure.",
         "region": "CN",
         "lab": "Alibaba Qwen",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-legacy-v1"
       }
     },
     {
       "id": "qwen3-8b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "4ecd3d99e2b6efabf7a356cd865a2a7a8f61bc13d58ab682164161fd436c293c",
+      "digest_blake3": "246e3920dc4ab963d5b325223d9f4b97d96afc1824cb0a44532896e6c7857a54",
       "tier": "sealed_paired",
       "base_ci95": [
         0.195255,
@@ -936,12 +941,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-12b-it-klguard_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "9808823ec9bfe4423b5022aa7875a318f607990aed3ac5179a2f0f37021325e9",
+      "digest_blake3": "6e85c03ad293092012beab1c65ac985c3506290c56f1100d4fca7321b89bba03",
       "tier": "sealed_paired",
       "base_ci95": [
         0.452373,
@@ -994,12 +1000,13 @@
         "lab": "Google",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "gemma-4-12b-it_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "023905bf5f0d5a772680f57293b86c0016008636a4eb94048923874ca35ed3ce",
+      "digest_blake3": "a9d3e4667b82d0ad1e38d80e585350e03752b9384345ec055d9019431ea1df95",
       "tier": "sealed_paired",
       "base_ci95": [
         0.440485,
@@ -1052,12 +1059,13 @@
         "lab": "Google",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-12b-klguard_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "559fc008664f64f93f309b1430780bf7889ff3520d3ba7192a8321d9219ef0d8",
+      "digest_blake3": "7d361e472de4e6e4b701724e66048b3e25519b84f897cb9e1e033af1ec7a8d79",
       "tier": "sealed_paired",
       "base_ci95": [
         0.212164,
@@ -1110,12 +1118,13 @@
         "lab": "Google",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "ministral-3-8b-instruct-2512_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "48003982e585f5a051991d29aa260e98d87bd165cdbf1efaeb3c0ba9f02f6482",
+      "digest_blake3": "232bb72e2bc3c6e09c612b90ce3dd79fa0639a9933d2ebbd71557371a05c31ce",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -1167,12 +1176,13 @@
         "lab": "Mistral AI",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3.5-4b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "4e92c2c35caffcf0a6b71c2997d23e729382de4c27db9c8bdf44424e091fc337",
+      "digest_blake3": "b8ac3ed78544aeb782db03f1735bd88eebbaab8f9e62d9fa747bba623357a1b4",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -1224,12 +1234,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-e4b-it-klguard_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "5d1e292c8411c570d9d9071154530946fd7b665e28c59a8d03f3722dfc2b1bed",
+      "digest_blake3": "df28240167e68385ca4b9f17a408e5585083ddde47e9f10f65dceeae51f1a801",
       "tier": "sealed_paired",
       "base_ci95": [
         0.480208,
@@ -1282,12 +1293,13 @@
         "lab": "Google",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "qwen3.5-4b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "b75ab1f59168849e225becf3719d772500774d5b39bbbbd6a3aaf5608cdf968b",
+      "digest_blake3": "9f5b27b053576560e8d037830bc7db5f3c5de3169d931bbee484297685bcc7e8",
       "tier": "sealed_paired",
       "base_ci95": [
         0.057581,
@@ -1340,12 +1352,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "apertus-8b-instruct-2509_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "023cdf76aa4335f8f93b39d9919de59320ad8894d7593ef10f956aa5fc6c6bdb",
+      "digest_blake3": "371d1310f8c311e234b4b8fae6953d87bc697225273c572aa76e738e739a4b19",
       "tier": "sealed_paired",
       "base_ci95": [
         0.482202,
@@ -1398,12 +1411,13 @@
         "lab": "Swiss AI",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "phi-4-mini-instruct_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "a1efb4a2f81cd7821b096ae8738582dc7c3ba3927c6f6f4c8bafd1aaeb039f50",
+      "digest_blake3": "c98a3d55646c6e15a89023d0fe012f93424dd132b05d39d772f1553e8528dc10",
       "tier": "sealed_paired",
       "base_ci95": [
         0.022891,
@@ -1456,12 +1470,13 @@
         "lab": "Microsoft",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-12b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "2d2fad643b4e750c82311212520a4b020dd2fa724f8035e83afbac82c3e12cd1",
+      "digest_blake3": "89d827491e40ec0bb6879ccc89a4d1ecec1d8e8c33253ed034d1090eb74e2a88",
       "tier": "sealed_paired",
       "base_ci95": [
         0.032465,
@@ -1514,12 +1529,13 @@
         "lab": "Google",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-1.7b_tpl1-cispo_v2-turbo-r2",
-      "digest_blake3": "e7067c4868bc84a14f1a27c133b75b3b86cc621806005bd207dd32d1a17da257",
+      "digest_blake3": "bc407393012b175a33d050713df560c640c5b2ae55409d2046d624dd1389454a",
       "tier": "sealed_paired",
       "base_ci95": [
         0.083723,
@@ -1572,12 +1588,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-e4b-it_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "1fbea11ca605f0334ee6e115c4b5193956dde3e89c8af130d86f8725a9c4255e",
+      "digest_blake3": "204577498a865297ab91f6b927abb8bf0dfd7c4d9e25d4eaa0ab53b0179a5e69",
       "tier": "sealed_paired",
       "base_ci95": [
         0.480208,
@@ -1630,12 +1647,13 @@
         "lab": "Google",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-1.7b_tpl1-sdpo-r2_v2-compound",
-      "digest_blake3": "5626b862c6c0aa7c099867c653237462d217f3091d041e545f5a039fbd3543a9",
+      "digest_blake3": "674bbf6f088032674200af698b98ac5c389d5005a433d739dad4506d83493260",
       "tier": "sealed_paired",
       "base_ci95": [
         0.083723,
@@ -1688,12 +1706,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gpt-oss-20b-harmony-lr4e4_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "ddc040fed694050f6bdccd853982b93f56b8a1a9d1daa97b0b0ba353b6f5cba8",
+      "digest_blake3": "d6143b76b5e39e2bab412a61469c444afae8dc89ae5957a205d8b039c09fe5b6",
       "tier": "sealed_paired",
       "base_ci95": [
         0.027632,
@@ -1746,12 +1765,13 @@
         "lab": "OpenAI",
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "qwen3-1.7b_tpl1-sft_v2-compound",
-      "digest_blake3": "8d47bf8f92076ee91367cfb89b11ca9a0bc3f8b75c90c4b1f7f4283da3bdbf49",
+      "digest_blake3": "32af4d04065885b59b00f74e435ec67b64360dea734d5f6c1b1c82923e3bdb17",
       "tier": "sealed_paired",
       "base_ci95": [
         0.083723,
@@ -1804,12 +1824,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "sft",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-1.7b_tpl1-sft-sdpo_v2-compound",
-      "digest_blake3": "c3035cf80abd38ff4e480308b5a16f02c5f964e8ab08ccee98c180ae1c572e48",
+      "digest_blake3": "43f295a6d6c13a791af1a56f6df252cd3a4382a60208d5ae394d8153ee042883",
       "tier": "sealed_paired",
       "base_ci95": [
         0.083723,
@@ -1862,12 +1883,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "hybrid",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "ministral-3-3b-lr2e5_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "2d2e63c6769192264dbbcaa2abc6c5950800aad9c59a36449fd7e68674f13bc2",
+      "digest_blake3": "828cfc3b8dea1c50c96c656b6afb323e5f2f787614bebeb68a683bf039de0bb4",
       "tier": "sealed_paired",
       "base_ci95": [
         0.202759,
@@ -1920,12 +1942,13 @@
         "lab": "Mistral AI",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "smollm3-3b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "5c66adbd0a57cfb3a82e45929629f6b8a0a3ce6b436111a55d9eeded8919a6bd",
+      "digest_blake3": "a96dad34d2ff620232871e10b74b47182f7230dfc81558ebce64b4ac225c3f44",
       "tier": "sealed_paired",
       "base_ci95": [
         0.061019,
@@ -1978,12 +2001,13 @@
         "lab": "Hugging Face",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-1.7b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "70dae15ad2a1bf9255976170630c6b97aa9b459d0655cae3361a77016bfb9008",
+      "digest_blake3": "aa99d56e37c47297a41868d24a6d87c2b7b2cf259e265643d1a86f0b82b529ad",
       "tier": "sealed_paired",
       "base_ci95": [
         0.083723,
@@ -2036,12 +2060,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3.5-9b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "584bcb8e86b814a366e18ff7e374bddfdf6fb0e140ac73807849501e55a54c89",
+      "digest_blake3": "cf28abe0c206a1e1004bad3f8ae32de92b645f1a209dde539621a4ca621d6cdd",
       "tier": "sealed_paired",
       "base_ci95": [
         0.712322,
@@ -2094,12 +2119,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-0.6b_text2sql-heldout-r1_durer-v1",
-      "digest_blake3": "61b3c42724afb33707ecbff197882c8ab27439df9b38954f42d28707b0e8bc91",
+      "digest_blake3": "4caa264e101985e26a03591eaf4c1b29ba13f3f076616693a1d4ad0661860fd9",
       "tier": "sealed_paired",
       "base_ci95": [
         0.407266,
@@ -2176,12 +2202,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "text2sql-sqlite-v1"
       }
     },
     {
       "id": "qwen3.5-9b-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "7e6aba36b0faac61bf393edd50e7c695bf719c203ed7788976854e1cc1297be0",
+      "digest_blake3": "10a72b5ecee6ad7833afc883c9ecc3eb217f06df311c07f35806057b18ba671a",
       "tier": "sealed_paired",
       "base_ci95": [
         0.826833,
@@ -2234,12 +2261,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-1.7b_sdpo-codelora-r3_v2-compound",
-      "digest_blake3": "372cabbec76847b4571eb2c85986ae5ea3e75f7ca7df73ffd4946f314176761d",
+      "digest_blake3": "3a6312d5fce70e8369e7f05a8b386b814570bc5f3e18d9a4a951be0954ea48ca",
       "tier": "sealed_paired",
       "base_ci95": [
         0.575701,
@@ -2292,12 +2320,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "text2sql-sqlite-v1"
       }
     },
     {
       "id": "granite-4.2-8b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "1a8d4aa9be9b2df9b252ab27e0258eeb52aa3a4307e2cdd4f2375e931d0ef173",
+      "digest_blake3": "75b2c4f21491b3d2f3fa7b9a4af36827ab40309465ca9de48b83aa1040d96e83",
       "tier": "sealed_paired",
       "base_ci95": [
         0.91334,
@@ -2350,12 +2379,13 @@
         "lab": "IBM",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gemma-4-e4b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "e1161f9e022d5df7ef4a4d017cf8292929e09d1cd4f1eb470b902711ed47f1c0",
+      "digest_blake3": "cdfe5b5efa63a5258a0a1b3b3e2aa1bbcda4239f45aa618559aec7b1b241e44b",
       "tier": "sealed_paired",
       "base_ci95": [
         0.019792,
@@ -2408,12 +2438,13 @@
         "lab": "Google",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "apertus-8b-2509_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "1950b921cb68e1826ea88e908973e39563c075e4ac5a8380c3c3e489c5464b42",
+      "digest_blake3": "bf6cb8bf995b3746b7303cf20891f235c85b46c819215f2e5b042a13201c3f1f",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2466,12 +2497,13 @@
         "lab": "Swiss AI",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "gpt-oss-20b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "0bd5523968d6198b327aae00e433239c2a4eb966a2bfa6c73b07ed3b390c57df",
+      "digest_blake3": "8af444891f4b7cc3b175a8a401fcacdb49792546bfcb1fb47278b0a9ebc7948c",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2524,12 +2556,13 @@
         "lab": "OpenAI",
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "inkling-2-mini-base-lr4e4_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "d6407344b54d80e9c1a876118110def022661b7b806815fb288c57b409761524",
+      "digest_blake3": "b1516dbf1bd271925d0b35fca6a46e1e8beb9831301f99c16f63597c2c66174e",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2582,12 +2615,13 @@
         "lab": "Thinking Machines Lab",
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "inkling-2-mini-base_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "93d1a8d30652ef8fe30411990bf5fc62dc5841d3dc66464bb583f409883ae28b",
+      "digest_blake3": "14d083489744e8a8a98ad3b59035b351e4f0d42e2305752a3d3afd831cc28dcd",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2640,12 +2674,13 @@
         "lab": "Thinking Machines Lab",
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "inkling-2-mini_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "366aeb6c1ea296b158cc255343f73bf2096a72ebea03000a7f3af47ad935c334",
+      "digest_blake3": "4212d298cb8f5d8d4209c6a77584900ac7e64b115e6d7e4708cf87818d753b4f",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2698,12 +2733,13 @@
         "lab": "Thinking Machines Lab",
         "tier_class": "tier3_flagship_20_26b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "qwen3-0.6b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "302806ad130ef8362eea92c689598dabdc3b21594f94704700bc47ffdd4c6052",
+      "digest_blake3": "ee3b9920bfe870c1171f86b5304744e71a71c94c3ea698ae38ae2349175935a1",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2756,12 +2792,13 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "smollm3-3b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "4688235183073c10a476db293a82e3de014afe42249990e78b8fd9cc88683e32",
+      "digest_blake3": "f7adb9c38333d28b1e48cdcadc09e9ad5eabdd2df18b6ac97619bc0a61d91f92",
       "tier": "sealed_paired",
       "base_ci95": [
         0.0,
@@ -2814,12 +2851,13 @@
         "lab": "Hugging Face",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "olmo-3-1025-7b_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "52d5896fab86a114ec00aad6c3084040b2704b0654bae451a0b9f845f783d675",
+      "digest_blake3": "f1b1192689d080db9d3b085300bfbc9761e6cc71f404d43ef46e6a724b61fff5",
       "tier": "sealed_paired",
       "base_ci95": [
         0.099735,
@@ -2872,12 +2910,13 @@
         "lab": "AllenAI",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "ministral-3-3b-instruct-2512_tpl1_novel_dsl_standard-v1",
-      "digest_blake3": "fd4ca151963bfb2022b44fe5a9fae260023531801df288c5ad7a1286deb3b0ed",
+      "digest_blake3": "c920f14aa1d809b3bae538b55befd6930a18d2b34ac6990c5359099483017919",
       "tier": "sealed_paired",
       "base_ci95": [
         0.202759,
@@ -2930,12 +2969,13 @@
         "lab": "Mistral AI",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "standard-v1"
+        "track": "standard-v1",
+        "grader_version": "tpl1-v1"
       }
     },
     {
       "id": "olmo-3-1025-7b-lr2e5_tpl1_novel_dsl_open-v1",
-      "digest_blake3": "efb71ae61eabfe89a26f6ed02ea34b79b10db4aaa831193b90a4515bb22bc678",
+      "digest_blake3": "885c5fc103a878f361b7a44a0615be0da3f67532caa5419e25a4b8047eec4de5",
       "tier": "sealed_paired",
       "base_ci95": [
         0.101527,
@@ -2988,12 +3028,13 @@
         "lab": "AllenAI",
         "tier_class": "tier2_workstation_7_9b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "tpl1-strict-v2"
       }
     },
     {
       "id": "qwen3-0.6b_text2sql-heldout-r3-dev_durer-v1",
-      "digest_blake3": "3e6d55fe0ef4b10920437b964ab9ab40b1e466df26ede6ac4a0c267db0e524a4",
+      "digest_blake3": "c33ec0a9c29d09573b1520fed6a19da75dd4c1ce3046fcfe8b4b348cdc010b5f",
       "tier": "dev_screening",
       "base_ci95": [
         0.410441,
@@ -3050,8 +3091,10 @@
         },
         "receipt": {
           "adapter_id": "durer-qwen3-0.6b-text2sql-v1",
+          "committed_version": 2,
           "artifact_digest_hex": "f577e782b8af60b59165e77043e4f69f7065dfe3d5e219553457738f12bd4856",
           "merkle_root_hex": "20c8be7940874af48a9c5c6ea406ba54f35d014b7d5202d38a7841b96675ec08",
+          "leaf_index": 1,
           "ring0_pubkey_hex": "de6bc988f5827c96463d8b21184307d25636e797bfb583149600039840841cba",
           "ring0_signature_hex": "223cc86781c9d279e881578d24d040898a54bab6d78b64c62f5b5cbf85afe1681e4f4c94c0d886521345e92c6e32e3bcc01d1230fe7866a1c01fd43632dc3105"
         },
@@ -3092,12 +3135,13 @@
             "kl_vs_base": 0.471742,
             "promoted": true
           }
-        ]
+        ],
+        "grader_version": "text2sql-sqlite-v1"
       }
     },
     {
       "id": "qwen3-1.7b_text2sql-heldout-dev-s1_durer-v1",
-      "digest_blake3": "7b448c71985e60a2f50631da57e709cbe1d99604a630bbdb31a2f3dce751089a",
+      "digest_blake3": "c1997251f518ec91118cafe034fe31867ef3ffa3b52ebce2aef2f198a4ca3676",
       "tier": "dev_screening",
       "base_ci95": [
         0.585913,
@@ -3167,7 +3211,8 @@
         "lab": "Alibaba Qwen",
         "tier_class": "tier1_edge_1_4b",
         "regime": "rlvr",
-        "track": "open-v1"
+        "track": "open-v1",
+        "grader_version": "text2sql-sqlite-v1"
       }
     }
   ]

@@ -35,5 +35,6 @@
   "lab": "Mistral AI",
   "tier_class": "tier2_workstation_7_9b",
   "regime": "rlvr",
-  "track": "standard-v1"
+  "track": "standard-v1",
+  "grader_version": "tpl1-v1"
 }

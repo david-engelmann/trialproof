@@ -38,8 +38,12 @@ export function Tpl1PlaygroundPage() {
       const results = example.test_cases.map((tc) => {
         try {
           const out = evalTpl1Ast(ast, tc.input);
+          const isInt = (v: TplValue) =>
+            (typeof v === "number" && Number.isInteger(v)) || typeof v === "bigint";
           const pass =
-            typeof out.value === typeof tc.expected && out.value === tc.expected;
+            isInt(out.value) && isInt(tc.expected)
+              ? BigInt(out.value) === BigInt(tc.expected)
+              : typeof out.value === typeof tc.expected && out.value === tc.expected;
           return {
             input: tc.input,
             expected: tc.expected,
@@ -85,11 +89,15 @@ export function Tpl1PlaygroundPage() {
         <span className="eyebrow">TPL-1 Live DSL Lab · Zero-Contamination Engine</span>
         <h1 className="page-title">Browser-Executable TPL-1 Playground</h1>
         <p className="page-lead">
-          Bit-exact TypeScript port of <code>src/dsl.rs</code> using{" "}
-          <code>BigInt</code> <code>SplitMix64</code>. Pick any seed and task
-          index, read the generated policy specification, edit the{" "}
-          <code>WHEN … =&gt; …; ELSE =&gt; …</code> program live, and execute
-          all 5 typed test cases instantaneously in your browser.
+          TypeScript port of <code>src/dsl.rs</code> using <code>BigInt</code>{" "}
+          <code>SplitMix64</code> and exact <code>i64</code> parsing (including
+          unary <code>+</code>). Pick any seed and task index, read the
+          generated policy specification, edit the{" "}
+          <code>WHEN … =&gt; …; ELSE =&gt; …</code> program live, and check
+          whether it passes all 5 <code>suite-v1</code> test cases in your
+          browser. (Note: <code>tpl1-v2</code> adds 9–10 branch- and
+          boundary-covering test cases per question via{" "}
+          <code>cargo run -- dsl generate --version v2</code>.)
         </p>
       </section>
 
@@ -248,7 +256,7 @@ export function Tpl1PlaygroundPage() {
 
       <section className="panel">
         <div className="panel-head">
-          <h2 className="panel-title">Live Test Case Execution (5 Typed Cases)</h2>
+          <h2 className="panel-title">Live Test Case Execution (suite-v1: passes all 5 test cases)</h2>
           <span className="mono" style={{ fontSize: 11.5, color: "var(--ink-3)" }}>
             cargo run -- dsl generate --seed {seed.toString()} --count {count}
           </span>

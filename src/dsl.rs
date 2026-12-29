@@ -527,3 +527,205 @@ pub fn generate_tpl1_dataset(seed: u64, count: usize) -> TplDataset {
         examples,
     }
 }
+
+fn make_tpl1_input(
+    score: i64,
+    age: i64,
+    amount: i64,
+    tier: &str,
+    region: &str,
+    flagged: bool,
+) -> BTreeMap<String, TplValue> {
+    let mut input = BTreeMap::new();
+    input.insert("age".to_string(), TplValue::Int(age));
+    input.insert("amount".to_string(), TplValue::Int(amount));
+    input.insert("flagged".to_string(), TplValue::Bool(flagged));
+    input.insert("region".to_string(), TplValue::Str(region.to_string()));
+    input.insert("score".to_string(), TplValue::Int(score));
+    input.insert("tier".to_string(), TplValue::Str(tier.to_string()));
+    input
+}
+
+/// Generate branch-and-boundary-covering `tpl1-v2` examples and their SHA-256 manifest.
+///
+/// Uses the same `SplitMix64` program draw as `generate_tpl1_dataset` (`tpl1-v1`) with
+/// the repository's canonical domain constants (`tiers`, `regions`, `labels`), but:
+/// - Draws 4 distinct labels without replacement for tag programs.
+/// - Picks deterministic test cases that reach every rule, the `ELSE` fallback, and both
+///   sides of every threshold boundary (10 cases for numeric programs, 9 cases for tag programs).
+/// - Guarantees 0 of 1-rule-deleted programs pass.
+pub fn generate_tpl1_v2_examples(seed: u64, count: usize) -> (Vec<TplExample>, String) {
+    let tiers = ["bronze", "silver", "gold", "vip"];
+    let regions = ["us", "eu", "cn", "jp"];
+    let labels = ["allow", "review", "deny", "fast", "hold", "esc"];
+    let mut rng = SplitMix64::new(seed);
+    let mut examples = Vec::with_capacity(count);
+
+    for idx in 0..count {
+        let mode = rng.next_u64() % 2; // 0 = numeric amount policy, 1 = classification tag policy
+        let score_hi = rng.range(60, 92);
+        let score_lo = rng.range(20, 55);
+        let age_cut = rng.range(18, 45);
+        let r1 = *rng.pick(&regions);
+        let r2 = *rng.pick(&regions);
+        let t1 = *rng.pick(&tiers);
+        let flag_val = (rng.next_u64() % 2) == 1;
+
+        let non_t1 = *tiers
+            .iter()
+            .find(|&&t| t != t1)
+            .expect("tiers has at least 2 elements");
+        let non_r = *regions
+            .iter()
+            .find(|&&r| r != r1 && r != r2)
+            .expect("regions has at least 3 elements");
+
+        let (reference_program, spec_rules, raw_inputs) = if mode == 0 {
+            let add_v = rng.range(5, 40);
+            let mul_v = rng.range(2, 5);
+            let lo = rng.range(10, 60);
+            let hi = rng.range(180, 400);
+            let prog = format!(
+                "WHEN flagged == true => SET 0; \
+                 WHEN score >= {score_hi} AND tier == {t1} => MUL {mul_v}; \
+                 WHEN region IN [{r1},{r2}] AND age >= {age_cut} => ADD {add_v}; \
+                 ELSE => CLAMP {lo} {hi}"
+            );
+            let spec = vec![
+                "Rule 1: if flagged is true, return 0.".to_string(),
+                format!(
+                    "Rule 2: else if score >= {score_hi} and tier is {t1}, return amount * {mul_v}."
+                ),
+                format!(
+                    "Rule 3: else if region is {r1} or {r2} and age >= {age_cut}, return amount + {add_v}."
+                ),
+                format!("Rule 4 (fallback): otherwise clamp amount into [{lo}, {hi}]."),
+            ];
+            let all_distinct = |a: i64| -> bool {
+                let vals = [0, a * mul_v, a + add_v, a.clamp(lo, hi)];
+                vals[0] != vals[1]
+                    && vals[0] != vals[2]
+                    && vals[0] != vals[3]
+                    && vals[1] != vals[2]
+                    && vals[1] != vals[3]
+                    && vals[2] != vals[3]
+            };
+            let amt_base = if all_distinct(100) {
+                100
+            } else {
+                (17..=500)
+                    .find(|&a| all_distinct(a))
+                    .expect("exists distinct amt_base in 17..=500")
+            };
+            let inputs = vec![
+                // 1. Rule 1 hit (would fall through to Rule 2 if Rule 1 omitted)
+                make_tpl1_input(score_hi, age_cut, amt_base, t1, r1, true),
+                // 2. Rule 2 hit (would fall through to Rule 3 if Rule 2 omitted)
+                make_tpl1_input(score_hi, age_cut, amt_base, t1, r1, false),
+                // 3. score_hi - 1 boundary (ELSE)
+                make_tpl1_input(score_hi - 1, age_cut - 1, amt_base, t1, non_r, false),
+                // 4. wrong tier for Rule 2 (ELSE)
+                make_tpl1_input(score_hi, age_cut - 1, amt_base, non_t1, non_r, false),
+                // 5. Rule 3 hit via r1, age at age_cut (would fall through to ELSE if Rule 3 omitted)
+                make_tpl1_input(score_lo, age_cut, amt_base, non_t1, r1, false),
+                // 6. Rule 3 hit via r2, age at age_cut
+                make_tpl1_input(score_lo, age_cut, amt_base, non_t1, r2, false),
+                // 7. age_cut - 1 boundary (ELSE)
+                make_tpl1_input(score_lo, age_cut - 1, amt_base, non_t1, r1, false),
+                // 8. wrong region for Rule 3 (ELSE)
+                make_tpl1_input(score_lo, age_cut, amt_base, non_t1, non_r, false),
+                // 9. ELSE clamp low bound (lo >= 10)
+                make_tpl1_input(score_lo, age_cut - 1, 5, non_t1, non_r, false),
+                // 10. ELSE clamp high bound (hi < 400)
+                make_tpl1_input(score_lo, age_cut - 1, 500, non_t1, non_r, false),
+            ];
+            (prog, spec, inputs)
+        } else {
+            let mut remaining: Vec<&str> = labels.to_vec();
+            let l1 = remaining.remove(rng.range(0, remaining.len() as i64) as usize);
+            let l2 = remaining.remove(rng.range(0, remaining.len() as i64) as usize);
+            let l3 = remaining.remove(rng.range(0, remaining.len() as i64) as usize);
+            let lf = remaining.remove(rng.range(0, remaining.len() as i64) as usize);
+            let flag_str = if flag_val { "true" } else { "false" };
+            let prog = format!(
+                "WHEN flagged == {flag_str} AND score < {score_lo} => TAG {l1}; \
+                 WHEN tier == {t1} AND score >= {score_hi} => TAG {l2}; \
+                 WHEN region IN [{r1},{r2}] => TAG {l3}; \
+                 ELSE => TAG {lf}"
+            );
+            let spec = vec![
+                format!(
+                    "Rule 1: if flagged is {flag_str} and score < {score_lo}, output tag '{l1}'."
+                ),
+                format!("Rule 2: else if tier is {t1} and score >= {score_hi}, output tag '{l2}'."),
+                format!("Rule 3: else if region is {r1} or {r2}, output tag '{l3}'."),
+                format!("Rule 4 (fallback): otherwise output tag '{lf}'."),
+            ];
+            let inputs = vec![
+                // 1. Rule 1 hit
+                make_tpl1_input(score_lo - 1, 30, 100, non_t1, non_r, flag_val),
+                // 2. score_lo boundary (ELSE)
+                make_tpl1_input(score_lo, 30, 100, non_t1, non_r, flag_val),
+                // 3. wrong flag for Rule 1 (ELSE)
+                make_tpl1_input(score_lo - 1, 30, 100, non_t1, non_r, !flag_val),
+                // 4. Rule 2 hit
+                make_tpl1_input(score_hi, 30, 100, t1, non_r, !flag_val),
+                // 5. score_hi - 1 boundary (ELSE)
+                make_tpl1_input(score_hi - 1, 30, 100, t1, non_r, !flag_val),
+                // 6. wrong tier for Rule 2 (ELSE)
+                make_tpl1_input(score_hi, 30, 100, non_t1, non_r, !flag_val),
+                // 7. Rule 3 hit via r1
+                make_tpl1_input(score_lo, 30, 100, non_t1, r1, !flag_val),
+                // 8. Rule 3 hit via r2
+                make_tpl1_input(score_lo, 30, 100, non_t1, r2, !flag_val),
+                // 9. ELSE fallback
+                make_tpl1_input(score_lo, 30, 100, non_t1, non_r, !flag_val),
+            ];
+            (prog, spec, inputs)
+        };
+
+        let mut test_cases = Vec::with_capacity(raw_inputs.len());
+        for input in raw_inputs {
+            let expected =
+                eval_tpl1_program(&reference_program, &input).expect("generated program is valid");
+            test_cases.push(TplTestCase { input, expected });
+        }
+
+        let prompt = format!(
+            "Write a single-line TPL-1 policy program implementing these rules in order:\n{}\n\
+             Syntax: WHEN <pred> [AND <pred>]* => <action>; ...; ELSE => <action>\n\
+             Fields: score (int), age (int), amount (int), tier (str), region (str), flagged (bool).\n\
+             Ops: ==, !=, >=, <=, >, <, IN [a,b]. Actions: SET v | ADD n | MUL n | CLAMP lo hi | TAG label.",
+            spec_rules.join("\n")
+        );
+
+        examples.push(TplExample {
+            id: format!("tpl1v2-{seed}-{idx:04}"),
+            task: "tpl1_novel_dsl_v2".to_string(),
+            prompt,
+            spec_rules,
+            test_cases,
+            reference_program,
+        });
+    }
+
+    let manifest_bytes = serde_json::to_vec(&examples).expect("serialize examples");
+    let mut hasher = Sha256::new();
+    hasher.update(&manifest_bytes);
+    let manifest_sha256 = hex::encode(hasher.finalize());
+
+    (examples, manifest_sha256)
+}
+
+/// Generate a complete sealed `tpl1-v2` dataset with branch-and-boundary test coverage.
+pub fn generate_tpl1_v2_dataset(seed: u64, count: usize) -> TplDataset {
+    let (examples, manifest_sha256) = generate_tpl1_v2_examples(seed, count);
+    TplDataset {
+        schema: "tpl1-dataset-v2".to_string(),
+        language: "TPL-1".to_string(),
+        seed,
+        count,
+        manifest_sha256,
+        examples,
+    }
+}

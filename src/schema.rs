@@ -150,6 +150,9 @@ pub struct TrialproofRecord {
     /// Checkpoint weight precision / quantization format (e.g. `bf16`, `modelopt`, `mxfp4`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quant_format: Option<String>,
+    /// Version identifier of the grader / harness that produced the run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub grader_version: Option<String>,
 }
 
 fn default_vote_n() -> usize {
@@ -211,9 +214,13 @@ pub struct ReceiptRef {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adapter_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub committed_version: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub artifact_digest_hex: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub merkle_root_hex: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub leaf_index: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ring0_pubkey_hex: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
