@@ -134,6 +134,13 @@ export function Layout({
             <code>trialproof-run-v1</code>, zero external CDNs)
           </div>
           <div className="footer-links">
+            <a
+              href="https://hardground.durer.online"
+              target="_blank"
+              rel="noreferrer"
+            >
+              hardground.durer.online
+            </a>
             <a href="https://durer.online" target="_blank" rel="noreferrer">
               durer.online
             </a>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-labelledby="title-dark desc-dark">
+  <title id="title-dark">trialproof Paired Evaluation Protocol (Dark)</title>
+  <desc id="desc-dark">Diagram of the Paired Base-vs-Post-RL Twin Protocol, six orthogonal malleability axes, Drift Cap and Pareto Certification, and Ed25519 receipt binding.</desc>
+  <defs>
+    <marker id="arrow-teal-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrow-blue-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-amber-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="460" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="44" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">Paired Base-vs-Post-RL Twin Protocol</text>
+  <text x="40" y="66" fill="#8b949e" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12.5">Frozen TPL-1 / SQL evaluation splits · 256 TPL-1 / 512 SQL anchor prompts · Fail-closed Rust validation</text>
+  <rect x="860" y="26" width="220" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="970" y="47" fill="#2dd4bf" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600">schema: trialproof-run-v1</text>
+
+  <line x1="40" y1="86" x2="1080" y2="86" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Stage 1: Paired Inputs -->
+  <g>
+    <text x="40" y="114" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">1. PAIRED INPUTS</text>
+
+    <rect x="40" y="128" width="210" height="72" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <text x="58" y="155" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="700">Pre-RL Base Model</text>
+    <text x="58" y="175" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">pass@1, pass@8, entropy</text>
+    <text x="58" y="191" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">anchor logprobs (ref)</text>
+
+    <rect x="40" y="216" width="210" height="72" rx="10" fill="#161b22" stroke="#2dd4bf" stroke-width="1.4"/>
+    <text x="58" y="243" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="700">Post-RL Candidate</text>
+    <text x="58" y="263" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">SDPO · CISPO · SFT · LoRA</text>
+    <text x="58" y="279" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">measured TV &amp; KL drift</text>
+
+    <rect x="40" y="304" width="210" height="66" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <text x="58" y="330" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Sealed Split &amp; Hash</text>
+    <text x="58" y="349" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">TPL-1 v1/v2 · SQLite SQL</text>
+    <text x="58" y="363" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">manifest_sha256 locked</text>
+  </g>
+
+  <!-- Connectors Stage 1 -> Stage 2 -->
+  <path d="M 250 164 L 296 164 L 296 226 L 310 226" fill="none" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrow-blue-d)"/>
+  <path d="M 250 252 L 310 252" fill="none" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrow-teal-d)"/>
+  <path d="M 250 337 L 296 337 L 296 278 L 310 278" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrow-amber-d)"/>
+
+  <!-- Stage 2: Six Orthogonal Axes -->
+  <g>
+    <text x="316" y="114" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">2. SIX ORTHOGONAL MALLEABILITY AXES</text>
+    <rect x="316" y="128" width="388" height="242" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+
+    <!-- Axis 1 -->
+    <rect x="334" y="146" width="170" height="58" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="346" y="166" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">1. LATENT HEADROOM</text>
+    <text x="346" y="183" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">pass@8 − pass@1 gap</text>
+    <text x="346" y="197" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">mean_token_entropy</text>
+
+    <!-- Axis 2 -->
+    <rect x="516" y="146" width="170" height="58" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="528" y="166" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">2. PLASTICITY / YIELD</text>
+    <text x="528" y="183" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Δ pts, ERR, McNemar p</text>
+    <text x="528" y="197" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">paired Wald z, e-value</text>
+
+    <!-- Axis 3 -->
+    <rect x="334" y="218" width="170" height="58" rx="8" fill="#0d1117" stroke="#2dd4bf" stroke-width="1.2"/>
+    <text x="346" y="238" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">3. DRIFT EFFICIENCY</text>
+    <text x="346" y="255" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Malleability = Δ pts / TV</text>
+    <text x="346" y="269" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Pinsker TV ≤ √(KL/2)</text>
+
+    <!-- Axis 4 -->
+    <rect x="516" y="218" width="170" height="58" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="528" y="238" fill="#a371f7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">4. ELASTIC RETENTION</text>
+    <text x="528" y="255" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Held-out Δ / +1 pt gain</text>
+    <text x="528" y="269" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">gsm8k · code_pytest</text>
+
+    <!-- Axis 5 -->
+    <rect x="334" y="290" width="170" height="58" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="346" y="310" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">5. CRYSTALLIZATION</text>
+    <text x="346" y="327" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">ERR(Base) − ERR(Inst)</text>
+    <text x="346" y="341" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">lr_bandwidth survival</text>
+
+    <!-- Axis 6 -->
+    <rect x="516" y="290" width="170" height="58" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="528" y="310" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">6. COMPOUNDING &amp; TPS</text>
+    <text x="528" y="327" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Multi-round curve &amp; tok/s</text>
+    <text x="528" y="341" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">schlieren_diff cards</text>
+  </g>
+
+  <!-- Connector Stage 2 -> Stage 3 -->
+  <path d="M 704 205 L 748 205" fill="none" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrow-teal-d)"/>
+  <path d="M 704 316 L 748 316" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrow-amber-d)"/>
+
+  <!-- Stage 3: Gate, Certification & Receipt -->
+  <g>
+    <text x="754" y="114" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">3. CERTIFICATION &amp; RECEIPTS</text>
+
+    <!-- Drift Cap / Pareto box -->
+    <rect x="754" y="128" width="326" height="128" rx="12" fill="#161b22" stroke="#2dd4bf" stroke-width="1.3"/>
+    <text x="772" y="154" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">DRIFT CAP &amp; PARETO CERTIFICATION</text>
+    <text x="772" y="177" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">• TV cap: ≤ 0.068 (durer#23) &amp; KL cap: ≤ 0.4303</text>
+    <text x="772" y="198" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">• Raw envelope: 3 runs (includes 1 TV-vetoed)</text>
+    <text x="772" y="219" fill="#2dd4bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">• Certified champions: 2 Pareto · 14 promoted</text>
+    <text x="772" y="240" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Grades A+ → D computed deterministically</text>
+
+    <!-- Receipt / Evidence Tiers box -->
+    <rect x="754" y="270" width="326" height="100" rx="12" fill="#161b22" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="772" y="295" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">RING-0 ED25519 RECEIPT BINDING</text>
+    <text x="772" y="317" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.0">DURER-RECEIPT-V1\0 || ver || digest || root || idx</text>
+    <text x="772" y="338" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Tiers: verified_receipt (1) · sealed_paired (38)</text>
+    <text x="772" y="356" fill="#8b949e" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11">       dev_screening (2) · BLAKE3 digest per run</text>
+  </g>
+
+  <!-- Bottom legend bar -->
+  <rect x="40" y="394" width="1040" height="42" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <circle cx="64" cy="415" r="4.5" fill="#2dd4bf"/>
+  <text x="76" y="419" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">41 immutable records (36 TPL-1 · 5 SQL)</text>
+  <circle cx="384" cy="415" r="4.5" fill="#58a6ff"/>
+  <text x="396" y="419" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">23/23 CN · US · EU models covered</text>
+  <circle cx="668" cy="415" r="4.5" fill="#f59e0b"/>
+  <text x="680" y="419" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Pinsker, McNemar, e-value, Ed25519 re-verified</text>
+</svg>
